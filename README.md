@@ -14,6 +14,8 @@ In addition to its primary function, the program also uses the glasses built-in 
 - Licens plate text comparison with emergency alert database
 - Warnings to assist driver to be safe
 - Danger zones to alert other drivers of risks in the area
+- Enable the smart glasses AI to pull up directions via Google/Apple Maps
+- Enable the smart glasses AI to change the song on a driver's phone
 
 # Link to Software Requirements Specification Document:
 [https://docs.google.com/document/d/1I5ajrVDYOb8le9FbNxRS8Db-u1cm9LfJMSuLkAiEbo0/edit?usp=sharing](https://docs.google.com/document/d/1I5ajrVDYOb8le9FbNxRS8Db-u1cm9LfJMSuLkAiEbo0/edit?usp=sharing)
