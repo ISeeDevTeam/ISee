@@ -17,7 +17,5 @@ In addition to its primary function, the software also incorporates AI assistant
 - Enable the smart glasses AI to pull up directions via Google/Apple Maps
 - Enable the smart glasses AI to change the song on a driver's phone
 
-
-- testing feature
 # Link to Software Requirements Specification Document:
 [iSee SRS Document](https://docs.google.com/document/d/1I5ajrVDYOb8le9FbNxRS8Db-u1cm9LfJMSuLkAiEbo0/edit?usp=sharing)
