@@ -16,7 +16,7 @@ In addition to its primary function, the software also incorporates AI assistant
 - Danger zones to alert other drivers of risks in the area
 - Enable the smart glasses AI to pull up directions via Google/Apple Maps
 - Enable the smart glasses AI to change the song on a driver's phone
-
+- Hi
 
 - testing feature
 # Link to Software Requirements Specification Document:
