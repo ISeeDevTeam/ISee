@@ -72,4 +72,5 @@ public class TrackedImageInfoManager : MonoBehaviour
             // Handle removed event
         }
     }
+    
 }

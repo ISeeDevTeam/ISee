@@ -1,6 +1,10 @@
 # ignore .idea folder and its subcontents
 /.idea/
 /.vscode/
+/[Pp]ackages/*
+/[Pp]roject[Ss]ettings/
+!/[Pp]ackages/manifest.json
+!/[Pp]ackages/packages-lock.json
 
 # This .gitignore file should be placed at the root of your Unity project directory
 #
@@ -47,6 +51,7 @@ ExportedObj/
 *.csproj
 *.unityproj
 *.sln
+*.slnx
 *.suo
 *.tmp
 *.user
