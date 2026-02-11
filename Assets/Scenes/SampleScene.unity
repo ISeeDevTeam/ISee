@@ -808,6 +808,7 @@ GameObject:
   - component: {fileID: 1391892275}
   - component: {fileID: 1391892277}
   - component: {fileID: 1391892278}
+  - component: {fileID: 1391892279}
   m_Layer: 5
   m_Name: Panel
   m_TagString: Untagged
@@ -899,6 +900,20 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &1391892279
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1391892273}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed228617891bce448a4538c901336804, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PopupController
+  visibleTime: 2
+  fadeDuration: 1
 --- !u!1 &1566978699
 GameObject:
   m_ObjectHideFlags: 0
