@@ -883,7 +883,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1391892273}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c2a4c46e87274936b276f779add6a66a, type: 3}
+  m_Script: {fileID: 11500000, guid: ed228617891bce448a4538c901336804, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PopupController
   visibleTime: 2
