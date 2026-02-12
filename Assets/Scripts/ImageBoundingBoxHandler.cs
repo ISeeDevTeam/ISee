@@ -23,18 +23,32 @@ public class ImageBoundingBoxHandler : MonoBehaviour
         {
             UpdateBoundingBox(trackedImage);
         }
+        
+        // Handle physical removal from the session
+        foreach (var trackedImage in args.removed)
+        {
+            // In ARF 6, if trackedImage itself doesn't show .gameObject, 
+            // it's likely already being destroyed by the Manager, 
+            // but you can safely ignore this loop if your Update logic handles states.
+            
+        }
     }
 
     private void UpdateBoundingBox(ARTrackedImage trackedImage)
     {
-        if (trackedImage.trackingState == TrackingState.Tracking)
+        // If state is 'Tracking', show the box. 
+        // If state is 'Limited' or 'None' (moved away), hide the box.
+        bool isActive = trackedImage.trackingState == TrackingState.Tracking;
+    
+        // Toggle the visibility of the visual prefab
+        trackedImage.gameObject.SetActive(isActive);
+
+        if (isActive)
         {
-            // The trackedImage GameObject itself is positioned at the center of the image.
-            // We can scale our visual to match the 'size' property from the Reference Library.
+            // Ensure the visual is lying flat and sized correctly
+            // Unity 6 scales the parent ARTrackedImage automatically 
+            // based on your Physical Size in the Library.
             trackedImage.transform.localScale = new Vector3(trackedImage.size.x, 1f, trackedImage.size.y);
-            
-            // If you use a prefab in the Manager, it's already a child. 
-            // If not, you can manually instantiate/enable a 'frame' object here.
         }
     }
 }
