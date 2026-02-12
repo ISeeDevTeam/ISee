@@ -369,7 +369,7 @@
       "url": "https://packages.unity.com"
     },
     "com.xreal.xr": {
-      "version": "file:/Users/karinakendre/Downloads/com.xreal.xr.tar.gz",
+      "version": "file:C:/Users/mason/OneDrive/Desktop/CMPSC488Capstone/com.xreal.xr.tar.gz",
       "depth": 0,
       "source": "local-tarball",
       "dependencies": {
