@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
+using Unity.XR.XREAL;
 
 namespace Unity.XR.XREAL.Samples
 {
