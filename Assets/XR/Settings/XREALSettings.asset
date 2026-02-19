@@ -18,8 +18,10 @@ MonoBehaviour:
   VirtualController: {fileID: 0}
   SupportMultiResume: 1
   AddtionalPermissions:
+  - CAMERA
   - VIBRATION
   - RECORD_AUDIO
-  - CAMERA
+  EnableAutoLogcat: 0
+  EnableNativeSessionManager: 0
   SupportDevices: 0100000002000000
   LicenseAsset: {fileID: 0}
