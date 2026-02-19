@@ -299,7 +299,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.XR.OpenXR::UnityEngine.XR.OpenXR.OpenXRSettings
   features:
   - {fileID: -190545345325497831}
-  - {fileID: -860702325308483996}
   - {fileID: -5722474089962879811}
   - {fileID: -8467170704907373522}
   - {fileID: -2096053866585255496}
