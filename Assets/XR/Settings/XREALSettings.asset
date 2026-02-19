@@ -21,6 +21,8 @@ MonoBehaviour:
   - VIBRATION
   - RECORD_AUDIO
   - CAMERA
+  - READ_EXTERNAL_STORAGE
+  - WRITE_EXTERNAL_STORAGE
   EnableAutoLogcat: 0
   EnableNativeSessionManager: 0
   SupportDevices: 0100000002000000
