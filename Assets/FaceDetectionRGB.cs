@@ -23,12 +23,24 @@ namespace Unity.XR.XREAL.Samples
         void Start()
         {
             m_RGBCameraTexture = XREALRGBCameraTexture.CreateSingleton();
-
+        
             string cascadePath = System.IO.Path.Combine(
                 Application.streamingAssetsPath,
                 "haarcascade_frontalface_default.xml"
             );
+        
+            Debug.Log($"[FaceDetection] Loading cascade from: {cascadePath}");
             m_FaceCascade = new CascadeClassifier(cascadePath);
+        
+            if (m_FaceCascade.empty())
+            {
+                Debug.LogError("[FaceDetection] Cascade file failed to load! Check StreamingAssets folder.");
+            }
+            else
+            {
+                Debug.Log("[FaceDetection] Cascade loaded successfully.");
+            }
+        
             m_Faces = new MatOfRect();
         }
 
