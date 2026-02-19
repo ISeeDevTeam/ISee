@@ -51,6 +51,19 @@ public class PopupController : MonoBehaviour
     [Tooltip("Maximum width for the message before wrapping. Set to 0 to disable.")]
     public float maxTextWidth = 400f;
 
+    // Auto-show trigger: show a notification after the program has been running for a configurable delay
+    [Header("Auto-Show")]
+    [Tooltip("When enabled the popup will automatically show after the configured delay (seconds) from Start().")]
+    public bool autoShowAfterRunning = true;
+    [Tooltip("Delay in seconds after Start() before the popup is shown.")]
+    public float autoShowDelay = 10f;
+    [Tooltip("Optional message to show when auto-triggered. If empty, the assigned messageText/TMP text will be used.")]
+    public string autoShowMessage = "";
+
+    // Runtime handles for the auto-show coroutine
+    private bool autoShowTriggered = false;
+    private Coroutine autoShowRoutine;
+
     CanvasGroup canvasGroup;
     Coroutine fadeRoutine;
     Coroutine watchdogRoutine;
@@ -79,6 +92,34 @@ public class PopupController : MonoBehaviour
             try { StopCoroutine(watchdogRoutine); } catch { }
             watchdogRoutine = null;
         }
+
+        // Start auto-show coroutine if requested
+        if (autoShowAfterRunning)
+        {
+            if (autoShowRoutine != null)
+            {
+                try { StopCoroutine(autoShowRoutine); } catch { }
+                autoShowRoutine = null;
+            }
+            autoShowTriggered = false;
+            autoShowRoutine = StartCoroutine(AutoShowCoroutine());
+        }
+    }
+
+    // Coroutine that waits for the configured delay then triggers Show()
+    IEnumerator AutoShowCoroutine()
+    {
+        // Delay from Start()
+        yield return new WaitForSeconds(Mathf.Max(0f, autoShowDelay));
+
+        if (!autoShowTriggered)
+        {
+            autoShowTriggered = true;
+            if (debugPlacement) Debug.Log($"[PopupController] AutoShowCoroutine: triggering popup after {autoShowDelay}s message='{autoShowMessage}'");
+            Show(string.IsNullOrEmpty(autoShowMessage) ? null : autoShowMessage);
+        }
+
+        autoShowRoutine = null;
     }
 
     void Awake()
