@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/StreamingAssets/haarcascade_frontalface_default.xml.meta
+guid: c62d61a1815c74e2587ca38308370c6e
+========
 guid: 4c51570a0d820f647810191bfa39952b
+>>>>>>>> 6f819d5fa33be044abf6599fcec00f5752cf1e25:Assets/Scenes/UIScene.unity.meta
 DefaultImporter:
   externalObjects: {}
   userData: 
