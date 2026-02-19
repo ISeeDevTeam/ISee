@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: XREALSettings
   m_EditorClassIdentifier: Unity.XR.XREAL::Unity.XR.XREAL.XREALSettings
   StereoRendering: 2
-  InitialTrackingType: 0
+  InitialTrackingType: 2
   InitialInputSource: 3
   VirtualController: {fileID: 0}
   SupportMultiResume: 1
@@ -21,5 +21,7 @@ MonoBehaviour:
   - VIBRATION
   - RECORD_AUDIO
   - CAMERA
+  EnableAutoLogcat: 0
+  EnableNativeSessionManager: 0
   SupportDevices: 0100000002000000
   LicenseAsset: {fileID: 0}
