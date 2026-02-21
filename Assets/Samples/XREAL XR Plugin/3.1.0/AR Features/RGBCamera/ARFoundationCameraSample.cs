@@ -41,7 +41,7 @@ namespace Unity.XR.XREAL.Samples
         {
             if (m_CameraManager.TryAcquireLatestCpuImage(out XRCpuImage image))
             {
-        
+
                 if (m_TextureY == null)
                 {
                     int Width = image.dimensions.x;
@@ -49,56 +49,27 @@ namespace Unity.XR.XREAL.Samples
                     m_TextureY = new Texture2D(Width, Height, TextureFormat.Alpha8, false);
                     m_TextureU = new Texture2D(Width / 2, Height / 2, TextureFormat.Alpha8, false);
                     m_TextureV = new Texture2D(Width / 2, Height / 2, TextureFormat.Alpha8, false);
-        
+
                     var material = m_RawCameraImage.material;
                     m_RawCameraImage.texture = m_TextureY;
                     material.SetTexture("_UTex", m_TextureU);
                     material.SetTexture("_VTex", m_TextureV);
                 }
-        
+
                 var planeY = image.GetPlane(0);
                 var planeV = image.GetPlane(1);
                 var planeU = image.GetPlane(2);
-        
+
                 m_TextureY.LoadRawTextureData(planeY.data);
                 m_TextureV.LoadRawTextureData(planeV.data);
                 m_TextureU.LoadRawTextureData(planeU.data);
-        
+
                 m_TextureY.Apply();
                 m_TextureU.Apply();
                 m_TextureV.Apply();
-        
+
                 image.Dispose();
             }
         }
-        // void UpdateCameraImage()
-        // {
-        //     if (m_CameraManager.TryAcquireLatestCpuImage(out XRCpuImage image))
-        //     {
-        //         using (image)
-        //         {
-        //             // XREAL camera feed is single-plane RGBA/BGRA
-        //             var plane = image.GetPlane(0);
-        //
-        //             // Create texture if needed
-        //             if (m_TextureY == null)
-        //             {
-        //                 int width = image.width;
-        //                 int height = image.height;
-        //
-        //                 // Replace Y texture with a full RGBA texture
-        //                 m_TextureY = new Texture2D(width, height, TextureFormat.RGBA32, false);
-        //
-        //                 // Assign to RawImage
-        //                 m_RawCameraImage.texture = m_TextureY;
-        //             }
-        //
-        //             // Load raw RGBA/BGRA data
-        //             m_TextureY.LoadRawTextureData(plane.data);
-        //             m_TextureY.Apply();
-        //         }
-        //     }
-        // }
-
     }
 }

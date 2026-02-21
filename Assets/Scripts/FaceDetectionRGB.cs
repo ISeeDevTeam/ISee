@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using OpenCVForUnity.CoreModule;
 using OpenCVForUnity.ImgprocModule;
 using OpenCVForUnity.ObjdetectModule;
+using OpenCVForUnity.UnityIntegration;
 using OpenCVForUnity.UnityUtils;
 
 namespace Unity.XR.XREAL.Samples
@@ -10,99 +11,136 @@ namespace Unity.XR.XREAL.Samples
     public class FaceDetectionRGB : MonoBehaviour
     {
         [SerializeField]
-        private RawImage m_OutputImage; // assign in Inspector
+        private RawImage m_OutputImage;
 
         private XREALRGBCameraTexture m_RGBCameraTexture;
         private CascadeClassifier m_FaceCascade;
-        private Mat m_GrayMat;
-        private Mat m_RGBAMat;
+
+        private Mat m_YUV420Mat;
+        private Mat m_RGBMat;
         private MatOfRect m_Faces;
+
         private Texture2D m_OutputTexture;
         private int m_FrameCount = 0;
 
         void Start()
         {
-            m_RGBCameraTexture = XREALRGBCameraTexture.CreateSingleton();
-        
+            // IMPORTANT: use the existing instance created by ARFoundationCameraSample
+            m_RGBCameraTexture = Object.FindAnyObjectByType<XREALRGBCameraTexture>();
+            if (m_RGBCameraTexture == null)
+            {
+                Debug.LogError("FaceDetectionRGB: No XREALRGBCameraTexture found. Add ARFoundationCameraSample to the scene.");
+                enabled = false;
+                return;
+            }
+
             string cascadePath = System.IO.Path.Combine(
                 Application.streamingAssetsPath,
                 "haarcascade_frontalface_default.xml"
             );
-        
-            Debug.Log($"[FaceDetection] Loading cascade from: {cascadePath}");
+
             m_FaceCascade = new CascadeClassifier(cascadePath);
-        
-            if (m_FaceCascade.empty())
-            {
-                Debug.LogError("[FaceDetection] Cascade file failed to load! Check StreamingAssets folder.");
-            }
-            else
-            {
-                Debug.Log("[FaceDetection] Cascade loaded successfully.");
-            }
-        
             m_Faces = new MatOfRect();
         }
 
         void Update()
         {
             m_FrameCount++;
-            if (m_FrameCount % 4 != 0) return;
+            if (m_FrameCount % 2 != 0) return; // ~30 FPS
 
             var yuvTextures = m_RGBCameraTexture.GetYUVFormatTextures();
-            Texture2D yTex = yuvTextures[0] as Texture2D;
-            if (yTex == null) return;
 
-            // Initialize mats and output texture once we know the size
-            if (m_GrayMat == null)
+            if (yuvTextures == null || yuvTextures.Length < 3)
+                return;
+
+            Texture2D yTex = yuvTextures[0] as Texture2D;
+            Texture2D uTex = yuvTextures[1] as Texture2D;
+            Texture2D vTex = yuvTextures[2] as Texture2D;
+
+            if (yTex == null || uTex == null || vTex == null)
+                return;
+
+            int width = yTex.width;
+            int height = yTex.height;
+
+            // Allocate once
+            if (m_YUV420Mat == null)
             {
-                m_GrayMat = new Mat(yTex.height, yTex.width, CvType.CV_8UC1);
-                m_RGBAMat = new Mat(yTex.height, yTex.width, CvType.CV_8UC4);
-                m_OutputTexture = new Texture2D(yTex.width, yTex.height, TextureFormat.RGBA32, false);
-                if (m_OutputImage != null)
-                    m_OutputImage.texture = m_OutputTexture;
+                m_YUV420Mat = new Mat(height + height / 2, width, CvType.CV_8UC1);
+                m_RGBMat = new Mat(height, width, CvType.CV_8UC3);
+
+                m_OutputTexture = new Texture2D(width, height, TextureFormat.RGB24, false);
+                m_OutputImage.texture = m_OutputTexture;
             }
 
-            // Y plane to grayscale mat for detection
-            Utils.texture2DToMat(yTex, m_GrayMat);
+            // Convert textures to Mats
+            Mat yMat = new Mat(height, width, CvType.CV_8UC1);
+            Mat uMat = new Mat(height / 2, width / 2, CvType.CV_8UC1);
+            Mat vMat = new Mat(height / 2, width / 2, CvType.CV_8UC1);
 
-            // Convert grayscale to RGBA so we can draw colored rectangles
-            Imgproc.cvtColor(m_GrayMat, m_RGBAMat, Imgproc.COLOR_GRAY2RGBA);
+            Utils.texture2DToMat(yTex, yMat);
+            Utils.texture2DToMat(uTex, uMat);
+            Utils.texture2DToMat(vTex, vMat);
 
-            // Detect faces
+            // Pack into I420 layout: Y | U | V
+            int ySize = width * height;
+            int uvSize = (width / 2) * (height / 2);
+
+            byte[] yData = new byte[ySize];
+            byte[] uData = new byte[uvSize];
+            byte[] vData = new byte[uvSize];
+
+            yMat.get(0, 0, yData);
+            uMat.get(0, 0, uData);
+            vMat.get(0, 0, vData);
+
+            m_YUV420Mat.put(0, 0, yData);
+            m_YUV420Mat.put(height, 0, uData);
+            m_YUV420Mat.put(height + height / 4, 0, vData);
+
+            // Convert YUV → RGB
+            Imgproc.cvtColor(m_YUV420Mat, m_RGBMat, Imgproc.COLOR_YUV2RGB_I420);
+
+            // Face detection
+            Mat gray = new Mat();
+            Imgproc.cvtColor(m_RGBMat, gray, Imgproc.COLOR_RGB2GRAY);
+
+            m_Faces.release();
+            m_Faces = new MatOfRect();
+
             m_FaceCascade.detectMultiScale(
-                m_GrayMat,
+                gray,
                 m_Faces,
-                scaleFactor: 1.1,
-                minNeighbors: 3,
-                flags: 0,
-                minSize: new Size(50, 50),
-                maxSize: new Size(500, 500)
+                1.1,
+                3,
+                0,
+                new Size(50, 50),
+                new Size(500, 500)
             );
 
-            // Draw green rectangle around each face
-            OpenCVForUnity.CoreModule.Rect[] faces = m_Faces.toArray();
-            foreach (var face in faces)
+            foreach (var face in m_Faces.toArray())
             {
                 Imgproc.rectangle(
-                    m_RGBAMat,
+                    m_RGBMat,
                     new Point(face.x, face.y),
                     new Point(face.x + face.width, face.y + face.height),
-                    new Scalar(0, 255, 0, 255), // green
+                    new Scalar(0, 255, 0),
                     3
                 );
             }
 
-            // Write result to texture and display it
-            Utils.matToTexture2D(m_RGBAMat, m_OutputTexture);
+            // Push to texture
+            // Utils.matToTexture2D(m_RGBMat, m_OutputTexture);
+            Debug.Log("Updating output texture with detected faces");
+            OpenCVMatUtils.MatToTexture2D(m_RGBMat, m_OutputTexture);
         }
 
         void OnDestroy()
         {
-            m_FaceCascade?.Dispose();
-            m_GrayMat?.Dispose();
-            m_RGBAMat?.Dispose();
+            m_YUV420Mat?.Dispose();
+            m_RGBMat?.Dispose();
             m_Faces?.Dispose();
+            m_FaceCascade?.Dispose();
         }
     }
 }
