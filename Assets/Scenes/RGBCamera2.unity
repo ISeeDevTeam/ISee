@@ -4815,7 +4815,7 @@ GameObject:
   - component: {fileID: 1440349149}
   - component: {fileID: 1440349148}
   - component: {fileID: 1440349147}
-  - component: {fileID: 1440349146}
+  - component: {fileID: 1440349151}
   m_Layer: 5
   m_Name: RGBCamera
   m_TagString: Untagged
@@ -4823,21 +4823,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1440349146
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1440349145}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: da569aac6fda64f47931648f018d7d0d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Unity.XR.XREAL.Samples.ARFoundationFaceDetection
-  m_CameraManager: {fileID: 1165113641}
-  m_OutputImage: {fileID: 1743631855}
-  m_CascadeFileName: haarcascade_frontalface_default.xml
 --- !u!114 &1440349147
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4921,6 +4906,22 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 1.36144}
   m_SizeDelta: {x: 1920, y: 1080.1404}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1440349151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1440349145}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e244025fb7d41deab5766456b5ce80e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Unity.XR.XREAL.Samples.ARFoundationFaceDetectionDNN
+  m_CameraManager: {fileID: 1165113641}
+  m_OutputImage: {fileID: 1743631855}
+  protoFile: deploy.prototxt
+  modelFile: res10_300x300_ssd_iter_140000_fp16.caffemodel
 --- !u!1 &1441414884
 GameObject:
   m_ObjectHideFlags: 0
