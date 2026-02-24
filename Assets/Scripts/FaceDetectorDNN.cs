@@ -188,6 +188,17 @@ namespace Unity.XR.XREAL.Samples
 
                 m_OutputTexture = new Texture2D(width, height, TextureFormat.RGB24, false);
                 m_OutputImage.texture = m_OutputTexture;
+                
+                // When you create the output texture (inside the initialization block in ProcessCameraImage),
+                // ensure the RawImage uses the matching vertical orientation. Add this line after assigning m_OutputImage.texture:
+                // m_OutputImage.uvRect = new Rect(0f, 1f, 1f, -1f); // flips the UV vertically so texture matches Mat orientation
+                
+                // Use default UV rect (no forced flip) and set the RawImage to the native texture size
+                // to avoid stretching. If you still need to flip due to camera orientation, flip the Mat instead,
+                // but don't flip both Mat and UV rect.
+                // Ensure texture is assigned first
+                m_OutputImage.texture = m_OutputTexture;
+                m_OutputImage.uvRect = new Rect(0f, 0f, 1f, 1f);
 
                 var planeY = image.GetPlane(0);
                 var planeU = image.GetPlane(1);
@@ -282,6 +293,10 @@ namespace Unity.XR.XREAL.Samples
 
             int count = detections.size(2);
             float[] data = new float[7]; // reuse
+            
+            // scale factors from DNN input back to original camera frame
+            // float scaleX = (float)originalWidth / (float)resized.cols();
+            // float scaleY = (float)originalHeight / (float)resized.rows();
 
             for (int i = 0; i < count; i++)
             {
@@ -294,7 +309,16 @@ namespace Unity.XR.XREAL.Samples
                 float y1 = data[4] * originalHeight;
                 float x2 = data[5] * originalWidth;
                 float y2 = data[6] * originalHeight;
+                
+                // map back to original full-resolution frame
+                // float origX1 = x1 * scaleX;
+                // float origY1 = y1 * scaleY;
+                // float origX2 = x2 * scaleX;
+                // float origY2 = y2 * scaleY;
+                // DNN returns normalized coordinates (0..1) relative to the input image.
+                // Map them directly to the original camera frame size.
 
+                // faces.Add(new DetectedFace(confidence, new Rect(origX1, origY1, origX2 - origX1, origY2 - origY1)));
                 faces.Add(new DetectedFace(confidence, new Rect(x1, y1, x2 - x1, y2 - y1)));
             }
 
