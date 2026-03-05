@@ -367,7 +367,7 @@ struct ISubsystemDescriptor_tEF29944D579CC7D70F52CB883150735991D54E6E;
 struct ISwapchainStrategy_t30D5174929858F5172AE32148E3C96213EE9EBAF;
 struct ITextPreprocessor_tDBB49C8B68D7B80E8D233B9D9666C43981EFAAB9;
 struct IUpdatableTexture_t9004B679575C4A35812DBF4C308360D23B91843B;
-struct ImageDetector_XREAL3_t1D8AF176257D29F896254BF01531B9C56FB18174;
+struct ImageDetectionRGB_t5B71E9451BF48DEB29DE288FF787FC08E6B061D6;
 struct InputAction_t1B550AD2B55AF322AFB53CD28DA64081220D01CD;
 struct InputActionAsset_tF217AC5223B4AAA46EBCB44B33E9259FB117417D;
 struct InputActionMap_tFCE82E0E014319D4DED9F8962B06655DD0420A09;
@@ -647,14 +647,13 @@ IL2CPP_EXTERN_C String_t* _stringLiteral22C77DD311393755DE95F111FE64F5561A421521
 IL2CPP_EXTERN_C String_t* _stringLiteral2386E77CF610F786B06A91AF2C1B3FD2282D2745;
 IL2CPP_EXTERN_C String_t* _stringLiteral2409165FB90CD4A8B916FCA75790766B82C91748;
 IL2CPP_EXTERN_C String_t* _stringLiteral245089B195A705EB9478F733597A588F93A2565E;
-IL2CPP_EXTERN_C String_t* _stringLiteral26F5F738913DA6612EEB3D4B9EDA3591DB547446;
 IL2CPP_EXTERN_C String_t* _stringLiteral2739E39C5D9CD985AD1ADEC37BF0E334AB5ED4BA;
+IL2CPP_EXTERN_C String_t* _stringLiteral27B3CA5A35A5446CEB8A2CB04799D28C6B48391F;
 IL2CPP_EXTERN_C String_t* _stringLiteral29550D2DA31221A64B98630D4C5A9EE8CDF6C735;
 IL2CPP_EXTERN_C String_t* _stringLiteral2C945D246C2B7897F000E1C591A686EB9EF010F0;
 IL2CPP_EXTERN_C String_t* _stringLiteral2E3D8376A2AF9873C3CE7D5139856AE599C8F0F1;
 IL2CPP_EXTERN_C String_t* _stringLiteral3140D93400EAB70DD4B28A6DA713954D048D520D;
 IL2CPP_EXTERN_C String_t* _stringLiteral31CDBD6A844E026E8A2ACEE9FAF129F86EE4DE25;
-IL2CPP_EXTERN_C String_t* _stringLiteral337FF1F4A0C807B605A341D2CB5EC505AC651C08;
 IL2CPP_EXTERN_C String_t* _stringLiteral358CD0122208B5251A70C0CA25621D794240AC75;
 IL2CPP_EXTERN_C String_t* _stringLiteral373D752AE81714FD5AA3EC999C55F730623EC0BD;
 IL2CPP_EXTERN_C String_t* _stringLiteral39FE2EAAE0E111586C46A50D7D81D3880E255BC3;
@@ -666,6 +665,7 @@ IL2CPP_EXTERN_C String_t* _stringLiteral430C19A115A0D8A70009B4DB7DEB36F4D31CB7B4
 IL2CPP_EXTERN_C String_t* _stringLiteral47A3FAF17D89549FD0F0ECA7370B81F7C80DFCDE;
 IL2CPP_EXTERN_C String_t* _stringLiteral485595A279A73A1CA15BC51B894A4B1809763A5D;
 IL2CPP_EXTERN_C String_t* _stringLiteral48750D2A3C72B8B9A2094C90164CD9FCB6697D34;
+IL2CPP_EXTERN_C String_t* _stringLiteral490D23023D99A117995BA1CCCDA7E162D3AB9B2D;
 IL2CPP_EXTERN_C String_t* _stringLiteral4AED07E6580D473A8AEEC4FC1B0B02220AF714BE;
 IL2CPP_EXTERN_C String_t* _stringLiteral4B2EF148F9BDFEBD7CBB7CA8727C0A7EFB500461;
 IL2CPP_EXTERN_C String_t* _stringLiteral4D8D9C94AC5DA5FCED2EC8A64E10E714A2515C30;
@@ -679,11 +679,8 @@ IL2CPP_EXTERN_C String_t* _stringLiteral5D08F7C1B259530ED46D90B3F0BD1CA69B5791A4
 IL2CPP_EXTERN_C String_t* _stringLiteral5D72A72FDB08992ECDBED3EB95894E0FD487E79F;
 IL2CPP_EXTERN_C String_t* _stringLiteral5F9FE3980924F449F7B6A731DFF516506EAF8E98;
 IL2CPP_EXTERN_C String_t* _stringLiteral612D06A61D4935924543A58639C2A3555E1FFF98;
-IL2CPP_EXTERN_C String_t* _stringLiteral62530265ED16E1750CDB9CD1B6DB1F0D73A2CF28;
-IL2CPP_EXTERN_C String_t* _stringLiteral62B3CC9AE7B5F1C066BA4643AD116DB0348A8CAA;
 IL2CPP_EXTERN_C String_t* _stringLiteral638C5441E8427B2B9D2C941DDBF958579B5FE3F0;
 IL2CPP_EXTERN_C String_t* _stringLiteral668E7365179C74506C81EC5EE710582A1DFA6A6A;
-IL2CPP_EXTERN_C String_t* _stringLiteral676762BBBCBB80AF4E667AE5CBCD76FA20446F82;
 IL2CPP_EXTERN_C String_t* _stringLiteral677CB6514B2DE27ACC8BE99ED2DEE0757206E698;
 IL2CPP_EXTERN_C String_t* _stringLiteral6799EECAF4319E5F9D05D85A6AA67B5D2E5BF683;
 IL2CPP_EXTERN_C String_t* _stringLiteral68B1DA74D1AF3D1A8AE6A5C527855D41F6DCCA48;
@@ -714,8 +711,8 @@ IL2CPP_EXTERN_C String_t* _stringLiteral8B64B85186AEFF6E89F38F2E56732AF3CEF2E097
 IL2CPP_EXTERN_C String_t* _stringLiteral8E284AA45C643AAA8D3553AA7AB6A1C3BC3E32D1;
 IL2CPP_EXTERN_C String_t* _stringLiteral8FF24A834E4D8C364166E30083AA96021A286A99;
 IL2CPP_EXTERN_C String_t* _stringLiteral91E0DDEE66041F374E8D77235E323049746D0BE3;
+IL2CPP_EXTERN_C String_t* _stringLiteral91F7F7C3D698AED055B1B36276274A884D1987D6;
 IL2CPP_EXTERN_C String_t* _stringLiteral929B094A6AA84E5AD04CDA68AE231AFB48D472A1;
-IL2CPP_EXTERN_C String_t* _stringLiteral92A8B7C7420655471E4AF5D4EF01A000274BC628;
 IL2CPP_EXTERN_C String_t* _stringLiteral93F9354DB37CAD8FD3A321410534387A582EED79;
 IL2CPP_EXTERN_C String_t* _stringLiteral985023FC3DC915403FAEA34C6CCF478F0A46B66E;
 IL2CPP_EXTERN_C String_t* _stringLiteral98E1EB0A1E104E8C95B7BF4BB2EADE9EF2CEC118;
@@ -726,6 +723,7 @@ IL2CPP_EXTERN_C String_t* _stringLiteral9C46C8CD555D0C7F60B686997E2973FED82B5B99
 IL2CPP_EXTERN_C String_t* _stringLiteral9DFFC3267C5F999585E61B45BA9C8DF18D4B02CA;
 IL2CPP_EXTERN_C String_t* _stringLiteral9E1BDC2EB0BCAEA32AFF9204CC55411D68026D1C;
 IL2CPP_EXTERN_C String_t* _stringLiteralA067DCF7E189AC44F89249565422DE596AC9C3D6;
+IL2CPP_EXTERN_C String_t* _stringLiteralA0DAAE86C897AEBCDF1E61A30AFE96418314B5F0;
 IL2CPP_EXTERN_C String_t* _stringLiteralA1A5FE2AC24A5EDF5D5F638A2763504EE24F122C;
 IL2CPP_EXTERN_C String_t* _stringLiteralA26A34280DD1B7D521F02EE549D6F2B1B939A0EF;
 IL2CPP_EXTERN_C String_t* _stringLiteralA6C0F52512622C7E088389B5ECF84B0EB4226236;
@@ -741,6 +739,7 @@ IL2CPP_EXTERN_C String_t* _stringLiteralC304320C3BFC721B032422700C91608DDB87FDA5
 IL2CPP_EXTERN_C String_t* _stringLiteralC31E66F919D06AD2730738EF7F884271E99BB7DA;
 IL2CPP_EXTERN_C String_t* _stringLiteralC6007426536B23FEA8C935D331A9F9B56E94F6F2;
 IL2CPP_EXTERN_C String_t* _stringLiteralC63496F78F80F09E4841EF5CD0DA8DAF7028FB4B;
+IL2CPP_EXTERN_C String_t* _stringLiteralC6A38B66F7ADFA60467938582A772E0A1875B64F;
 IL2CPP_EXTERN_C String_t* _stringLiteralCC28B9D474B1D71F57743701C21B14CC2CE5CDC3;
 IL2CPP_EXTERN_C String_t* _stringLiteralCDA723AA4DBB226A906416AA9BF1C2D4CEC53C89;
 IL2CPP_EXTERN_C String_t* _stringLiteralCEE7535349ADB76DD55B08451D311FC3CF06A19C;
@@ -5164,7 +5163,7 @@ struct HelloMR_t49BD8479F773DA4A8A5BC8CE49DD2991106B2707  : public MonoBehaviour
 	Toggle_tBF13F3EBA485E06826FD8A38F4B4C1380DF21A1F* ___m_Toggle6Dof;
 	Button_t6786514A57F7AFDEE5431112FEA0CAB24F5AE098* ___m_ButtonHandInput;
 };
-struct ImageDetector_XREAL3_t1D8AF176257D29F896254BF01531B9C56FB18174  : public MonoBehaviour_t532A11E69716D348D8AA7F854AFCBFCB8AD17F71
+struct ImageDetectionRGB_t5B71E9451BF48DEB29DE288FF787FC08E6B061D6  : public MonoBehaviour_t532A11E69716D348D8AA7F854AFCBFCB8AD17F71
 {
 	RawImage_tFF12F7DB574FBDC1863CF607C7A12A5D9F8D6179* ___m_OutputImage;
 	String_t* ___m_CascadeFileName;
@@ -7078,7 +7077,6 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void MonoBehaviour__ctor_m592DB0105CA0BC97AA1
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* String_Format_mFB7DA489BD99F4670881FF50EC017BFB0A5C0987 (String_t* ___0_format, RuntimeObject* ___1_arg0, RuntimeObject* ___2_arg1, const RuntimeMethod* method) ;
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t Vector2Int_get_x_mA2CACB1B6E6B5AD0CCC32B2CD2EDCE3ECEB50576_inline (Vector2Int_t69B2886EBAB732D9B880565E18E7568F3DE0CE6A* __this, const RuntimeMethod* method) ;
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t Vector2Int_get_y_m48454163ECF0B463FB5A16A0C4FC4B14DB0768B3_inline (Vector2Int_t69B2886EBAB732D9B880565E18E7568F3DE0CE6A* __this, const RuntimeMethod* method) ;
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Imgproc_putText_mD7649282A14661DA0A088B40D4D851C7A373054B (Mat_t63C614C1527F3B965A572FEA6C95C5552E219875* ___0_img, String_t* ___1_text, Point_t25762AFCB396A1DFA7BB5E179C06F81CB8242682* ___2_org, int32_t ___3_fontFace, double ___4_fontScale, Scalar_tE735F77B112DB70B398114EC1C89E947307001D7* ___5_color, int32_t ___6_thickness, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* String_Format_mA8DBB4C2516B9723C5A41E6CB1E2FAF4BBE96DD8 (String_t* ___0_format, RuntimeObject* ___1_arg0, const RuntimeMethod* method) ;
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Vector2Int__ctor_mC20D1312133EB8CB63EC11067088B043660F11CE_inline (Vector2Int_t69B2886EBAB732D9B880565E18E7568F3DE0CE6A* __this, int32_t ___0_x, int32_t ___1_y, const RuntimeMethod* method) ;
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C1F Color_get_green_mEB001F2CD8C68C6BBAEF9101990B779D3AA2A6EF_inline (const RuntimeMethod* method) ;
@@ -14397,7 +14395,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void FaceDetectionRGB__ctor_mFF906ACAF40849AF
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
 // Method Definition Index: 119697
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ImageDetector_XREAL3_Start_mD1B42C9082DA523FFC83C281C6D54189C6BD41A4 (ImageDetector_XREAL3_t1D8AF176257D29F896254BF01531B9C56FB18174* __this, const RuntimeMethod* method) 
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ImageDetectionRGB_Start_mFD6F8499D8FAC3DCE8669F60ACFF71E29CBF4234 (ImageDetectionRGB_t5B71E9451BF48DEB29DE288FF787FC08E6B061D6* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
@@ -14408,22 +14406,22 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ImageDetector_XREAL3_Start_mD1B42C9082DA
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&MatOfRect_tB1334E055B3A1F8C7643B668C1DF156590146815_il2cpp_TypeInfo_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Path_t8A38A801D0219E8209C1B1D90D82D4D755D998BC_il2cpp_TypeInfo_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&SingletonMonoBehaviour_1_CreateSingleton_m092393F76D86D7B2A2253CDDA7C78F7C9E60D417_RuntimeMethod_var);
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral337FF1F4A0C807B605A341D2CB5EC505AC651C08);
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral62530265ED16E1750CDB9CD1B6DB1F0D73A2CF28);
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral92A8B7C7420655471E4AF5D4EF01A000274BC628);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral27B3CA5A35A5446CEB8A2CB04799D28C6B48391F);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral91F7F7C3D698AED055B1B36276274A884D1987D6);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralA0DAAE86C897AEBCDF1E61A30AFE96418314B5F0);
 		s_Il2CppMethodInitialized = true;
 	}
 	String_t* V_0 = NULL;
 	{
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:68>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:59>
 		XREALRGBCameraTexture_t28BD01CD7B28B35ED39B6686BFE5335DCE79BB99* L_0;
 		L_0 = SingletonMonoBehaviour_1_CreateSingleton_m092393F76D86D7B2A2253CDDA7C78F7C9E60D417(SingletonMonoBehaviour_1_CreateSingleton_m092393F76D86D7B2A2253CDDA7C78F7C9E60D417_RuntimeMethod_var);
 		__this->___m_RGBCameraTexture = L_0;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___m_RGBCameraTexture), (void*)L_0);
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:71>
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:72>
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:73>
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:74>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:61>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:62>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:63>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:64>
 		il2cpp_codegen_runtime_class_init_inline(Application_tDB03BE91CDF0ACA614A5E0B67CFB77C44EB19B21_il2cpp_TypeInfo_var);
 		String_t* L_1;
 		L_1 = Application_get_streamingAssetsPath_mB904BCD9A7A4F18A52C175DE4A81F5DC3010CDB5(NULL);
@@ -14432,19 +14430,19 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ImageDetector_XREAL3_Start_mD1B42C9082DA
 		String_t* L_3;
 		L_3 = Path_Combine_m1ADAC05CDA2D1D61B172DF65A81E86592696BEAE(L_1, L_2, NULL);
 		V_0 = L_3;
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:76>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:66>
 		String_t* L_4 = V_0;
 		String_t* L_5;
-		L_5 = String_Concat_m9E3155FB84015C823606188F53B47CB44C444991(_stringLiteral92A8B7C7420655471E4AF5D4EF01A000274BC628, L_4, NULL);
+		L_5 = String_Concat_m9E3155FB84015C823606188F53B47CB44C444991(_stringLiteral91F7F7C3D698AED055B1B36276274A884D1987D6, L_4, NULL);
 		il2cpp_codegen_runtime_class_init_inline(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var);
 		Debug_Log_m87A9A3C761FF5C43ED8A53B16190A53D08F818BB(L_5, NULL);
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:77>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:67>
 		String_t* L_6 = V_0;
 		CascadeClassifier_t5318FB3BD2C54509C35CA816727370863969D9AE* L_7 = (CascadeClassifier_t5318FB3BD2C54509C35CA816727370863969D9AE*)il2cpp_codegen_object_new(CascadeClassifier_t5318FB3BD2C54509C35CA816727370863969D9AE_il2cpp_TypeInfo_var);
 		CascadeClassifier__ctor_m5AB06705FF6E4E4FF4C8A09BEDCEED56AD7B217B(L_7, L_6, NULL);
 		__this->___m_Cascade = L_7;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___m_Cascade), (void*)L_7);
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:79>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:69>
 		CascadeClassifier_t5318FB3BD2C54509C35CA816727370863969D9AE* L_8 = __this->___m_Cascade;
 		NullCheck(L_8);
 		bool L_9;
@@ -14455,33 +14453,32 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ImageDetector_XREAL3_Start_mD1B42C9082DA
 		}
 	}
 	{
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:81>
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:82>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:71>
 		il2cpp_codegen_runtime_class_init_inline(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var);
-		Debug_LogError_mB00B2B4468EF3CAF041B038D840820FB84C924B2(_stringLiteral62530265ED16E1750CDB9CD1B6DB1F0D73A2CF28, NULL);
+		Debug_LogError_mB00B2B4468EF3CAF041B038D840820FB84C924B2(_stringLiteral27B3CA5A35A5446CEB8A2CB04799D28C6B48391F, NULL);
 		goto IL_005b;
 	}
 
 IL_0051:
 	{
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:86>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:75>
 		il2cpp_codegen_runtime_class_init_inline(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var);
-		Debug_Log_m87A9A3C761FF5C43ED8A53B16190A53D08F818BB(_stringLiteral337FF1F4A0C807B605A341D2CB5EC505AC651C08, NULL);
+		Debug_Log_m87A9A3C761FF5C43ED8A53B16190A53D08F818BB(_stringLiteralA0DAAE86C897AEBCDF1E61A30AFE96418314B5F0, NULL);
 	}
 
 IL_005b:
 	{
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:89>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:78>
 		MatOfRect_tB1334E055B3A1F8C7643B668C1DF156590146815* L_10 = (MatOfRect_tB1334E055B3A1F8C7643B668C1DF156590146815*)il2cpp_codegen_object_new(MatOfRect_tB1334E055B3A1F8C7643B668C1DF156590146815_il2cpp_TypeInfo_var);
 		MatOfRect__ctor_mC5D8518F3D1102FA104088B79FCC8AA5216A2F97(L_10, NULL);
 		__this->___m_Detections = L_10;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___m_Detections), (void*)L_10);
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:90>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:79>
 		return;
 	}
 }
 // Method Definition Index: 119698
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ImageDetector_XREAL3_Update_mEF6F22CD09DB063E47639052C398C08589174E70 (ImageDetector_XREAL3_t1D8AF176257D29F896254BF01531B9C56FB18174* __this, const RuntimeMethod* method) 
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ImageDetectionRGB_Update_mB1549D8D5D7F9C5F5F6DED05599EADCE15BC3CE7 (ImageDetectionRGB_t5B71E9451BF48DEB29DE288FF787FC08E6B061D6* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
@@ -14495,9 +14492,8 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ImageDetector_XREAL3_Update_mEF6F22CD09D
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Size_t0BE799C510D0E483D534EF12B8A1D68E1A5C76CC_il2cpp_TypeInfo_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4_il2cpp_TypeInfo_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Utils_t6EA15D2A1BD8A3D02F0866C6D0E6722465021329_il2cpp_TypeInfo_var);
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral26F5F738913DA6612EEB3D4B9EDA3591DB547446);
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral62B3CC9AE7B5F1C066BA4643AD116DB0348A8CAA);
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral676762BBBCBB80AF4E667AE5CBCD76FA20446F82);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral490D23023D99A117995BA1CCCDA7E162D3AB9B2D);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralC6A38B66F7ADFA60467938582A772E0A1875B64F);
 		s_Il2CppMethodInitialized = true;
 	}
 	Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* V_0 = NULL;
@@ -14507,10 +14503,10 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ImageDetector_XREAL3_Update_mEF6F22CD09D
 	int32_t V_4 = 0;
 	Rect_tBE1B7FF0DEE1265DD66FED309EB53E20F8333C82* V_5 = NULL;
 	{
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:95>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:83>
 		int32_t L_0 = __this->___m_FrameCount;
 		__this->___m_FrameCount = ((int32_t)il2cpp_codegen_add(L_0, 1));
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:96>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:84>
 		int32_t L_1 = __this->___m_FrameCount;
 		int32_t L_2 = __this->___m_DetectionInterval;
 		if (!((int32_t)(L_1%L_2)))
@@ -14519,23 +14515,23 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ImageDetector_XREAL3_Update_mEF6F22CD09D
 		}
 	}
 	{
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:96>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:84>
 		return;
 	}
 
 IL_001e:
 	{
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:99>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:86>
 		XREALRGBCameraTexture_t28BD01CD7B28B35ED39B6686BFE5335DCE79BB99* L_3 = __this->___m_RGBCameraTexture;
 		NullCheck(L_3);
 		Texture2DU5BU5D_t05332F1E3F7D4493E304C702201F9BE4F9236191* L_4;
 		L_4 = XREALRGBCameraTexture_GetYUVFormatTextures_m1C4568721C9ABA839E7CD08244406CA8D764D44D(L_3, NULL);
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:100>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:87>
 		NullCheck(L_4);
 		int32_t L_5 = 0;
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_6 = (L_4)->GetAt(static_cast<il2cpp_array_size_t>(L_5));
 		V_0 = L_6;
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:101>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:88>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_7 = V_0;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_8;
@@ -14546,13 +14542,13 @@ IL_001e:
 		}
 	}
 	{
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:101>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:88>
 		return;
 	}
 
 IL_0036:
 	{
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:104>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:90>
 		Mat_t63C614C1527F3B965A572FEA6C95C5552E219875* L_9 = __this->___m_GrayMat;
 		if (L_9)
 		{
@@ -14560,7 +14556,7 @@ IL_0036:
 		}
 	}
 	{
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:106>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:92>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_10 = V_0;
 		NullCheck(L_10);
 		int32_t L_11;
@@ -14575,7 +14571,7 @@ IL_0036:
 		Mat__ctor_m0B3B26A3BA6F97AB00B308B798383746116E8058(L_15, L_11, L_13, L_14, NULL);
 		__this->___m_GrayMat = L_15;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___m_GrayMat), (void*)L_15);
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:107>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:93>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_16 = V_0;
 		NullCheck(L_16);
 		int32_t L_17;
@@ -14589,7 +14585,7 @@ IL_0036:
 		Mat__ctor_m0B3B26A3BA6F97AB00B308B798383746116E8058(L_21, L_17, L_19, L_20, NULL);
 		__this->___m_RGBAMat = L_21;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___m_RGBAMat), (void*)L_21);
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:108>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:94>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_22 = V_0;
 		NullCheck(L_22);
 		int32_t L_23;
@@ -14602,7 +14598,7 @@ IL_0036:
 		Texture2D__ctor_mECF60A9EC0638EC353C02C8E99B6B465D23BE917(L_26, L_23, L_25, 4, (bool)0, NULL);
 		__this->___m_OutputTexture = L_26;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___m_OutputTexture), (void*)L_26);
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:110>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:96>
 		RawImage_tFF12F7DB574FBDC1863CF607C7A12A5D9F8D6179* L_27 = __this->___m_OutputImage;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_28;
@@ -14613,7 +14609,7 @@ IL_0036:
 		}
 	}
 	{
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:111>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:97>
 		RawImage_tFF12F7DB574FBDC1863CF607C7A12A5D9F8D6179* L_29 = __this->___m_OutputImage;
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_30 = __this->___m_OutputTexture;
 		NullCheck(L_29);
@@ -14622,7 +14618,7 @@ IL_0036:
 
 IL_00b1:
 	{
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:113>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:99>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_31 = V_0;
 		NullCheck(L_31);
 		int32_t L_32;
@@ -14636,31 +14632,31 @@ IL_00b1:
 		int32_t L_37 = L_36;
 		RuntimeObject* L_38 = Box(il2cpp_defaults.int32_class, &L_37);
 		String_t* L_39;
-		L_39 = String_Format_mFB7DA489BD99F4670881FF50EC017BFB0A5C0987(_stringLiteral62B3CC9AE7B5F1C066BA4643AD116DB0348A8CAA, L_34, L_38, NULL);
+		L_39 = String_Format_mFB7DA489BD99F4670881FF50EC017BFB0A5C0987(_stringLiteralC6A38B66F7ADFA60467938582A772E0A1875B64F, L_34, L_38, NULL);
 		il2cpp_codegen_runtime_class_init_inline(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var);
 		Debug_Log_m87A9A3C761FF5C43ED8A53B16190A53D08F818BB(L_39, NULL);
 	}
 
 IL_00d6:
 	{
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:117>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:102>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_40 = V_0;
 		Mat_t63C614C1527F3B965A572FEA6C95C5552E219875* L_41 = __this->___m_GrayMat;
 		il2cpp_codegen_runtime_class_init_inline(Utils_t6EA15D2A1BD8A3D02F0866C6D0E6722465021329_il2cpp_TypeInfo_var);
 		Utils_texture2DToMat_m719D7CF7DB7529D4ED317A7AA5FBAFEED5FB6531(L_40, L_41, (bool)1, 0, NULL);
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:120>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:103>
 		Mat_t63C614C1527F3B965A572FEA6C95C5552E219875* L_42 = __this->___m_GrayMat;
 		Mat_t63C614C1527F3B965A572FEA6C95C5552E219875* L_43 = __this->___m_RGBAMat;
 		Imgproc_cvtColor_mA0A5A6154878F195F2F71751D9F5068822833004(L_42, L_43, ((int32_t)9), NULL);
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:123>
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:124>
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:125>
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:126>
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:127>
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:128>
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:129>
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:130>
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:131>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:105>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:106>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:107>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:108>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:109>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:110>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:111>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:112>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:113>
 		CascadeClassifier_t5318FB3BD2C54509C35CA816727370863969D9AE* L_44 = __this->___m_Cascade;
 		Mat_t63C614C1527F3B965A572FEA6C95C5552E219875* L_45 = __this->___m_GrayMat;
 		MatOfRect_tB1334E055B3A1F8C7643B668C1DF156590146815* L_46 = __this->___m_Detections;
@@ -14684,12 +14680,12 @@ IL_00d6:
 		Size__ctor_mD7D3D4B7411F9791AFE27A8D82C9D5091ED56EE6(L_58, ((double)L_55), ((double)L_57), NULL);
 		NullCheck(L_44);
 		CascadeClassifier_detectMultiScale_mDB581A7B63620E88CB7F4010EB7BBF04CCAD9F0E(L_44, L_45, L_46, L_47, L_48, 0, L_53, L_58, NULL);
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:134>
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:135>
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:136>
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:137>
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:138>
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:139>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:115>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:116>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:117>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:118>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:119>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:120>
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F* L_59 = (Color_tD001788D726C3A7F1379BEED0260B9591F440C1F*)(&__this->___m_DetectionColor);
 		float L_60 = L_59->___r;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F* L_61 = (Color_tD001788D726C3A7F1379BEED0260B9591F440C1F*)(&__this->___m_DetectionColor);
@@ -14699,35 +14695,35 @@ IL_00d6:
 		Scalar_tE735F77B112DB70B398114EC1C89E947307001D7* L_65 = (Scalar_tE735F77B112DB70B398114EC1C89E947307001D7*)il2cpp_codegen_object_new(Scalar_tE735F77B112DB70B398114EC1C89E947307001D7_il2cpp_TypeInfo_var);
 		Scalar__ctor_m8155B1108B5496DCE1BC374D3983C4F96490B339(L_65, ((double)((float)il2cpp_codegen_multiply(L_60, (255.0f)))), ((double)((float)il2cpp_codegen_multiply(L_62, (255.0f)))), ((double)((float)il2cpp_codegen_multiply(L_64, (255.0f)))), (255.0), NULL);
 		V_1 = L_65;
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:141>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:122>
 		MatOfRect_tB1334E055B3A1F8C7643B668C1DF156590146815* L_66 = __this->___m_Detections;
 		NullCheck(L_66);
 		RectU5BU5D_t8942184605E800172E5E0D0B296D57235BB5362E* L_67;
 		L_67 = MatOfRect_toArray_m559008EBCDE91BBA5AFFFBAD0DBC5314B2FDA66F(L_66, NULL);
 		V_2 = L_67;
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:142>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:123>
 		RectU5BU5D_t8942184605E800172E5E0D0B296D57235BB5362E* L_68 = V_2;
 		V_3 = L_68;
 		V_4 = 0;
-		goto IL_023b;
+		goto IL_0205;
 	}
 
-IL_01b0:
+IL_01ad:
 	{
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:142>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:123>
 		RectU5BU5D_t8942184605E800172E5E0D0B296D57235BB5362E* L_69 = V_3;
 		int32_t L_70 = V_4;
 		NullCheck(L_69);
 		int32_t L_71 = L_70;
 		Rect_tBE1B7FF0DEE1265DD66FED309EB53E20F8333C82* L_72 = (L_69)->GetAt(static_cast<il2cpp_array_size_t>(L_71));
 		V_5 = L_72;
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:144>
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:145>
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:146>
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:147>
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:148>
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:149>
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:150>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:125>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:126>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:127>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:128>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:129>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:130>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:131>
 		Mat_t63C614C1527F3B965A572FEA6C95C5552E219875* L_73 = __this->___m_RGBAMat;
 		Rect_tBE1B7FF0DEE1265DD66FED309EB53E20F8333C82* L_74 = V_5;
 		NullCheck(L_74);
@@ -14754,75 +14750,55 @@ IL_01b0:
 		Scalar_tE735F77B112DB70B398114EC1C89E947307001D7* L_88 = V_1;
 		int32_t L_89 = __this->___m_LineThickness;
 		Imgproc_rectangle_mA4FC87890A333B6DD7D6F25024E766E8F6803A23(L_73, L_78, L_87, L_88, L_89, NULL);
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:152>
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:153>
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:154>
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:155>
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:156>
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:157>
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:158>
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:159>
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:160>
-		Mat_t63C614C1527F3B965A572FEA6C95C5552E219875* L_90 = __this->___m_RGBAMat;
-		Rect_tBE1B7FF0DEE1265DD66FED309EB53E20F8333C82* L_91 = V_5;
-		NullCheck(L_91);
-		int32_t L_92 = L_91->___x;
-		Rect_tBE1B7FF0DEE1265DD66FED309EB53E20F8333C82* L_93 = V_5;
+		int32_t L_90 = V_4;
+		V_4 = ((int32_t)il2cpp_codegen_add(L_90, 1));
+	}
+
+IL_0205:
+	{
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:123>
+		int32_t L_91 = V_4;
+		RectU5BU5D_t8942184605E800172E5E0D0B296D57235BB5362E* L_92 = V_3;
+		NullCheck(L_92);
+		if ((((int32_t)L_91) < ((int32_t)((int32_t)(((RuntimeArray*)L_92)->max_length)))))
+		{
+			goto IL_01ad;
+		}
+	}
+	{
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:134>
+		RectU5BU5D_t8942184605E800172E5E0D0B296D57235BB5362E* L_93 = V_2;
 		NullCheck(L_93);
-		int32_t L_94 = L_93->___y;
-		Point_t25762AFCB396A1DFA7BB5E179C06F81CB8242682* L_95 = (Point_t25762AFCB396A1DFA7BB5E179C06F81CB8242682*)il2cpp_codegen_object_new(Point_t25762AFCB396A1DFA7BB5E179C06F81CB8242682_il2cpp_TypeInfo_var);
-		Point__ctor_m0E943E97CC3013044DCC0A7F1FAD8694136AF591(L_95, ((double)L_92), ((double)((int32_t)il2cpp_codegen_subtract(L_94, 5))), NULL);
-		Scalar_tE735F77B112DB70B398114EC1C89E947307001D7* L_96 = V_1;
-		Imgproc_putText_mD7649282A14661DA0A088B40D4D851C7A373054B(L_90, _stringLiteral26F5F738913DA6612EEB3D4B9EDA3591DB547446, L_95, 0, (0.59999999999999998), L_96, 2, NULL);
-		int32_t L_97 = V_4;
-		V_4 = ((int32_t)il2cpp_codegen_add(L_97, 1));
-	}
-
-IL_023b:
-	{
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:142>
-		int32_t L_98 = V_4;
-		RectU5BU5D_t8942184605E800172E5E0D0B296D57235BB5362E* L_99 = V_3;
-		NullCheck(L_99);
-		if ((((int32_t)L_98) < ((int32_t)((int32_t)(((RuntimeArray*)L_99)->max_length)))))
+		if (!(((RuntimeArray*)L_93)->max_length))
 		{
-			goto IL_01b0;
+			goto IL_0227;
 		}
 	}
 	{
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:163>
-		RectU5BU5D_t8942184605E800172E5E0D0B296D57235BB5362E* L_100 = V_2;
-		NullCheck(L_100);
-		if (!(((RuntimeArray*)L_100)->max_length))
-		{
-			goto IL_0260;
-		}
-	}
-	{
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:164>
-		RectU5BU5D_t8942184605E800172E5E0D0B296D57235BB5362E* L_101 = V_2;
-		NullCheck(L_101);
-		int32_t L_102 = ((int32_t)(((RuntimeArray*)L_101)->max_length));
-		RuntimeObject* L_103 = Box(il2cpp_defaults.int32_class, &L_102);
-		String_t* L_104;
-		L_104 = String_Format_mA8DBB4C2516B9723C5A41E6CB1E2FAF4BBE96DD8(_stringLiteral676762BBBCBB80AF4E667AE5CBCD76FA20446F82, L_103, NULL);
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:135>
+		RectU5BU5D_t8942184605E800172E5E0D0B296D57235BB5362E* L_94 = V_2;
+		NullCheck(L_94);
+		int32_t L_95 = ((int32_t)(((RuntimeArray*)L_94)->max_length));
+		RuntimeObject* L_96 = Box(il2cpp_defaults.int32_class, &L_95);
+		String_t* L_97;
+		L_97 = String_Format_mA8DBB4C2516B9723C5A41E6CB1E2FAF4BBE96DD8(_stringLiteral490D23023D99A117995BA1CCCDA7E162D3AB9B2D, L_96, NULL);
 		il2cpp_codegen_runtime_class_init_inline(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var);
-		Debug_Log_m87A9A3C761FF5C43ED8A53B16190A53D08F818BB(L_104, NULL);
+		Debug_Log_m87A9A3C761FF5C43ED8A53B16190A53D08F818BB(L_97, NULL);
 	}
 
-IL_0260:
+IL_0227:
 	{
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:167>
-		Mat_t63C614C1527F3B965A572FEA6C95C5552E219875* L_105 = __this->___m_RGBAMat;
-		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_106 = __this->___m_OutputTexture;
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:137>
+		Mat_t63C614C1527F3B965A572FEA6C95C5552E219875* L_98 = __this->___m_RGBAMat;
+		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_99 = __this->___m_OutputTexture;
 		il2cpp_codegen_runtime_class_init_inline(Utils_t6EA15D2A1BD8A3D02F0866C6D0E6722465021329_il2cpp_TypeInfo_var);
-		Utils_matToTexture2D_m27BE613AEB6E828D89074AAC587E0C2BD8E358D2_inline(L_105, L_106, (bool)1, 0, (bool)0, (bool)0, NULL);
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:168>
+		Utils_matToTexture2D_m27BE613AEB6E828D89074AAC587E0C2BD8E358D2_inline(L_98, L_99, (bool)1, 0, (bool)0, (bool)0, NULL);
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:138>
 		return;
 	}
 }
 // Method Definition Index: 119699
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ImageDetector_XREAL3_OnDestroy_m2EE4ECB80F607D09BE41990ED3D04540565061BF (ImageDetector_XREAL3_t1D8AF176257D29F896254BF01531B9C56FB18174* __this, const RuntimeMethod* method) 
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ImageDetectionRGB_OnDestroy_mD14C63A98E9A9AB3244FAE1E124CAD933DB6610B (ImageDetectionRGB_t5B71E9451BF48DEB29DE288FF787FC08E6B061D6* __this, const RuntimeMethod* method) 
 {
 	CascadeClassifier_t5318FB3BD2C54509C35CA816727370863969D9AE* G_B2_0 = NULL;
 	CascadeClassifier_t5318FB3BD2C54509C35CA816727370863969D9AE* G_B1_0 = NULL;
@@ -14833,7 +14809,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ImageDetector_XREAL3_OnDestroy_m2EE4ECB8
 	MatOfRect_tB1334E055B3A1F8C7643B668C1DF156590146815* G_B11_0 = NULL;
 	MatOfRect_tB1334E055B3A1F8C7643B668C1DF156590146815* G_B10_0 = NULL;
 	{
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:172>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:142>
 		CascadeClassifier_t5318FB3BD2C54509C35CA816727370863969D9AE* L_0 = __this->___m_Cascade;
 		CascadeClassifier_t5318FB3BD2C54509C35CA816727370863969D9AE* L_1 = L_0;
 		if (L_1)
@@ -14855,7 +14831,7 @@ IL_000c:
 
 IL_0011:
 	{
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:173>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:143>
 		Mat_t63C614C1527F3B965A572FEA6C95C5552E219875* L_2 = __this->___m_GrayMat;
 		Mat_t63C614C1527F3B965A572FEA6C95C5552E219875* L_3 = L_2;
 		if (L_3)
@@ -14877,7 +14853,7 @@ IL_001d:
 
 IL_0022:
 	{
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:174>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:144>
 		Mat_t63C614C1527F3B965A572FEA6C95C5552E219875* L_4 = __this->___m_RGBAMat;
 		Mat_t63C614C1527F3B965A572FEA6C95C5552E219875* L_5 = L_4;
 		if (L_5)
@@ -14899,7 +14875,7 @@ IL_002e:
 
 IL_0033:
 	{
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:175>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:145>
 		MatOfRect_tB1334E055B3A1F8C7643B668C1DF156590146815* L_6 = __this->___m_Detections;
 		MatOfRect_tB1334E055B3A1F8C7643B668C1DF156590146815* L_7 = L_6;
 		if (L_7)
@@ -14917,12 +14893,12 @@ IL_003e:
 	{
 		NullCheck(G_B11_0);
 		DisposableObject_Dispose_m470D40F22D92B4DFA3B83767935ABAF0B26A8C9A(G_B11_0, NULL);
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:176>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:146>
 		return;
 	}
 }
 // Method Definition Index: 119700
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ImageDetector_XREAL3__ctor_mDB6261122F6D32B4263AB446F5AD95475F6E1885 (ImageDetector_XREAL3_t1D8AF176257D29F896254BF01531B9C56FB18174* __this, const RuntimeMethod* method) 
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ImageDetectionRGB__ctor_mCDE16CF1A9F1439BBB955913AC399734CABF6619 (ImageDetectionRGB_t5B71E9451BF48DEB29DE288FF787FC08E6B061D6* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
@@ -14931,30 +14907,30 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ImageDetector_XREAL3__ctor_mDB6261122F6D
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:19>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:18>
 		__this->___m_CascadeFileName = _stringLiteralA6C0F52512622C7E088389B5ECF84B0EB4226236;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___m_CascadeFileName), (void*)_stringLiteralA6C0F52512622C7E088389B5ECF84B0EB4226236);
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:24>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:22>
 		__this->___m_ScaleFactor = (1.1000000000000001);
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:29>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:26>
 		__this->___m_MinNeighbors = 3;
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:33>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:29>
 		Vector2Int_t69B2886EBAB732D9B880565E18E7568F3DE0CE6A L_0;
 		memset((&L_0), 0, sizeof(L_0));
 		Vector2Int__ctor_mC20D1312133EB8CB63EC11067088B043660F11CE_inline((&L_0), ((int32_t)50), ((int32_t)50), NULL);
 		__this->___m_MinDetectionSize = L_0;
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:37>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:32>
 		Vector2Int_t69B2886EBAB732D9B880565E18E7568F3DE0CE6A L_1;
 		memset((&L_1), 0, sizeof(L_1));
 		Vector2Int__ctor_mC20D1312133EB8CB63EC11067088B043660F11CE_inline((&L_1), ((int32_t)500), ((int32_t)500), NULL);
 		__this->___m_MaxDetectionSize = L_1;
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:41>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:35>
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_2;
 		L_2 = Color_get_green_mEB001F2CD8C68C6BBAEF9101990B779D3AA2A6EF_inline(NULL);
 		__this->___m_DetectionColor = L_2;
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:46>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:39>
 		__this->___m_LineThickness = 3;
-		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetector_XREAL3.cs:51>
+		//<source_info:/Users/nhi/Documents/GitHub/ISee/Assets/ImageDetection_XREAL3.cs:43>
 		__this->___m_DetectionInterval = 4;
 		MonoBehaviour__ctor_m592DB0105CA0BC97AA1C5F4AD27B12D68A3B7C1E(__this, NULL);
 		return;
