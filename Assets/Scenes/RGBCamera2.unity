@@ -4512,7 +4512,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0, b: 0, a: 0.94509804}
+  m_Color: {r: 1, g: 0, b: 0, a: 0.15686275}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -4816,7 +4816,6 @@ GameObject:
   - component: {fileID: 1440349148}
   - component: {fileID: 1440349147}
   - component: {fileID: 1440349151}
-  - component: {fileID: 1440349152}
   m_Layer: 5
   m_Name: RGBCamera
   m_TagString: Untagged
@@ -4915,7 +4914,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1440349145}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9e244025fb7d41deab5766456b5ce80e, type: 3}
   m_Name: 
@@ -4924,24 +4923,6 @@ MonoBehaviour:
   m_OutputImage: {fileID: 1743631855}
   protoFile: deploy.prototxt
   modelFile: res10_300x300_ssd_iter_140000_fp16.caffemodel
---- !u!114 &1440349152
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1440349145}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d17d6dc1f26f594cba1f5eefc87b18d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Unity.XR.XREAL.Samples.ObjectDetectionDNN
-  m_CameraManager: {fileID: 1165113641}
-  m_OutputImage: {fileID: 1743631855}
-  protoFile: SSD_MobileNet_prototxt.txt
-  modelFile: SSD_MobileNet.caffemodel
-  popupController: {fileID: 1391892279}
-  faceDetectedMessage: Face detected
 --- !u!1 &1441414884
 GameObject:
   m_ObjectHideFlags: 0
@@ -6047,7 +6028,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1941142358
 Transform:
   m_ObjectHideFlags: 0
@@ -6080,6 +6061,7 @@ MonoBehaviour:
   _resources: {fileID: 11400000, guid: 4bdfe4ce1192248c69b07ffd4bb583c2, type: 2}
   _preview: {fileID: 1743631855}
   _markerPrefab: {fileID: 4536004240564693993, guid: 60564bd5cdc8546268601d4f7d6ed7cc, type: 3}
+  _arCameraManager: {fileID: 1165113641}
 --- !u!114 &1941142360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6093,12 +6075,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _generatorShader: {fileID: 4800000, guid: 3f7d8db4748f54c638a46cec0b0e61f8, type: 3}
-  _sourceType: 2
+  _sourceType: 5
   _outputResolution: {x: 1080, y: 1080}
   _outputDestination: {fileID: 0}
   <SourceTexture>k__BackingField: {fileID: 0}
   _sourceVideo: {fileID: 0}
-  <SourceCamera>k__BackingField: {fileID: 0}
+  <SourceCamera>k__BackingField: {fileID: 1165113645}
   _sourceUrl: 
   _sourceName: HP Wide Vision HD Camera
   _deviceResolution: {x: 1920, y: 1080}
@@ -6135,7 +6117,7 @@ MonoBehaviour:
   <trackablesChanged>k__BackingField:
     m_PersistentCalls:
       m_Calls: []
-  m_PlanePrefab: {fileID: 1585201990951412, guid: fdca5039fdd5748ae834415781456047, type: 3}
+  m_PlanePrefab: {fileID: 1585201990951412, guid: d16dd8da7e4ccbe42b1b4a344a72ecbb, type: 3}
   m_DetectionMode: -1
 --- !u!1 &2061560064
 GameObject:

@@ -353,6 +353,20 @@ public class PopupController : MonoBehaviour
         fadeRoutine = StartCoroutine(ShowAndAutoHideRoutine());
     }
 
+    // New helper: show only if popup is not currently visible or animating (prevents repeated Show() spam)
+    public void ShowIfNotVisible(string message)
+    {
+        // Ensure canvasGroup is present
+        if (canvasGroup == null)
+            TryGetComponent(out canvasGroup);
+
+        // If already visible (alpha > tiny threshold) or currently animating, skip
+        if ((canvasGroup != null && canvasGroup.alpha > 0.01f) || fadeRoutine != null)
+            return;
+
+        Show(message);
+    }
+    
     IEnumerator ShowAndAutoHideRoutine()
     {
         if (debugPlacement) Debug.Log("[PopupController] ShowAndAutoHideRoutine: started");

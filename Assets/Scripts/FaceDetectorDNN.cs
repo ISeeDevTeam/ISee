@@ -10,6 +10,7 @@ using OpenCVForUnity.UnityUtils;
 
 using System.Collections.Generic;
 using System.IO;
+using OpenCVForUnity.UnityIntegration;
 using Rect = UnityEngine.Rect;
 
 namespace Unity.XR.XREAL.Samples
@@ -25,6 +26,13 @@ namespace Unity.XR.XREAL.Samples
         [Header("DNN Model Files (StreamingAssets)")]
         public string protoFile = "deploy.prototxt";
         public string modelFile = "res10_300x300_ssd_iter_140000_fp16.caffemodel";
+
+        // New: assign this in the inspector (or via code) so face detections can trigger the popup
+        [Header("Notifications")]
+        [Tooltip("Optional PopupController to show notifications when faces are detected.")]
+        public PopupController popupController;
+        [Tooltip("Message shown when a face is first detected.")]
+        public string faceDetectedMessage = "Face detected";
 
         // ------------------------------
         // Mats & textures
@@ -71,6 +79,10 @@ namespace Unity.XR.XREAL.Samples
                 this.rect = rect;
             }
         }
+
+        // runtime: remember last detections so we can detect transition 0 -> >0
+        private List<DetectedFace> m_LastFaces = new List<DetectedFace>();
+        private bool m_WasFacePresent = false;
 
         void OnEnable()
         {
@@ -176,6 +188,17 @@ namespace Unity.XR.XREAL.Samples
 
                 m_OutputTexture = new Texture2D(width, height, TextureFormat.RGB24, false);
                 m_OutputImage.texture = m_OutputTexture;
+                
+                // When you create the output texture (inside the initialization block in ProcessCameraImage),
+                // ensure the RawImage uses the matching vertical orientation. Add this line after assigning m_OutputImage.texture:
+                // m_OutputImage.uvRect = new Rect(0f, 1f, 1f, -1f); // flips the UV vertically so texture matches Mat orientation
+                
+                // Use default UV rect (no forced flip) and set the RawImage to the native texture size
+                // to avoid stretching. If you still need to flip due to camera orientation, flip the Mat instead,
+                // but don't flip both Mat and UV rect.
+                // Ensure texture is assigned first
+                m_OutputImage.texture = m_OutputTexture;
+                m_OutputImage.uvRect = new Rect(0f, 0f, 1f, 1f);
 
                 var planeY = image.GetPlane(0);
                 var planeU = image.GetPlane(1);
@@ -217,18 +240,43 @@ namespace Unity.XR.XREAL.Samples
             // ------------------------------
             // Detect faces every DETECTION_INTERVAL
             // ------------------------------
-            List<DetectedFace> faces = new List<DetectedFace>();
+            List<DetectedFace> faces;
             if (Time.time - m_LastDetectionTime > DETECTION_INTERVAL)
             {
+                // Run a fresh detection and remember results
                 faces = RunDetection(m_ResizedMat, width, height);
+                m_LastFaces = faces;
                 m_LastDetectionTime = Time.time;
+
+                // If we have a popup controller and we've transitioned from no-face -> face, trigger notification
+                if (popupController != null)
+                {
+                    if (faces.Count > 0 && !m_WasFacePresent)
+                    {
+                        // Show the popup (safe helper avoids spamming)
+                        popupController.ShowIfNotVisible(string.IsNullOrEmpty(faceDetectedMessage) ? null : faceDetectedMessage);
+                        m_WasFacePresent = true;
+                    }
+                    else if (faces.Count == 0)
+                    {
+                        // reset flag so next appearance will trigger again
+                        m_WasFacePresent = false;
+                    }
+                }
+            }
+            else
+            {
+                // use last known detections when not running detection this frame
+                faces = (m_LastFaces != null) ? m_LastFaces : new List<DetectedFace>();
             }
 
             // ------------------------------
             // Draw
             // ------------------------------
             DrawFaces(m_RGBMat, faces);
-            Utils.matToTexture2D(m_RGBMat, m_OutputTexture);
+            // Deprecated: Utils.matToTexture2D can cause issues if the Mat is not in the expected format.
+            // Utils.matToTexture2D(m_RGBMat, m_OutputTexture);
+            OpenCVMatUtils.MatToTexture2D(m_RGBMat, m_OutputTexture);
         }
 
         // ------------------------------
@@ -245,19 +293,32 @@ namespace Unity.XR.XREAL.Samples
 
             int count = detections.size(2);
             float[] data = new float[7]; // reuse
+            
+            // scale factors from DNN input back to original camera frame
+            // float scaleX = (float)originalWidth / (float)resized.cols();
+            // float scaleY = (float)originalHeight / (float)resized.rows();
 
             for (int i = 0; i < count; i++)
             {
                 detections.get(new int[] { 0, 0, i, 0 }, data);
                 float confidence = data[2];
-                if (confidence < 0.6f)
+                if (confidence < 0.5f)
                     continue;
 
                 float x1 = data[3] * originalWidth;
                 float y1 = data[4] * originalHeight;
                 float x2 = data[5] * originalWidth;
                 float y2 = data[6] * originalHeight;
+                
+                // map back to original full-resolution frame
+                // float origX1 = x1 * scaleX;
+                // float origY1 = y1 * scaleY;
+                // float origX2 = x2 * scaleX;
+                // float origY2 = y2 * scaleY;
+                // DNN returns normalized coordinates (0..1) relative to the input image.
+                // Map them directly to the original camera frame size.
 
+                // faces.Add(new DetectedFace(confidence, new Rect(origX1, origY1, origX2 - origX1, origY2 - origY1)));
                 faces.Add(new DetectedFace(confidence, new Rect(x1, y1, x2 - x1, y2 - y1)));
             }
 
@@ -272,11 +333,51 @@ namespace Unity.XR.XREAL.Samples
         // ------------------------------
         void DrawFaces(Mat rgb, List<DetectedFace> faces)
         {
+            int fontFace = Imgproc.FONT_HERSHEY_SIMPLEX;
+            double fontScale = 0.6;
+            int thickness = 2;
+            int padding = 6;
+            
             foreach (var face in faces)
             {
-                Imgproc.rectangle(rgb, new Point(face.rect.x, face.rect.y),
-                                         new Point(face.rect.x + face.rect.width, face.rect.y + face.rect.height),
-                                         new Scalar(0, 255, 0), 3);
+                // Imgproc.rectangle(rgb, new Point(face.rect.x, face.rect.y),
+                //                          new Point(face.rect.x + face.rect.width, face.rect.y + face.rect.height),
+                //                          new Scalar(0, 255, 0), 3);
+                
+                // Draw bounding box
+                Point tl = new Point(face.rect.x, face.rect.y);
+                Point br = new Point(face.rect.x + face.rect.width, face.rect.y + face.rect.height);
+                Imgproc.rectangle(rgb, tl, br, new Scalar(0, 255, 0), 3);
+
+                // Build label text
+                string label = string.Format("Person {0:F1}%", face.confidence * 100f);
+
+                // Measure text size using int[] baseline as required by OpenCVForUnity wrapper
+                int[] baseLineArr = new int[1];
+                Size textSize = Imgproc.getTextSize(label, fontFace, fontScale, thickness, baseLineArr);
+                int baseLine = baseLineArr[0];
+
+                // Compute background rect (try above the box; if out of bounds, place below)
+                double bgX = face.rect.x;
+                double bgY = face.rect.y - textSize.height - baseLine - padding;
+                if (bgY < 0)
+                    bgY = face.rect.y + face.rect.height + padding; // place below if not enough space above
+
+                Point bgTl = new Point(bgX, bgY);
+                Point bgBr = new Point(bgX + textSize.width + padding * 2, bgY + textSize.height + baseLine + padding);
+
+                // Clamp to image bounds
+                bgTl.x = Mathf.Clamp((float)bgTl.x, 0f, rgb.cols() - 1);
+                bgTl.y = Mathf.Clamp((float)bgTl.y, 0f, rgb.rows() - 1);
+                bgBr.x = Mathf.Clamp((float)bgBr.x, 0f, rgb.cols() - 1);
+                bgBr.y = Mathf.Clamp((float)bgBr.y, 0f, rgb.rows() - 1);
+
+                // Draw filled background rectangle (use semi-opaque dark background for readability)
+                Imgproc.rectangle(rgb, bgTl, bgBr, new Scalar(0, 0, 0), -1);
+
+                // Draw text (origin is bottom-left)
+                Point textOrg = new Point(bgTl.x + padding, bgBr.y - baseLine - (double)padding / 2);
+                Imgproc.putText(rgb, label, textOrg, fontFace, fontScale, new Scalar(0, 255, 0), thickness);
             }
         }
     }
