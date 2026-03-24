@@ -1,3 +1,6 @@
+# ignore macOS custom folder view settings
+.DS_Store
+
 # ignore .idea folder and its subcontents
 /.idea/
 /.vscode/
