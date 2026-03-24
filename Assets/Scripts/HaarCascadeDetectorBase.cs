@@ -1,0 +1,166 @@
+﻿using UnityEngine;
+using OpenCVForUnity.CoreModule;
+using OpenCVForUnity.ImgprocModule;
+using OpenCVForUnity.ObjdetectModule;
+using OpenCVForUnity.UnityUtils;
+using System.IO;
+
+namespace Unity.XR.XREAL.Samples
+{
+    /// <summary>
+    /// Reusable base for any Haar-cascade–based detector.
+    /// Subclasses only need to supply the cascade filename, detection parameters,
+    /// a box colour, and optional popup logic.
+    ///
+    /// Usage:
+    ///   public class CarDetector : HaarCascadeDetectorBase
+    ///   {
+    ///       protected override string CascadeFileName => "cars.xml";
+    ///       …
+    ///   }
+    /// </summary>
+    public abstract class HaarCascadeDetectorBase : MonoBehaviour, IDetector
+    {
+        // -------------------------------------------------------------------------
+        // Subclass must supply
+        // -------------------------------------------------------------------------
+
+        /// <summary>Filename of the cascade XML in StreamingAssets.</summary>
+        protected abstract string CascadeFileName { get; }
+
+        /// <summary>Colour of the drawn bounding box (R, G, B, A in 0-255).</summary>
+        protected abstract Scalar BoxColor { get; }
+
+        // -------------------------------------------------------------------------
+        // Optional overrides
+        // -------------------------------------------------------------------------
+
+        /// <summary>Scale factor for detectMultiScale (default 1.1).</summary>
+        protected virtual double ScaleFactor  => 1.1;
+        /// <summary>Min neighbours (default 3).</summary>
+        protected virtual int    MinNeighbors => 3;
+        /// <summary>Minimum detection size (default 48×48).</summary>
+        protected virtual Size   MinSize      => new Size(48, 48);
+        /// <summary>Maximum detection size (0 = unconstrained).</summary>
+        protected virtual Size   MaxSize      => new Size();
+
+        // -------------------------------------------------------------------------
+        // Inspector – shared notification wiring
+        // -------------------------------------------------------------------------
+        [Header("Notifications")]
+        [Tooltip("Optional PopupController to show a message on first detection.")]
+        public PopupController popupController;
+        [Tooltip("Message shown when the object is first detected.")]
+        public string detectedMessage = "Object detected";
+
+        // -------------------------------------------------------------------------
+        // Private state
+        // -------------------------------------------------------------------------
+        private CascadeClassifier m_Cascade;
+        private Mat               m_GrayMat;
+        private MatOfRect         m_Detections;
+        private bool              m_WasPresent;
+
+        // -------------------------------------------------------------------------
+        // IDetector
+        // -------------------------------------------------------------------------
+        public void Initialize(int width, int height)
+        {
+            m_GrayMat    = new Mat(height, width, CvType.CV_8UC1);
+            m_Detections = new MatOfRect();
+
+            LoadCascade();
+        }
+
+        public void ProcessFrame(Mat rgbMat)
+        {
+            if (m_Cascade == null || m_Cascade.empty())
+                return;
+
+            // Grayscale + histogram equalisation
+            Imgproc.cvtColor(rgbMat, m_GrayMat, Imgproc.COLOR_RGB2GRAY);
+            Imgproc.equalizeHist(m_GrayMat, m_GrayMat);
+
+            m_Cascade.detectMultiScale(
+                m_GrayMat, m_Detections,
+                ScaleFactor, MinNeighbors,
+                Objdetect.CASCADE_SCALE_IMAGE,
+                MinSize, MaxSize);
+
+            OpenCVForUnity.CoreModule.Rect[] rects = m_Detections.toArray();
+            bool hasDetections = rects != null && rects.Length > 0;
+
+            foreach (var r in rects)
+            {
+                Imgproc.rectangle(rgbMat,
+                    new Point(r.x, r.y),
+                    new Point(r.x + r.width, r.y + r.height),
+                    BoxColor, 3);
+
+                // Subclasses can override to add labels, landmarks, etc.
+                OnDrawDetection(rgbMat, r);
+            }
+
+            if (popupController != null)
+            {
+                if (hasDetections && !m_WasPresent)
+                    popupController.Show(detectedMessage);
+            }
+
+            m_WasPresent = hasDetections;
+        }
+
+        public void Dispose()
+        {
+            m_GrayMat?.Dispose();
+            m_Detections?.Dispose();
+            m_Cascade?.Dispose();
+        }
+
+        // -------------------------------------------------------------------------
+        // Optional hook — override to draw labels, landmarks, etc.
+        // -------------------------------------------------------------------------
+        protected virtual void OnDrawDetection(Mat rgbMat, OpenCVForUnity.CoreModule.Rect rect) { }
+
+        // -------------------------------------------------------------------------
+        // Cascade loading (handles Android StreamingAssets)
+        // -------------------------------------------------------------------------
+        private void LoadCascade()
+        {
+            string cascadePath = Path.Combine(Application.streamingAssetsPath, CascadeFileName);
+
+#if UNITY_ANDROID && !UNITY_EDITOR
+            string dest = Path.Combine(Application.persistentDataPath, CascadeFileName);
+            if (!File.Exists(dest))
+                File.WriteAllBytes(dest, ReadStreamingAsset(cascadePath));
+            cascadePath = dest;
+#endif
+
+            if (!File.Exists(cascadePath))
+            {
+                Debug.LogError($"[{GetType().Name}] Cascade not found: {cascadePath}");
+                return;
+            }
+
+            m_Cascade = new CascadeClassifier(cascadePath);
+            if (m_Cascade == null || m_Cascade.empty())
+            {
+                Debug.LogError($"[{GetType().Name}] Failed to load cascade: {cascadePath}");
+                return;
+            }
+
+            Debug.Log($"[{GetType().Name}] Loaded cascade: {cascadePath}");
+        }
+
+        private static byte[] ReadStreamingAsset(string path)
+        {
+            using var www = new UnityEngine.Networking.UnityWebRequest(path);
+            www.downloadHandler = new UnityEngine.Networking.DownloadHandlerBuffer();
+            var op = www.SendWebRequest();
+            while (!op.isDone) { }
+            if (www.result != UnityEngine.Networking.UnityWebRequest.Result.Success)
+                Debug.LogError("Failed to read streaming asset: " + path);
+            return www.downloadHandler.data;
+        }
+    }
+}
