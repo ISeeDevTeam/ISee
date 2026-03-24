@@ -4561,50 +4561,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed228617891bce448a4538c901336804, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PopupController
-  visibleTime: 2
-  fadeDuration: 1
-  content: {fileID: 0}
-  background: {fileID: 0}
-  messageText: {fileID: 0}
-  hiddenOffset: {x: 0, y: -60}
-  showDuration: 0.35
-  showScaleFrom: 0.85
-  showEasing:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  anchorMode: 0
-  anchorOffset: {x: 10, y: -10}
-  forceToCanvas: 0
-  debugPlacement: 0
-  clampToCanvas: 1
-  autoSizeBackground: 1
-  paddingX: 12
-  paddingY: 6
-  maxTextWidth: 400
-  autoShowAfterRunning: 1
-  autoShowDelay: 10
-  autoShowMessage: 
 --- !u!1 &1416929536
 GameObject:
   m_ObjectHideFlags: 0
@@ -4816,6 +4772,8 @@ GameObject:
   - component: {fileID: 1440349148}
   - component: {fileID: 1440349147}
   - component: {fileID: 1440349151}
+  - component: {fileID: 1440349152}
+  - component: {fileID: 1440349153}
   m_Layer: 5
   m_Name: RGBCamera
   m_TagString: Untagged
@@ -4923,6 +4881,42 @@ MonoBehaviour:
   m_OutputImage: {fileID: 1743631855}
   protoFile: deploy.prototxt
   modelFile: res10_300x300_ssd_iter_140000_fp16.caffemodel
+  popupController: {fileID: 1391892279}
+  faceDetectedMessage: Face detected
+--- !u!114 &1440349152
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1440349145}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d70c24a1af4a4d49958c5745733a9b6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Unity.XR.XREAL.Samples.CarDetection
+  m_CameraManager: {fileID: 1165113641}
+  m_OutputImage: {fileID: 1743631855}
+  cascadeFile: cars.xml
+  popupController: {fileID: 1391892279}
+  carDetectedMessage: Car detected
+--- !u!114 &1440349153
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1440349145}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a95c759bc0974856b8c60f23362d88f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Unity.XR.XREAL.Samples.LicensePlateDetection
+  m_CameraManager: {fileID: 1165113641}
+  m_OutputImage: {fileID: 1743631855}
+  cascadeFile: haarcascade_russian_plate_number.xml
+  popupController: {fileID: 1391892279}
+  plateDetectedMessage: License plate detected
 --- !u!1 &1441414884
 GameObject:
   m_ObjectHideFlags: 0
@@ -5635,9 +5629,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 0
+  m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -5674,7 +5668,7 @@ RectTransform:
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0, y: 1}
 --- !u!1 &1772255510
 GameObject:
   m_ObjectHideFlags: 0
