@@ -1,9 +1,10 @@
 ﻿using OpenCVForUnity.CoreModule;
+using OpenCVForUnity.ImgprocModule;
 
 namespace Unity.XR.XREAL.Samples
 {
     /// <summary>
-    /// Detects cars using a Haar cascade.
+    /// Detects faces using a Haar cascade.
     /// Add this component alongside <see cref="ARCameraProcessor"/> to enable car detection.
     /// </summary>
     public class FaceDetector : HaarCascadeDetectorBase
@@ -15,5 +16,11 @@ namespace Unity.XR.XREAL.Samples
         protected override double ScaleFactor  => 1.15;
         protected override int    MinNeighbors => 5;
         protected override Size   MinSize      => new Size(25, 25);
+        
+        protected override string Label      =>  "Face";
+        protected override int    FontFace   => Imgproc.FONT_HERSHEY_SIMPLEX;
+        protected override double FontScale  => 0.6;
+        protected override int    Thickness  => 2;
+        protected override int    Padding    => 4;
     }
 }
