@@ -4335,6 +4335,9 @@ MonoBehaviour:
   paddingX: 12
   paddingY: 6
   maxTextWidth: 400
+  autoShowAfterRunning: 1
+  autoShowDelay: 10
+  autoShowMessage: 
 --- !u!1 &1416929536
 GameObject:
   m_ObjectHideFlags: 0
