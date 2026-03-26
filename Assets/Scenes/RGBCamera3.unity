@@ -224,6 +224,7 @@ GameObject:
   - component: {fileID: 485666370}
   - component: {fileID: 485666369}
   - component: {fileID: 485666372}
+  - component: {fileID: 485666373}
   m_Layer: 5
   m_Name: RGBCamera
   m_TagString: Untagged
@@ -388,6 +389,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Unity.XR.XREAL.Samples.FaceDetector
   popupController: {fileID: 1341658126}
   detectedMessage: Face detected
+--- !u!114 &485666373
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 485666362}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fb5c414c74f4cdeb10ee4b175ea97d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Unity.XR.XREAL.Samples.PedestrianDetector
+  popupController: {fileID: 1341658126}
+  detectedMessage: Object detected
 --- !u!1 &1015722065
 GameObject:
   m_ObjectHideFlags: 0

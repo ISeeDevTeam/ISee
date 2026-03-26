@@ -43,6 +43,12 @@ namespace Unity.XR.XREAL.Samples
         protected virtual Size   MinSize      => new Size(48, 48);
         /// <summary>Maximum detection size (0 = unconstrained).</summary>
         protected virtual Size   MaxSize      => new Size();
+        
+        protected virtual string Label      =>  "";
+        protected virtual int    FontFace   => Imgproc.FONT_HERSHEY_SIMPLEX;
+        protected virtual double FontScale  => 0.6;
+        protected virtual int    Thickness  => 2;
+        protected virtual int    Padding    => 4;
 
         // -------------------------------------------------------------------------
         // Inspector – shared notification wiring
@@ -80,7 +86,8 @@ namespace Unity.XR.XREAL.Samples
             // Grayscale + histogram equalisation
             Imgproc.cvtColor(rgbMat, m_GrayMat, Imgproc.COLOR_RGB2GRAY);
             Imgproc.equalizeHist(m_GrayMat, m_GrayMat);
-
+            
+            // Refer to https://chatgpt.com/s/t_69c407333a7881919fe4a4b240df538b for more details on what each parameter in detectMultiScale does
             m_Cascade.detectMultiScale(
                 m_GrayMat, m_Detections,
                 ScaleFactor, MinNeighbors,
@@ -120,7 +127,43 @@ namespace Unity.XR.XREAL.Samples
         // -------------------------------------------------------------------------
         // Optional hook — override to draw labels, landmarks, etc.
         // -------------------------------------------------------------------------
-        protected virtual void OnDrawDetection(Mat rgbMat, OpenCVForUnity.CoreModule.Rect rect) { }
+        protected virtual void OnDrawDetection(Mat rgbMat, OpenCVForUnity.CoreModule.Rect rect)
+        {
+            // Measure the text so we can draw a filled background rectangle behind it
+            int baseline = 0;
+            Size textSize = Imgproc.getTextSize(Label, FontFace, FontScale, Thickness, new int[]{ baseline });
+
+            // Top-left corner of the background pill — sit it just above the bounding box
+            int bgX1 = rect.x;
+            int bgY1 = rect.y - (int)textSize.height - Padding * 2;
+            int bgX2 = rect.x + (int)textSize.width  + Padding * 2;
+            int bgY2 = rect.y;
+
+            // Clamp so the label never goes off the top of the frame
+            if (bgY1 < 0)
+            {
+                bgY2 -= bgY1;   // shift down by the overshoot
+                bgY1  = 0;
+            }
+
+            // Filled background rectangle (same purple as the box)
+            Imgproc.rectangle(
+                rgbMat,
+                new Point(bgX1, bgY1),
+                new Point(bgX2, bgY2),
+                BoxColor,
+                -1);  // -1 = filled
+
+            // White text drawn on top of the background rectangle
+            Imgproc.putText(
+                rgbMat,
+                Label,
+                new Point(bgX1 + Padding, bgY2 - Padding),
+                FontFace,
+                FontScale,
+                new Scalar(255, 255, 255, 255),  // white
+                Thickness);
+        }
 
         // -------------------------------------------------------------------------
         // Cascade loading (handles Android StreamingAssets)

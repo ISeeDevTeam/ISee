@@ -9,6 +9,7 @@ using OpenCVForUnity.UnityUtils;
 using OpenCVForUnity.UnityIntegration;
 
 using System.Collections.Generic;
+using System.Linq;
 using Rect = UnityEngine.Rect;
 
 namespace Unity.XR.XREAL.Samples
@@ -64,7 +65,18 @@ namespace Unity.XR.XREAL.Samples
         {
             // Collect every IDetector on this GO and its children (includes self)
             m_Detectors.Clear();
-            m_Detectors.AddRange(GetComponentsInChildren<IDetector>(includeInactive: true));
+            // m_Detectors.AddRange(
+            //     GetComponentsInChildren<IDetector>(includeInactive: true)
+            //         .Where(d  => (d as Behaviour)?.enabled ?? false)    
+            // );
+
+            foreach (var detector in GetComponentsInChildren<IDetector>(includeInactive: true))
+            {
+                if (detector is Behaviour b && b.enabled)
+                {
+                    m_Detectors.Add(detector);
+                }
+            }
 
             if (m_CameraManager != null)
                 m_CameraManager.frameReceived += OnCameraFrameReceived;

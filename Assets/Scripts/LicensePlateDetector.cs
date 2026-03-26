@@ -1,4 +1,5 @@
 ﻿using OpenCVForUnity.CoreModule;
+using OpenCVForUnity.ImgprocModule;
 
 namespace Unity.XR.XREAL.Samples
 {
@@ -14,5 +15,11 @@ namespace Unity.XR.XREAL.Samples
         protected override double ScaleFactor  => 1.1;
         protected override int    MinNeighbors => 4;
         protected override Size   MinSize      => new Size(60, 20);
+        
+        protected override string Label      =>  "LicensePlate";
+        protected override int    FontFace   => Imgproc.FONT_HERSHEY_SIMPLEX;
+        protected override double FontScale  => 0.6;
+        protected override int    Thickness  => 2;
+        protected override int    Padding    => 4;
     }
 }
