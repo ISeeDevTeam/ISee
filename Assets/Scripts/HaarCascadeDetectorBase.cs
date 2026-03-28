@@ -44,7 +44,7 @@ namespace Unity.XR.XREAL.Samples
         /// <summary>Maximum detection size (0 = unconstrained).</summary>
         protected virtual Size   MaxSize      => new Size();
         
-        protected virtual string Label      =>  "";
+        protected virtual string Label      =>  null;
         protected virtual int    FontFace   => Imgproc.FONT_HERSHEY_SIMPLEX;
         protected virtual double FontScale  => 0.6;
         protected virtual int    Thickness  => 2;
@@ -127,25 +127,25 @@ namespace Unity.XR.XREAL.Samples
         // -------------------------------------------------------------------------
         // Optional hook — override to draw labels, landmarks, etc.
         // -------------------------------------------------------------------------
-        protected virtual void OnDrawDetection(Mat rgbMat, OpenCVForUnity.CoreModule.Rect rect)
+        private void OnDrawDetection(Mat rgbMat, OpenCVForUnity.CoreModule.Rect rect)
         {
             // Measure the text so we can draw a filled background rectangle behind it
             int baseline = 0;
             Size textSize = Imgproc.getTextSize(Label, FontFace, FontScale, Thickness, new int[]{ baseline });
-
+        
             // Top-left corner of the background pill — sit it just above the bounding box
             int bgX1 = rect.x;
             int bgY1 = rect.y - (int)textSize.height - Padding * 2;
             int bgX2 = rect.x + (int)textSize.width  + Padding * 2;
             int bgY2 = rect.y;
-
+        
             // Clamp so the label never goes off the top of the frame
             if (bgY1 < 0)
             {
                 bgY2 -= bgY1;   // shift down by the overshoot
                 bgY1  = 0;
             }
-
+        
             // Filled background rectangle (same purple as the box)
             Imgproc.rectangle(
                 rgbMat,
@@ -153,7 +153,7 @@ namespace Unity.XR.XREAL.Samples
                 new Point(bgX2, bgY2),
                 BoxColor,
                 -1);  // -1 = filled
-
+        
             // White text drawn on top of the background rectangle
             Imgproc.putText(
                 rgbMat,

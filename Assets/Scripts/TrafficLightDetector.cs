@@ -1,4 +1,5 @@
 ﻿using OpenCVForUnity.CoreModule;
+using OpenCVForUnity.ImgprocModule;
 
 namespace Unity.XR.XREAL.Samples
 {
@@ -20,5 +21,11 @@ namespace Unity.XR.XREAL.Samples
 
         // Smaller detection window than cars
         protected override Size   MinSize => new Size(24, 48);
+        
+        protected override string Label      =>  "TrafficLight";
+        protected override int    FontFace   => Imgproc.FONT_HERSHEY_SIMPLEX;
+        protected override double FontScale  => 0.6;
+        protected override int    Thickness  => 2;
+        protected override int    Padding    => 4;
     }
 }

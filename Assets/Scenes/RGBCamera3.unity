@@ -225,6 +225,9 @@ GameObject:
   - component: {fileID: 485666369}
   - component: {fileID: 485666372}
   - component: {fileID: 485666373}
+  - component: {fileID: 485666375}
+  - component: {fileID: 485666374}
+  - component: {fileID: 485666376}
   m_Layer: 5
   m_Name: RGBCamera
   m_TagString: Untagged
@@ -322,7 +325,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 485666362}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9e244025fb7d41deab5766456b5ce80e, type: 3}
   m_Name: 
@@ -402,7 +405,47 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Unity.XR.XREAL.Samples.PedestrianDetector
   popupController: {fileID: 1341658126}
-  detectedMessage: Object detected
+  detectedMessage: People detected
+--- !u!114 &485666374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 485666362}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bff2d5d4f09e41058b21ee19eeacf474, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StopSignDetector
+--- !u!114 &485666375
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 485666362}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a38dca36bc9f40808a2dc8d0cb05a926, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Unity.XR.XREAL.Samples.TrafficLightDetector
+  popupController: {fileID: 1341658126}
+  detectedMessage: Traffic Lights detected
+--- !u!114 &485666376
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 485666362}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d473b225fe34a7893bc724ec77b917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Unity.XR.XREAL.Samples.CarSpeedDetector
+  popupController: {fileID: 1341658126}
+  detectedMessage: Speed Limit detected
 --- !u!1 &1015722065
 GameObject:
   m_ObjectHideFlags: 0

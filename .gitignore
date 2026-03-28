@@ -8,8 +8,8 @@ Assets/_Recovery/
 /.vscode/
 /[Pp]ackages/*
 /[Pp]rojectSettings/*
-#!/[Pp]ackages/manifest.json
-#!/[Pp]ackages/packages-lock.json
+!/[Pp]ackages/manifest.json
+!/[Pp]ackages/packages-lock.json
 
 # This .gitignore file should be placed at the root of your Unity project directory
 #
