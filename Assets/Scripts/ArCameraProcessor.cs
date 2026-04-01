@@ -105,6 +105,10 @@ namespace Unity.XR.XREAL.Samples
         // -------------------------------------------------------------------------
         // Camera frame callback
         // -------------------------------------------------------------------------
+        /// <summary>
+        /// Handles AR camera frame notifications and acquires the latest CPU image.
+        /// </summary>
+        /// <param name="args">Frame event metadata from AR Foundation.</param>
         void OnCameraFrameReceived(ARCameraFrameEventArgs args)
         {
             if (!m_CameraManager.TryAcquireLatestCpuImage(out XRCpuImage image))
@@ -123,6 +127,11 @@ namespace Unity.XR.XREAL.Samples
         // -------------------------------------------------------------------------
         // Frame processing
         // -------------------------------------------------------------------------
+        /// <summary>
+        /// Converts the incoming YUV camera image to RGB, runs enabled detectors,
+        /// and updates the preview texture.
+        /// </summary>
+        /// <param name="image">Latest CPU camera image from AR Foundation.</param>
         void ProcessCameraImage(XRCpuImage image)
         {
             if (image.planeCount < 3)

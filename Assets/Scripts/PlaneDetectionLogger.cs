@@ -20,6 +20,10 @@ public class PlaneDetectionLogger : MonoBehaviour
         planeManager.planesChanged -= OnPlanesChanged;
     }
 
+    /// <summary>
+    /// Handles AR plane change notifications and logs newly added planes.
+    /// </summary>
+    /// <param name="args">Plane collections added, updated, and removed for this frame.</param>
     void OnPlanesChanged(ARPlanesChangedEventArgs args)
     {
         foreach (var plane in args.added)

@@ -53,6 +53,12 @@ namespace Unity.XR.XREAL.Samples
         {
             public float confidence;
             public Rect  rect;
+
+            /// <summary>
+            /// Creates a face detection result with confidence and bounding rectangle.
+            /// </summary>
+            /// <param name="confidence">Detection confidence in the range 0 to 1.</param>
+            /// <param name="rect">Detected face bounds in original frame coordinates.</param>
             public DetectedFace(float confidence, Rect rect)
             {
                 this.confidence = confidence;
@@ -63,6 +69,11 @@ namespace Unity.XR.XREAL.Samples
         // -------------------------------------------------------------------------
         // IDetector
         // -------------------------------------------------------------------------
+        /// <summary>
+        /// Initializes DNN runtime state using the source frame dimensions.
+        /// </summary>
+        /// <param name="width">Original frame width in pixels.</param>
+        /// <param name="height">Original frame height in pixels.</param>
         public void Initialize(int width, int height)
         {
             m_OriginalWidth  = width;
@@ -72,6 +83,10 @@ namespace Unity.XR.XREAL.Samples
             LoadModel();
         }
 
+        /// <summary>
+        /// Runs face detection for the current frame and draws overlays in-place.
+        /// </summary>
+        /// <param name="rgbMat">Current RGB camera frame.</param>
         public void ProcessFrame(Mat rgbMat)
         {
             if (m_Net == null || m_Net.empty())
@@ -102,6 +117,11 @@ namespace Unity.XR.XREAL.Samples
         // -------------------------------------------------------------------------
         // Detection
         // -------------------------------------------------------------------------
+        /// <summary>
+        /// Executes network inference on a 300x300 RGB image and decodes face boxes.
+        /// </summary>
+        /// <param name="resized300">Pre-resized detector input frame.</param>
+        /// <returns>List of detected faces that pass the configured confidence threshold.</returns>
         private List<DetectedFace> RunDetection(Mat resized300)
         {
             var faces = new List<DetectedFace>();
@@ -142,6 +162,11 @@ namespace Unity.XR.XREAL.Samples
         // -------------------------------------------------------------------------
         // Drawing
         // -------------------------------------------------------------------------
+        /// <summary>
+        /// Draws bounding boxes and confidence labels for each detected face.
+        /// </summary>
+        /// <param name="rgb">Output RGB frame to annotate.</param>
+        /// <param name="faces">Detected faces in original-frame coordinates.</param>
         private void DrawFaces(Mat rgb, List<DetectedFace> faces)
         {
             const int    fontFace  = Imgproc.FONT_HERSHEY_SIMPLEX;
@@ -214,6 +239,11 @@ namespace Unity.XR.XREAL.Samples
             Debug.Log("[FaceDetector] DNN model loaded successfully.");
         }
 
+        /// <summary>
+        /// Reads a file from StreamingAssets into memory.
+        /// </summary>
+        /// <param name="path">Absolute or platform-specific StreamingAssets path.</param>
+        /// <returns>Raw file bytes loaded by UnityWebRequest.</returns>
         private static byte[] ReadStreamingAsset(string path)
         {
             using var www = new UnityEngine.Networking.UnityWebRequest(path);

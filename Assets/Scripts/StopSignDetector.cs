@@ -120,6 +120,9 @@ public class StopSignDetector : MonoBehaviour
     // -----------------------------------------------------------------------
 
     /// <summary>Mean-square error between two same-sized Mats. Lower = more similar.</summary>
+    /// <param name="img1">First image matrix.</param>
+    /// <param name="img2">Second image matrix, same dimensions as <paramref name="img1"/>.</param>
+    /// <returns>Average squared per-channel difference across all pixels.</returns>
     private double MeanSquareError(Mat img1, Mat img2)
     {
         Mat diff = new Mat();
@@ -142,6 +145,9 @@ public class StopSignDetector : MonoBehaviour
     }
 
     /// <summary>Returns inverse of MSE — higher means more similar.</summary>
+    /// <param name="img1">First image matrix.</param>
+    /// <param name="img2">Second image matrix.</param>
+    /// <returns>Inverse-MSE similarity score. Returns <see cref="double.MaxValue"/> for identical inputs.</returns>
     private double CompareImages(Mat img1, Mat img2)
     {
         double mse = MeanSquareError(img1, img2);

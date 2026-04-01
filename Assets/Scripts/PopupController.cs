@@ -251,6 +251,10 @@ public class PopupController : MonoBehaviour
     }
 
     // New API: show with optional message
+    /// <summary>
+    /// Shows the popup with an optional message and restarts animation state.
+    /// </summary>
+    /// <param name="message">Message text to display. If null or empty, existing UI text is used.</param>
     public void Show(string message)
     {
         // If caller didn't pass a message, try to pull the text from the assigned UI Text or a TMP child
@@ -354,6 +358,10 @@ public class PopupController : MonoBehaviour
     }
 
     // New helper: show only if popup is not currently visible or animating (prevents repeated Show() spam)
+    /// <summary>
+    /// Shows the popup only when it is currently hidden and not animating.
+    /// </summary>
+    /// <param name="message">Message text to display when a show is triggered.</param>
     public void ShowIfNotVisible(string message)
     {
         // Ensure canvasGroup is present
@@ -470,6 +478,11 @@ public class PopupController : MonoBehaviour
     }
 
     // Watchdog that forces Hide after a timeout to avoid stuck popups
+    /// <summary>
+    /// Waits for a timeout and forces <see cref="Hide"/> as a fail-safe.
+    /// </summary>
+    /// <param name="timeout">Maximum seconds to wait before forcing hide.</param>
+    /// <returns>Coroutine enumerator used by Unity.</returns>
     IEnumerator WatchdogHideRoutine(float timeout)
     {
         yield return new WaitForSeconds(timeout);
@@ -478,6 +491,10 @@ public class PopupController : MonoBehaviour
         watchdogRoutine = null;
     }
 
+    /// <summary>
+    /// Writes message text to either legacy UI.Text or TextMeshPro text component.
+    /// </summary>
+    /// <param name="message">Message content to apply to the active text component.</param>
     void SetMessageText(string message)
     {
         if (messageText != null)
@@ -503,6 +520,12 @@ public class PopupController : MonoBehaviour
     }
 
     // Helper to safely call GetComponentInChildren with a Type
+    /// <summary>
+    /// Finds the first child component that matches the requested runtime type.
+    /// </summary>
+    /// <param name="t">Concrete component type to search for.</param>
+    /// <param name="includeInactive">Whether inactive children are included in the search.</param>
+    /// <returns>Matching component instance, or null when none is found.</returns>
     Component GetComponentInChildrenByType(Type t, bool includeInactive)
     {
         var comps = GetComponentsInChildren<Component>(includeInactive);

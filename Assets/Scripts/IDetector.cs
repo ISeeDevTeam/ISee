@@ -10,6 +10,8 @@ namespace Unity.XR.XREAL.Samples
     public interface IDetector
     {
         /// <summary>Called once when the camera resolution is known.</summary>
+        /// <param name="width">Frame width in pixels.</param>
+        /// <param name="height">Frame height in pixels.</param>
         void Initialize(int width, int height);
 
         /// <summary>

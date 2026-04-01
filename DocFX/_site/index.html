@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>ISee Documentation | ISeeDocumentation </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="ISee Documentation | ISeeDocumentation ">
+      
+      
+      <link rel="icon" href="favicon.ico">
+      <link rel="stylesheet" href="public/docfx.min.css">
+      <link rel="stylesheet" href="public/main.css">
+      <meta name="docfx:navrel" content="toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/ISeeDevTeam/ISee/blob/main/DocFX/index.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="index.html">
+            <img id="logo" class="svg" src="logo.svg" alt="ISeeDocumentation">
+            ISeeDocumentation
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="isee-documentation">ISee Documentation</h1>
+
+<p>ISee is an AR-assisted driving prototype for XREAL devices. It captures camera frames, runs OpenCV-based detections, and displays in-view warnings.</p>
+<h2 id="start-here">Start Here</h2>
+<ul>
+<li><a href="docs/introduction.html">Introduction</a></li>
+<li><a href="docs/getting-started.html">Getting Started</a></li>
+<li><a href="docs/camera-pipeline.html">AR Camera Pipeline</a></li>
+<li><a href="docs/detectors.html">Detection Modules</a></li>
+<li><a href="docs/plane-detection.html">Plane Detection</a></li>
+<li><a href="docs/popup-system.html">Popup System</a></li>
+<li><a href="docs/s3-storage.html">S3 Upload and Storage</a></li>
+</ul>
+<h2 id="project-scope">Project Scope</h2>
+<p>Core implementation scripts are in <code>Assets/Scripts</code>.</p>
+<p>This documentation focuses on:</p>
+<ul>
+<li>camera frame acquisition and processing</li>
+<li>detector architecture and extension points</li>
+<li>UI alert behavior</li>
+<li>AR plane logging utilities</li>
+<li>cloud upload integration points</li>
+</ul>
+<h2 id="source-locations">Source Locations</h2>
+<ul>
+<li>Script directory: <code>Assets/Scripts</code></li>
+<li>DocFX configuration: <code>DocFX/docfx.json</code></li>
+<li>Docs table of contents: <code>DocFX/docs/toc.yml</code></li>
+</ul>
+<p>For API reference generation, DocFX scans C# project files (<code>*.csproj</code>) from the repository root.</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/ISeeDevTeam/ISee/blob/main/DocFX/index.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

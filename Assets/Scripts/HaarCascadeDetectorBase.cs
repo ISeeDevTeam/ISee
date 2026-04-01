@@ -70,6 +70,11 @@ namespace Unity.XR.XREAL.Samples
         // -------------------------------------------------------------------------
         // IDetector
         // -------------------------------------------------------------------------
+        /// <summary>
+        /// Allocates grayscale buffers and loads the configured cascade classifier.
+        /// </summary>
+        /// <param name="width">Incoming frame width in pixels.</param>
+        /// <param name="height">Incoming frame height in pixels.</param>
         public void Initialize(int width, int height)
         {
             m_GrayMat    = new Mat(height, width, CvType.CV_8UC1);
@@ -78,6 +83,10 @@ namespace Unity.XR.XREAL.Samples
             LoadCascade();
         }
 
+        /// <summary>
+        /// Runs cascade detection on the given RGB frame and draws annotations in-place.
+        /// </summary>
+        /// <param name="rgbMat">Current camera frame in upright RGB format.</param>
         public void ProcessFrame(Mat rgbMat)
         {
             if (m_Cascade == null || m_Cascade.empty())
@@ -127,6 +136,11 @@ namespace Unity.XR.XREAL.Samples
         // -------------------------------------------------------------------------
         // Optional hook — override to draw labels, landmarks, etc.
         // -------------------------------------------------------------------------
+        /// <summary>
+        /// Draws a filled label background and text for a single detection rectangle.
+        /// </summary>
+        /// <param name="rgbMat">Frame buffer used for annotation rendering.</param>
+        /// <param name="rect">Detected object bounds in pixel coordinates.</param>
         private void OnDrawDetection(Mat rgbMat, OpenCVForUnity.CoreModule.Rect rect)
         {
             // Measure the text so we can draw a filled background rectangle behind it
@@ -195,6 +209,11 @@ namespace Unity.XR.XREAL.Samples
             Debug.Log($"[{GetType().Name}] Loaded cascade: {cascadePath}");
         }
 
+        /// <summary>
+        /// Reads a file from StreamingAssets into memory.
+        /// </summary>
+        /// <param name="path">Absolute or platform-specific StreamingAssets path.</param>
+        /// <returns>Raw file bytes returned by UnityWebRequest.</returns>
         private static byte[] ReadStreamingAsset(string path)
         {
             using var www = new UnityEngine.Networking.UnityWebRequest(path);
