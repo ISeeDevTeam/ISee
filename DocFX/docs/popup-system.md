@@ -1,6 +1,6 @@
 ﻿# Popup System
 
-UI notifications are managed by `Assets/Scripts/PopupController.cs`.
+UI notifications are managed by [`Assets/Scripts/PopupController.cs`](../api/scripts/PopupController.md).
 
 ## Purpose
 
@@ -19,7 +19,7 @@ Detector scripts can hold a `PopupController` reference and call:
 - `Show(message)` when a detection first appears
 - `ShowIfNotVisible(message)` for non-overlapping notifications
 
-This pattern is used in `HaarCascadeDetectorBase.cs` and `FaceDetectorDNN.cs`.
+This pattern is used in [`HaarCascadeDetectorBase.cs`](../api/scripts/HaarCascadeDetectorBase.md) and [`FaceDetectorDNN.cs`](../api/scripts/FaceDetectorDNN.md).
 
 ## Key Configuration Areas
 
@@ -30,5 +30,4 @@ This pattern is used in `HaarCascadeDetectorBase.cs` and `FaceDetectorDNN.cs`.
 
 ## Notes
 
-`PopupController.cs` is large and combines animation, placement, and dynamic layout logic. If maintenance becomes difficult, consider splitting this into smaller UI components (animation, layout, trigger policy).
-
+[`PopupController.cs`](../api/scripts/PopupController.md) is large and combines animation, placement, and dynamic layout logic. If maintenance becomes difficult, consider splitting this into smaller UI components (animation, layout, trigger policy).

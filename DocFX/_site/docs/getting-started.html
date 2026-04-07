@@ -93,16 +93,16 @@
 <li>Unity project opens successfully with AR Foundation packages installed.</li>
 <li>OpenCV for Unity assets and required model/cascade files are present in <code>StreamingAssets</code>.</li>
 <li><code>Packages/manifest.json</code> lists required Unity packages; Unity installs missing packages automatically when the project is opened.</li>
-<li>A Canvas exists in the scene for <code>PopupController.cs</code> output.</li>
+<li>A Canvas exists in the scene for <a href="../api/scripts/PopupController.html"><code>PopupController.cs</code></a> output.</li>
 </ul>
 <h2 id="scene-setup-checklist">Scene Setup Checklist</h2>
 <ol>
 <li>Add <code>ARCameraManager</code> to your AR camera.</li>
-<li>Add <code>ARCameraProcessor</code> (<code>ArCameraProcessor.cs</code>) to the same GameObject.</li>
+<li>Add <code>ARCameraProcessor</code> (<a href="../api/scripts/ArCameraProcessor.html"><code>ArCameraProcessor.cs</code></a>) to the same GameObject.</li>
 <li>Assign <code>m_CameraManager</code> and optional <code>m_OutputImage</code> in the Inspector.</li>
-<li>Add one or more detector components (for example <code>CarDetector</code>, <code>FaceDetector</code>, <code>LicensePlateDetector</code>) on the same object or child objects.</li>
+<li>Add one or more detector components (for example <a href="../api/scripts/CarDetector.html"><code>CarDetector.cs</code></a>, <a href="../api/scripts/FaceDetector.html"><code>FaceDetector.cs</code></a>, <a href="../api/scripts/LicensePlateDetector.html"><code>LicensePlateDetector.cs</code></a>) on the same object or child objects.</li>
 <li>Add a <code>PopupController</code> in your UI Canvas and assign each detector's <code>popupController</code> field if notifications are desired.</li>
-<li>If using plane features, add <code>ARPlaneManager</code> plus <code>PlaneDetection</code> or <code>PlaneDetectionLogger</code>.</li>
+<li>If using plane features, add <code>ARPlaneManager</code> plus <a href="../api/scripts/PlaneDetection.html"><code>PlaneDetection.cs</code></a> or <a href="../api/scripts/PlaneDetectionLogger.html"><code>PlaneDetectionLogger.cs</code></a>.</li>
 </ol>
 <h2 id="first-validation-pass">First Validation Pass</h2>
 <ul>
@@ -113,7 +113,7 @@
 </ul>
 <h2 id="optional-screenshot-upload-flow">Optional: Screenshot Upload Flow</h2>
 <ol>
-<li>Add <code>S3Uploader.cs</code> to a GameObject.</li>
+<li>Add <a href="../api/scripts/S3Uploader.html"><code>S3Uploader.cs</code></a> to a GameObject.</li>
 <li>Set <code>identityPoolId</code>, <code>region</code>, and <code>bucketName</code>.</li>
 <li>Assign <code>statusText</code> to display upload status.</li>
 <li>Call <code>UploadScreenshot(path)</code> from your capture logic.</li>

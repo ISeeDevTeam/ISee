@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>FaceDetectorDNN.cs | ISeeDocumentation </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="FaceDetectorDNN.cs | ISeeDocumentation ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/ISeeDevTeam/ISee/blob/main/DocFX/api/scripts/FaceDetectorDNN.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="ISeeDocumentation">
+            ISeeDocumentation
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="facedetectordnncs">FaceDetectorDNN.cs</h1>
+
+<ul>
+<li><a href="../index.html">&lt;- Back to API Reference</a></li>
+<li><a href="index.html">&lt;- Back to Scripts</a></li>
+</ul>
+<p><a id="class-facedetectordnn"></a></p>
+<h2 id="type-unityxrxrealsamplesfacedetectordnn-class">Type: <code>Unity.XR.XREAL.Samples.FaceDetectorDNN</code> (class)</h2>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="member-facedetectordnn-detectedface-ctor"></a><code>DetectedFace(float confidence, Rect rect)</code></td>
+<td>Captures confidence and original-frame rectangle into a reusable face result payload.</td>
+</tr>
+<tr>
+<td><a id="member-facedetectordnn-initialize"></a><code>void Initialize(int width, int height)</code></td>
+<td>Stores source dimensions, allocates a fixed 300x300 scratch Mat, and loads the DNN model once.</td>
+</tr>
+<tr>
+<td><a id="member-facedetectordnn-processframe"></a><code>void ProcessFrame(Mat rgbMat)</code></td>
+<td>Validates model readiness, resizes input, runs detection, draws overlays, and emits first-appearance popup notifications.</td>
+</tr>
+<tr>
+<td><a id="member-facedetectordnn-dispose"></a><code>void Dispose()</code></td>
+<td>Frees detector-owned DNN and Mat resources.</td>
+</tr>
+<tr>
+<td><a id="member-facedetectordnn-rundetection"></a><code>List&lt;DetectedFace&gt; RunDetection(Mat resized300)</code></td>
+<td>Builds blob input, runs forward inference, decodes/clamps detections by threshold, and disposes temporary tensors.</td>
+</tr>
+<tr>
+<td><a id="member-facedetectordnn-drawfaces"></a><code>void DrawFaces(Mat rgb, List&lt;DetectedFace&gt; faces)</code></td>
+<td>Draws face rectangles plus clamped label backgrounds and confidence text annotations.</td>
+</tr>
+<tr>
+<td><a id="member-facedetectordnn-loadmodel"></a><code>void LoadModel()</code></td>
+<td>Resolves model paths (including Android fallback copy), loads Caffe net, and configures CPU backend/target.</td>
+</tr>
+<tr>
+<td><a id="member-facedetectordnn-readstreamingasset"></a><code>byte[] ReadStreamingAsset(string path)</code></td>
+<td>Reads StreamingAssets bytes through <code>UnityWebRequest</code> for runtime model staging.</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/ISeeDevTeam/ISee/blob/main/DocFX/api/scripts/FaceDetectorDNN.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

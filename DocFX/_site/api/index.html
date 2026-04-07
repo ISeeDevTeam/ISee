@@ -95,600 +95,195 @@
 <li><strong>Member</strong>: method, property override, or constructor-like initializer pattern.</li>
 <li><strong>Description</strong>: short behavior summary based on current source code.</li>
 </ul>
-<h2 id="arcameraprocessorcs"><code>ArCameraProcessor.cs</code></h2>
-<h3 id="type-unityxrxrealsamplesarcameraprocessor-class">Type: <code>Unity.XR.XREAL.Samples.ARCameraProcessor</code> (class)</h3>
+<h2 id="script-quick-links">Script Quick Links</h2>
+<p>Hover script names to see function counts.</p>
 <table>
 <thead>
 <tr>
-<th>Member</th>
-<th>Description</th>
+<th>Script</th>
+<th style="text-align: right;">Functions</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>void OnEnable()</code></td>
-<td>Discovers enabled <code>IDetector</code> components and subscribes to AR camera frame events.</td>
+<td><a href="scripts/ArCameraProcessor.html" title="Functions: 4"><code>ArCameraProcessor.cs</code></a></td>
+<td style="text-align: right;">4</td>
 </tr>
 <tr>
-<td><code>void OnDisable()</code></td>
-<td>Unsubscribes from camera events and disposes detector/OpenCV resources and output texture.</td>
+<td><a href="scripts/IDetector.html" title="Functions: 3"><code>IDetector.cs</code></a></td>
+<td style="text-align: right;">3</td>
 </tr>
 <tr>
-<td><code>void OnCameraFrameReceived(ARCameraFrameEventArgs args)</code></td>
-<td>Acquires latest CPU camera image and dispatches processing safely with <code>try/finally</code> (<code>args</code>: AR frame event metadata).</td>
+<td><a href="scripts/HaarCascadeDetectorBase.html" title="Functions: 6"><code>HaarCascadeDetectorBase.cs</code></a></td>
+<td style="text-align: right;">6</td>
 </tr>
 <tr>
-<td><code>void ProcessCameraImage(XRCpuImage image)</code></td>
-<td>Converts YUV planes to RGB, runs detectors at configured cadence, and updates preview texture (<code>image</code>: latest CPU camera image).</td>
-</tr>
-</tbody>
-</table>
-<h2 id="idetectorcs"><code>IDetector.cs</code></h2>
-<h3 id="type-unityxrxrealsamplesidetector-interface">Type: <code>Unity.XR.XREAL.Samples.IDetector</code> (interface)</h3>
-<table>
-<thead>
-<tr>
-<th>Member</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>void Initialize(int width, int height)</code></td>
-<td>One-time detector initialization after camera resolution is known (<code>width</code>/<code>height</code>: frame size in pixels).</td>
+<td><a href="scripts/CarDetector.html" title="Functions: 0"><code>CarDetector.cs</code></a></td>
+<td style="text-align: right;">0</td>
 </tr>
 <tr>
-<td><code>void ProcessFrame(Mat rgbMat)</code></td>
-<td>Runs detection on the current RGB frame and draws overlays in-place.</td>
+<td><a href="scripts/CarSpeedDetector.html" title="Functions: 0"><code>CarSpeedDetector.cs</code></a></td>
+<td style="text-align: right;">0</td>
 </tr>
 <tr>
-<td><code>void Dispose()</code></td>
-<td>Releases detector resources (Mats, classifiers, networks, buffers).</td>
-</tr>
-</tbody>
-</table>
-<h2 id="haarcascadedetectorbasecs"><code>HaarCascadeDetectorBase.cs</code></h2>
-<h3 id="type-unityxrxrealsampleshaarcascadedetectorbase-abstract-class">Type: <code>Unity.XR.XREAL.Samples.HaarCascadeDetectorBase</code> (abstract class)</h3>
-<table>
-<thead>
-<tr>
-<th>Member</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>protected abstract string CascadeFileName { get; }</code></td>
-<td>Provides the cascade XML filename in <code>StreamingAssets</code>.</td>
+<td><a href="scripts/FaceDetector.html" title="Functions: 0"><code>FaceDetector.cs</code></a></td>
+<td style="text-align: right;">0</td>
 </tr>
 <tr>
-<td><code>protected abstract Scalar BoxColor { get; }</code></td>
-<td>Provides detection box color.</td>
+<td><a href="scripts/LicensePlateDetector.html" title="Functions: 0"><code>LicensePlateDetector.cs</code></a></td>
+<td style="text-align: right;">0</td>
 </tr>
 <tr>
-<td><code>protected virtual double ScaleFactor { get; }</code></td>
-<td>Detection pyramid scale factor override point.</td>
+<td><a href="scripts/PedestrianDetector.html" title="Functions: 0"><code>PedestrianDetector.cs</code></a></td>
+<td style="text-align: right;">0</td>
 </tr>
 <tr>
-<td><code>protected virtual int MinNeighbors { get; }</code></td>
-<td>Minimum neighbors override point for cascade stability.</td>
+<td><a href="scripts/TrafficLightDetector.html" title="Functions: 0"><code>TrafficLightDetector.cs</code></a></td>
+<td style="text-align: right;">0</td>
 </tr>
 <tr>
-<td><code>protected virtual Size MinSize { get; }</code></td>
-<td>Minimum detection window size override point.</td>
+<td><a href="scripts/FaceDetectorDNN.html" title="Functions: 8"><code>FaceDetectorDNN.cs</code></a></td>
+<td style="text-align: right;">8</td>
 </tr>
 <tr>
-<td><code>protected virtual Size MaxSize { get; }</code></td>
-<td>Maximum detection window size override point.</td>
+<td><a href="scripts/StopSignDetector.html" title="Functions: 3"><code>StopSignDetector.cs</code></a></td>
+<td style="text-align: right;">3</td>
 </tr>
 <tr>
-<td><code>public void Initialize(int width, int height)</code></td>
-<td>Allocates grayscale/detection Mats and loads cascade model (<code>width</code>/<code>height</code>: incoming frame size).</td>
+<td><a href="scripts/PlaneDetection.html" title="Functions: 2"><code>PlaneDetection.cs</code></a></td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr>
-<td><code>public void ProcessFrame(Mat rgbMat)</code></td>
-<td>Converts to grayscale, runs <code>detectMultiScale</code>, draws results, and triggers popup on first detection (<code>rgbMat</code>: current RGB frame).</td>
+<td><a href="scripts/PlaneDetectionLogger.html" title="Functions: 4"><code>PlaneDetectionLogger.cs</code></a></td>
+<td style="text-align: right;">4</td>
 </tr>
 <tr>
-<td><code>public void Dispose()</code></td>
-<td>Releases cascade and temporary Mats.</td>
+<td><a href="scripts/PopupController.html" title="Functions: 14"><code>PopupController.cs</code></a></td>
+<td style="text-align: right;">14</td>
 </tr>
 <tr>
-<td><code>private void OnDrawDetection(Mat rgbMat, Rect rect)</code></td>
-<td>Draws filled label background and text for each detection (<code>rgbMat</code>: render target, <code>rect</code>: detection bounds).</td>
+<td><a href="scripts/S3Uploader.html" title="Functions: 9"><code>S3Uploader.cs</code></a></td>
+<td style="text-align: right;">9</td>
 </tr>
 <tr>
-<td><code>private void LoadCascade()</code></td>
-<td>Loads cascade from <code>StreamingAssets</code> (with Android copy fallback).</td>
+<td><a href="scripts/S3Integration.html" title="Functions: 2"><code>S3Integration.cs</code></a></td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr>
-<td><code>private static byte[] ReadStreamingAsset(string path)</code></td>
-<td>Reads a streaming asset using <code>UnityWebRequest</code> (<code>path</code>: asset path to load).</td>
+<td><a href="scripts/SpeedDetection.html" title="Functions: 0"><code>SpeedDetection.cs</code></a></td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><a href="scripts/Yolov8licenseplatedetector.html" title="Functions: 0"><code>Yolov8licenseplatedetector.cs</code></a></td>
+<td style="text-align: right;">0</td>
 </tr>
 </tbody>
 </table>
-<h2 id="cardetectorcs"><code>CarDetector.cs</code></h2>
-<h3 id="type-unityxrxrealsamplescardetector-class">Type: <code>Unity.XR.XREAL.Samples.CarDetector</code> (class)</h3>
-<table>
-<thead>
-<tr>
-<th>Member</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>CascadeFileName</code> (override)</td>
-<td>Uses <code>cars.xml</code> cascade.</td>
-</tr>
-<tr>
-<td><code>BoxColor</code> (override)</td>
-<td>Uses yellow bounding boxes.</td>
-</tr>
-<tr>
-<td><code>ScaleFactor</code>, <code>MinNeighbors</code>, <code>MinSize</code> (overrides)</td>
-<td>Tunes Haar detection parameters for car detection.</td>
-</tr>
-</tbody>
-</table>
-<h2 id="carspeeddetectorcs"><code>CarSpeedDetector.cs</code></h2>
-<h3 id="type-unityxrxrealsamplescarspeeddetector-class">Type: <code>Unity.XR.XREAL.Samples.CarSpeedDetector</code> (class)</h3>
-<table>
-<thead>
-<tr>
-<th>Member</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>CascadeFileName</code> (override)</td>
-<td>Uses <code>myhaar.xml</code> cascade.</td>
-</tr>
-<tr>
-<td><code>BoxColor</code> (override)</td>
-<td>Uses red bounding boxes.</td>
-</tr>
-<tr>
-<td><code>ScaleFactor</code>, <code>MinNeighbors</code>, <code>MinSize</code> (overrides)</td>
-<td>Tunes detector for current speed-related experiment.</td>
-</tr>
-</tbody>
-</table>
-<h2 id="facedetectorcs"><code>FaceDetector.cs</code></h2>
-<h3 id="type-unityxrxrealsamplesfacedetector-class">Type: <code>Unity.XR.XREAL.Samples.FaceDetector</code> (class)</h3>
-<table>
-<thead>
-<tr>
-<th>Member</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>CascadeFileName</code> (override)</td>
-<td>Uses <code>haarcascade_frontalface_default.xml</code>.</td>
-</tr>
-<tr>
-<td><code>BoxColor</code> (override)</td>
-<td>Uses red bounding boxes.</td>
-</tr>
-<tr>
-<td><code>ScaleFactor</code>, <code>MinNeighbors</code>, <code>MinSize</code> (overrides)</td>
-<td>Tunes cascade for face detection stability.</td>
-</tr>
-</tbody>
-</table>
-<h2 id="licenseplatedetectorcs"><code>LicensePlateDetector.cs</code></h2>
-<h3 id="type-unityxrxrealsampleslicenseplatedetector-class">Type: <code>Unity.XR.XREAL.Samples.LicensePlateDetector</code> (class)</h3>
-<table>
-<thead>
-<tr>
-<th>Member</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>CascadeFileName</code> (override)</td>
-<td>Uses <code>haarcascade_russian_plate_number.xml</code>.</td>
-</tr>
-<tr>
-<td><code>BoxColor</code> (override)</td>
-<td>Uses blue bounding boxes.</td>
-</tr>
-<tr>
-<td><code>ScaleFactor</code>, <code>MinNeighbors</code>, <code>MinSize</code> (overrides)</td>
-<td>Tunes detector for larger plate-like regions.</td>
-</tr>
-</tbody>
-</table>
-<h2 id="pedestriandetectorcs"><code>PedestrianDetector.cs</code></h2>
-<h3 id="type-unityxrxrealsamplespedestriandetector-class">Type: <code>Unity.XR.XREAL.Samples.PedestrianDetector</code> (class)</h3>
-<table>
-<thead>
-<tr>
-<th>Member</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>CascadeFileName</code> (override)</td>
-<td>Uses <code>haarcascade_fullbody.xml</code>.</td>
-</tr>
-<tr>
-<td><code>BoxColor</code> (override)</td>
-<td>Uses purple bounding boxes.</td>
-</tr>
-<tr>
-<td><code>ScaleFactor</code>, <code>MinNeighbors</code>, <code>MinSize</code> (overrides)</td>
-<td>Tunes pedestrian detection parameters.</td>
-</tr>
-</tbody>
-</table>
-<h2 id="trafficlightdetectorcs"><code>TrafficLightDetector.cs</code></h2>
-<h3 id="type-unityxrxrealsamplestrafficlightdetector-class">Type: <code>Unity.XR.XREAL.Samples.TrafficLightDetector</code> (class)</h3>
-<table>
-<thead>
-<tr>
-<th>Member</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>CascadeFileName</code> (override)</td>
-<td>Uses <code>trafficLightCascade.xml</code>.</td>
-</tr>
-<tr>
-<td><code>BoxColor</code> (override)</td>
-<td>Uses bright red bounding boxes.</td>
-</tr>
-<tr>
-<td><code>ScaleFactor</code>, <code>MinNeighbors</code>, <code>MinSize</code> (overrides)</td>
-<td>Tunes detector for small, distant traffic lights.</td>
-</tr>
-</tbody>
-</table>
-<h2 id="facedetectordnncs"><code>FaceDetectorDNN.cs</code></h2>
-<h3 id="type-unityxrxrealsamplesfacedetectordnn-class">Type: <code>Unity.XR.XREAL.Samples.FaceDetectorDNN</code> (class)</h3>
-<table>
-<thead>
-<tr>
-<th>Member</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>struct DetectedFace</code></td>
-<td>Stores confidence and bounding rectangle for one face detection (<code>DetectedFace(float confidence, Rect rect)</code>).</td>
-</tr>
-<tr>
-<td><code>void Initialize(int width, int height)</code></td>
-<td>Stores source resolution, allocates resize buffer, and loads DNN model (<code>width</code>/<code>height</code>: original frame dimensions).</td>
-</tr>
-<tr>
-<td><code>void ProcessFrame(Mat rgbMat)</code></td>
-<td>Resizes frame, runs DNN inference, draws face boxes, and triggers optional popup (<code>rgbMat</code>: current RGB frame).</td>
-</tr>
-<tr>
-<td><code>void Dispose()</code></td>
-<td>Releases DNN network and temporary Mats.</td>
-</tr>
-<tr>
-<td><code>List&lt;DetectedFace&gt; RunDetection(Mat resized300)</code></td>
-<td>Converts DNN output tensor into face list filtered by confidence threshold (<code>resized300</code>: 300x300 detector input).</td>
-</tr>
-<tr>
-<td><code>void DrawFaces(Mat rgb, List&lt;DetectedFace&gt; faces)</code></td>
-<td>Draws face rectangles and confidence labels onto RGB frame (<code>rgb</code>: output frame, <code>faces</code>: decoded detections).</td>
-</tr>
-<tr>
-<td><code>void LoadModel()</code></td>
-<td>Loads Caffe model/prototxt from <code>StreamingAssets</code> (with Android fallback copy).</td>
-</tr>
-<tr>
-<td><code>byte[] ReadStreamingAsset(string path)</code></td>
-<td>Reads a streaming asset into bytes with <code>UnityWebRequest</code> (<code>path</code>: asset path to read).</td>
-</tr>
-</tbody>
-</table>
-<h2 id="stopsigndetectorcs"><code>StopSignDetector.cs</code></h2>
-<h3 id="type-stopsigndetector-class">Type: <code>StopSignDetector</code> (class)</h3>
-<table>
-<thead>
-<tr>
-<th>Member</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>Rect FindBestMatch(Texture2D targetImage, Texture2D stopPrototype)</code></td>
-<td>Uses pyramid + sliding-window matching to return highest-similarity bounding region (<code>targetImage</code>: scene input, <code>stopPrototype</code>: template image).</td>
-</tr>
-<tr>
-<td><code>double MeanSquareError(Mat img1, Mat img2)</code></td>
-<td>Computes image MSE between two Mats (<code>img1</code>/<code>img2</code>: same-sized matrices).</td>
-</tr>
-<tr>
-<td><code>double CompareImages(Mat img1, Mat img2)</code></td>
-<td>Converts MSE to inverse-similarity score (<code>1/mse</code>) using the two input Mats.</td>
-</tr>
-</tbody>
-</table>
-<h2 id="planedetectioncs"><code>PlaneDetection.cs</code></h2>
-<h3 id="type-planedetection-class">Type: <code>PlaneDetection</code> (class)</h3>
-<table>
-<thead>
-<tr>
-<th>Member</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>void Start()</code></td>
-<td>Retrieves <code>ARPlaneManager</code> from the same GameObject.</td>
-</tr>
-<tr>
-<td><code>void Update()</code></td>
-<td>Validates subsystem state and logs each detected plane trackable ID.</td>
-</tr>
-</tbody>
-</table>
-<h2 id="planedetectionloggercs"><code>PlaneDetectionLogger.cs</code></h2>
-<h3 id="type-planedetectionlogger-class">Type: <code>PlaneDetectionLogger</code> (class)</h3>
-<table>
-<thead>
-<tr>
-<th>Member</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>void Awake()</code></td>
-<td>Caches <code>ARPlaneManager</code> reference.</td>
-</tr>
-<tr>
-<td><code>void OnEnable()</code></td>
-<td>Subscribes to <code>planesChanged</code> event.</td>
-</tr>
-<tr>
-<td><code>void OnDisable()</code></td>
-<td>Unsubscribes from <code>planesChanged</code> event.</td>
-</tr>
-<tr>
-<td><code>void OnPlanesChanged(ARPlanesChangedEventArgs args)</code></td>
-<td>Logs newly added planes from AR Foundation event data (<code>args</code>: added/updated/removed plane sets).</td>
-</tr>
-</tbody>
-</table>
-<h2 id="popupcontrollercs"><code>PopupController.cs</code></h2>
-<h3 id="type-popupcontroller-class">Type: <code>PopupController</code> (class)</h3>
-<table>
-<thead>
-<tr>
-<th>Member</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>void Start()</code></td>
-<td>Resets popup visibility state and starts optional delayed auto-show coroutine.</td>
-</tr>
-<tr>
-<td><code>IEnumerator AutoShowCoroutine()</code></td>
-<td>Waits configured delay, then triggers popup once automatically.</td>
-</tr>
-<tr>
-<td><code>void Awake()</code></td>
-<td>Ensures required components exist, configures anchors, and prepares hidden state.</td>
-</tr>
-<tr>
-<td><code>void Update()</code></td>
-<td>Allows manual trigger via keyboard space key in supported environments.</td>
-</tr>
-<tr>
-<td><code>void Show()</code></td>
-<td>Backward-compatible no-argument show method.</td>
-</tr>
-<tr>
-<td><code>void Show(string message)</code></td>
-<td>Shows popup with optional text, handles sizing, placement, and animation startup (<code>message</code>: explicit text or fallback to existing UI text).</td>
-</tr>
-<tr>
-<td><code>void ShowIfNotVisible(string message)</code></td>
-<td>Prevents repeated triggers when popup is already visible/animating (<code>message</code>: text used when show is allowed).</td>
-</tr>
-<tr>
-<td><code>IEnumerator ShowAndAutoHideRoutine()</code></td>
-<td>Handles animated entrance, visible duration wait, and fade-out.</td>
-</tr>
-<tr>
-<td><code>IEnumerator WatchdogHideRoutine(float timeout)</code></td>
-<td>Safety timeout that forces hide if popup remains stuck (<code>timeout</code>: max wait in seconds).</td>
-</tr>
-<tr>
-<td><code>void SetMessageText(string message)</code></td>
-<td>Writes message to <code>UI.Text</code> or <code>TMP_Text</code> via reflection (<code>message</code>: content to apply).</td>
-</tr>
-<tr>
-<td><code>Component GetComponentInChildrenByType(Type t, bool includeInactive)</code></td>
-<td>Utility for type-based child lookup (<code>t</code>: component type, <code>includeInactive</code>: include disabled children).</td>
-</tr>
-<tr>
-<td><code>void Hide()</code></td>
-<td>Immediately cancels routines and hides popup.</td>
-</tr>
-<tr>
-<td><code>void TryClampToCanvas()</code></td>
-<td>Keeps popup inside canvas bounds when layout conditions allow.</td>
-</tr>
-<tr>
-<td><code>void AdjustBackgroundToText()</code></td>
-<td>Resizes and reflows background/text for message content and screen constraints.</td>
-</tr>
-</tbody>
-</table>
-<h2 id="s3uploadercs"><code>S3Uploader.cs</code></h2>
-<h3 id="type-s3uploader-class">Type: <code>S3Uploader</code> (class)</h3>
-<table>
-<thead>
-<tr>
-<th>Member</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>void UploadScreenshot(string filePath)</code></td>
-<td>Entry point to upload a screenshot file path to S3 (<code>filePath</code>: absolute path to image file).</td>
-</tr>
-<tr>
-<td><code>IEnumerator FetchCredentialsAndUpload(string filePath)</code></td>
-<td>Requests Cognito identity and temporary credentials, then starts S3 upload routine (<code>filePath</code>: image file path).</td>
-</tr>
-<tr>
-<td><code>IEnumerator UploadToS3Routine(string filePath, string accKey, string secKey, string sessToken)</code></td>
-<td>Builds SigV4 request and uploads image bytes with HTTP <code>PUT</code> (<code>accKey</code>/<code>secKey</code>/<code>sessToken</code>: temporary AWS credentials).</td>
-</tr>
-<tr>
-<td><code>UnityWebRequest CreateCognitoRequest(string url, string target, string json)</code></td>
-<td>Creates Cognito API request with required headers/body (<code>url</code>: endpoint, <code>target</code>: AWS operation header, <code>json</code>: payload).</td>
-</tr>
-<tr>
-<td><code>byte[] GetSignatureKey(string key, string dateStamp, string regionName, string serviceName)</code></td>
-<td>Derives AWS SigV4 signing key (<code>key</code>: secret, <code>dateStamp</code>: yyyyMMdd, <code>regionName</code>: region, <code>serviceName</code>: service).</td>
-</tr>
-<tr>
-<td><code>string HashSHA256(byte[] data)</code></td>
-<td>Returns SHA-256 hash as lowercase hex string (<code>data</code>: bytes to hash).</td>
-</tr>
-<tr>
-<td><code>byte[] HmacSHA256(byte[] key, string data)</code></td>
-<td>Computes HMAC-SHA256 bytes for signing (<code>key</code>: HMAC key, <code>data</code>: text payload).</td>
-</tr>
-<tr>
-<td><code>string ToHexString(byte[] data)</code></td>
-<td>Converts bytes to lowercase hex string (<code>data</code>: input bytes).</td>
-</tr>
-</tbody>
-</table>
-<h3 id="type-cognitoidresponse-class">Type: <code>CognitoIdResponse</code> (class)</h3>
-<table>
-<thead>
-<tr>
-<th>Member</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>string IdentityId</code></td>
-<td>Cognito identity identifier returned by <code>GetId</code>.</td>
-</tr>
-</tbody>
-</table>
-<h3 id="type-credsresponse-class">Type: <code>CredsResponse</code> (class)</h3>
-<table>
-<thead>
-<tr>
-<th>Member</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>CredsDetails Credentials</code></td>
-<td>Wrapper object containing temporary AWS credentials.</td>
-</tr>
-</tbody>
-</table>
-<h3 id="type-credsdetails-class">Type: <code>CredsDetails</code> (class)</h3>
-<table>
-<thead>
-<tr>
-<th>Member</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>string AccessKeyId</code></td>
-<td>Temporary AWS access key ID.</td>
-</tr>
-<tr>
-<td><code>string SecretKey</code></td>
-<td>Temporary AWS secret key.</td>
-</tr>
-<tr>
-<td><code>string SessionToken</code></td>
-<td>Temporary session token for SigV4 requests.</td>
-</tr>
-</tbody>
-</table>
-<h2 id="s3integrationcs"><code>S3Integration.cs</code></h2>
-<h3 id="type-s3integration-class">Type: <code>S3Integration</code> (class)</h3>
-<table>
-<thead>
-<tr>
-<th>Member</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>void Start()</code></td>
-<td>Placeholder setup area for Cognito/AWS integration initialization.</td>
-</tr>
-<tr>
-<td><code>void Update()</code></td>
-<td>Placeholder update loop with no current behavior.</td>
-</tr>
-</tbody>
-</table>
-<h2 id="speeddetectioncs"><code>SpeedDetection.cs</code></h2>
-<h3 id="type-speeddetection-class">Type: <code>SpeedDetection</code> (class)</h3>
-<table>
-<thead>
-<tr>
-<th>Member</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><em>No methods yet</em></td>
-<td>Placeholder script reserved for future speed detection logic.</td>
-</tr>
-</tbody>
-</table>
-<h2 id="yolov8licenseplatedetectorcs"><code>Yolov8licenseplatedetector.cs</code></h2>
-<h3 id="type-yolov8licenseplatedetector-commented-prototype">Type: <code>YoloV8LicensePlateDetector</code> (commented prototype)</h3>
-<table>
-<thead>
-<tr>
-<th>Member</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><em>Prototype only</em></td>
-<td>File currently contains commented-out code and does not compile into runtime API.</td>
-</tr>
-</tbody>
-</table>
+<h2 id="class-and-member-detail-links">Class and Member Detail Links</h2>
+<p>Hover and click any class/member below to open its detail section.</p>
+<ul>
+<li><a href="scripts/ArCameraProcessor.html#class-arcameraprocessor" title="Open class details"><code>ARCameraProcessor</code></a>
+<ul>
+<li><a href="scripts/ArCameraProcessor.html#member-arcameraprocessor-onenable" title="Open member details"><code>OnEnable</code></a></li>
+<li><a href="scripts/ArCameraProcessor.html#member-arcameraprocessor-ondisable" title="Open member details"><code>OnDisable</code></a></li>
+<li><a href="scripts/ArCameraProcessor.html#member-arcameraprocessor-oncameraframereceived" title="Open member details"><code>OnCameraFrameReceived</code></a></li>
+<li><a href="scripts/ArCameraProcessor.html#member-arcameraprocessor-processcameraimage" title="Open member details"><code>ProcessCameraImage</code></a></li>
+</ul>
+</li>
+<li><a href="scripts/IDetector.html#class-idetector" title="Open class details"><code>IDetector</code></a>
+<ul>
+<li><a href="scripts/IDetector.html#member-idetector-initialize" title="Open member details"><code>Initialize</code></a></li>
+<li><a href="scripts/IDetector.html#member-idetector-processframe" title="Open member details"><code>ProcessFrame</code></a></li>
+<li><a href="scripts/IDetector.html#member-idetector-dispose" title="Open member details"><code>Dispose</code></a></li>
+</ul>
+</li>
+<li><a href="scripts/HaarCascadeDetectorBase.html#class-haarcascadedetectorbase" title="Open class details"><code>HaarCascadeDetectorBase</code></a>
+<ul>
+<li><a href="scripts/HaarCascadeDetectorBase.html#member-haarcascadedetectorbase-initialize" title="Open member details"><code>Initialize</code></a></li>
+<li><a href="scripts/HaarCascadeDetectorBase.html#member-haarcascadedetectorbase-processframe" title="Open member details"><code>ProcessFrame</code></a></li>
+<li><a href="scripts/HaarCascadeDetectorBase.html#member-haarcascadedetectorbase-dispose" title="Open member details"><code>Dispose</code></a></li>
+<li><a href="scripts/HaarCascadeDetectorBase.html#member-haarcascadedetectorbase-ondrawdetection" title="Open member details"><code>OnDrawDetection</code></a></li>
+<li><a href="scripts/HaarCascadeDetectorBase.html#member-haarcascadedetectorbase-loadcascade" title="Open member details"><code>LoadCascade</code></a></li>
+<li><a href="scripts/HaarCascadeDetectorBase.html#member-haarcascadedetectorbase-readstreamingasset" title="Open member details"><code>ReadStreamingAsset</code></a></li>
+</ul>
+</li>
+<li><a href="scripts/FaceDetectorDNN.html#class-facedetectordnn" title="Open class details"><code>FaceDetectorDNN</code></a>
+<ul>
+<li><a href="scripts/FaceDetectorDNN.html#member-facedetectordnn-detectedface-ctor" title="Open member details"><code>DetectedFace(...)</code></a></li>
+<li><a href="scripts/FaceDetectorDNN.html#member-facedetectordnn-initialize" title="Open member details"><code>Initialize</code></a></li>
+<li><a href="scripts/FaceDetectorDNN.html#member-facedetectordnn-processframe" title="Open member details"><code>ProcessFrame</code></a></li>
+<li><a href="scripts/FaceDetectorDNN.html#member-facedetectordnn-dispose" title="Open member details"><code>Dispose</code></a></li>
+<li><a href="scripts/FaceDetectorDNN.html#member-facedetectordnn-rundetection" title="Open member details"><code>RunDetection</code></a></li>
+<li><a href="scripts/FaceDetectorDNN.html#member-facedetectordnn-drawfaces" title="Open member details"><code>DrawFaces</code></a></li>
+<li><a href="scripts/FaceDetectorDNN.html#member-facedetectordnn-loadmodel" title="Open member details"><code>LoadModel</code></a></li>
+<li><a href="scripts/FaceDetectorDNN.html#member-facedetectordnn-readstreamingasset" title="Open member details"><code>ReadStreamingAsset</code></a></li>
+</ul>
+</li>
+<li><a href="scripts/StopSignDetector.html#class-stopsigndetector" title="Open class details"><code>StopSignDetector</code></a>
+<ul>
+<li><a href="scripts/StopSignDetector.html#member-stopsigndetector-findbestmatch" title="Open member details"><code>FindBestMatch</code></a></li>
+<li><a href="scripts/StopSignDetector.html#member-stopsigndetector-meansquareerror" title="Open member details"><code>MeanSquareError</code></a></li>
+<li><a href="scripts/StopSignDetector.html#member-stopsigndetector-compareimages" title="Open member details"><code>CompareImages</code></a></li>
+</ul>
+</li>
+<li><a href="scripts/PlaneDetection.html#class-planedetection" title="Open class details"><code>PlaneDetection</code></a>
+<ul>
+<li><a href="scripts/PlaneDetection.html#member-planedetection-start" title="Open member details"><code>Start</code></a></li>
+<li><a href="scripts/PlaneDetection.html#member-planedetection-update" title="Open member details"><code>Update</code></a></li>
+</ul>
+</li>
+<li><a href="scripts/PlaneDetectionLogger.html#class-planedetectionlogger" title="Open class details"><code>PlaneDetectionLogger</code></a>
+<ul>
+<li><a href="scripts/PlaneDetectionLogger.html#member-planedetectionlogger-awake" title="Open member details"><code>Awake</code></a></li>
+<li><a href="scripts/PlaneDetectionLogger.html#member-planedetectionlogger-onenable" title="Open member details"><code>OnEnable</code></a></li>
+<li><a href="scripts/PlaneDetectionLogger.html#member-planedetectionlogger-ondisable" title="Open member details"><code>OnDisable</code></a></li>
+<li><a href="scripts/PlaneDetectionLogger.html#member-planedetectionlogger-onplaneschanged" title="Open member details"><code>OnPlanesChanged</code></a></li>
+</ul>
+</li>
+<li><a href="scripts/PopupController.html#class-popupcontroller" title="Open class details"><code>PopupController</code></a>
+<ul>
+<li><a href="scripts/PopupController.html#member-popupcontroller-start" title="Open member details"><code>Start</code></a></li>
+<li><a href="scripts/PopupController.html#member-popupcontroller-autoshowcoroutine" title="Open member details"><code>AutoShowCoroutine</code></a></li>
+<li><a href="scripts/PopupController.html#member-popupcontroller-awake" title="Open member details"><code>Awake</code></a></li>
+<li><a href="scripts/PopupController.html#member-popupcontroller-update" title="Open member details"><code>Update</code></a></li>
+<li><a href="scripts/PopupController.html#member-popupcontroller-show-noargs" title="Open member details"><code>Show()</code></a></li>
+<li><a href="scripts/PopupController.html#member-popupcontroller-show-message" title="Open member details"><code>Show(string)</code></a></li>
+<li><a href="scripts/PopupController.html#member-popupcontroller-showifnotvisible" title="Open member details"><code>ShowIfNotVisible</code></a></li>
+<li><a href="scripts/PopupController.html#member-popupcontroller-showandautohideroutine" title="Open member details"><code>ShowAndAutoHideRoutine</code></a></li>
+<li><a href="scripts/PopupController.html#member-popupcontroller-watchdoghideroutine" title="Open member details"><code>WatchdogHideRoutine</code></a></li>
+<li><a href="scripts/PopupController.html#member-popupcontroller-setmessagetext" title="Open member details"><code>SetMessageText</code></a></li>
+<li><a href="scripts/PopupController.html#member-popupcontroller-getcomponentinchildrenbytype" title="Open member details"><code>GetComponentInChildrenByType</code></a></li>
+<li><a href="scripts/PopupController.html#member-popupcontroller-hide" title="Open member details"><code>Hide</code></a></li>
+<li><a href="scripts/PopupController.html#member-popupcontroller-tryclamptocanvas" title="Open member details"><code>TryClampToCanvas</code></a></li>
+<li><a href="scripts/PopupController.html#member-popupcontroller-adjustbackgroundtotext" title="Open member details"><code>AdjustBackgroundToText</code></a></li>
+</ul>
+</li>
+<li><a href="scripts/S3Uploader.html#class-s3uploader" title="Open class details"><code>S3Uploader</code></a>
+<ul>
+<li><a href="scripts/S3Uploader.html#member-s3uploader-updatestatus" title="Open member details"><code>UpdateStatus</code></a></li>
+<li><a href="scripts/S3Uploader.html#member-s3uploader-uploadscreenshot" title="Open member details"><code>UploadScreenshot</code></a></li>
+<li><a href="scripts/S3Uploader.html#member-s3uploader-fetchcredentialsandupload" title="Open member details"><code>FetchCredentialsAndUpload</code></a></li>
+<li><a href="scripts/S3Uploader.html#member-s3uploader-uploadtos3routine" title="Open member details"><code>UploadToS3Routine</code></a></li>
+<li><a href="scripts/S3Uploader.html#member-s3uploader-createcognitorequest" title="Open member details"><code>CreateCognitoRequest</code></a></li>
+<li><a href="scripts/S3Uploader.html#member-s3uploader-getsignaturekey" title="Open member details"><code>GetSignatureKey</code></a></li>
+<li><a href="scripts/S3Uploader.html#member-s3uploader-hashsha256" title="Open member details"><code>HashSHA256</code></a></li>
+<li><a href="scripts/S3Uploader.html#member-s3uploader-hmacsha256" title="Open member details"><code>HmacSHA256</code></a></li>
+<li><a href="scripts/S3Uploader.html#member-s3uploader-tohexstring" title="Open member details"><code>ToHexString</code></a></li>
+</ul>
+</li>
+<li><a href="scripts/S3Integration.html#class-s3integration" title="Open class details"><code>S3Integration</code></a>
+<ul>
+<li><a href="scripts/S3Integration.html#member-s3integration-start" title="Open member details"><code>Start</code></a></li>
+<li><a href="scripts/S3Integration.html#member-s3integration-update" title="Open member details"><code>Update</code></a></li>
+</ul>
+</li>
+<li><a href="scripts/SpeedDetection.html#class-speeddetection" title="Open class details"><code>SpeedDetection</code></a></li>
+<li><a href="scripts/Yolov8licenseplatedetector.html#class-yolov8licenseplatedetector" title="Open class details"><code>Yolov8licenseplatedetector</code></a></li>
+</ul>
 <h2 id="related-docs">Related Docs</h2>
 <ul>
+<li><a href="scripts/index.html">Script Detail Pages</a></li>
 <li><a href="../docs/script-reference.html">Script Reference Table</a></li>
-<li><a href="../docs/detectors.html">Detection Modules</a></li>
-<li><a href="../docs/camera-pipeline.html">AR Camera Pipeline</a></li>
 </ul>
 
 </article>

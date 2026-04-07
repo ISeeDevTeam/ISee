@@ -91,45 +91,45 @@
 <h2 id="runtime-architecture">Runtime Architecture</h2>
 <p>The current implementation is centered on these layers:</p>
 <ol>
-<li><strong>Camera processing</strong> - <code>ArCameraProcessor.cs</code> acquires AR camera CPU frames, converts YUV to RGB, and dispatches frames to detectors.</li>
-<li><strong>Detection modules</strong> - classes implementing <code>IDetector</code> perform OpenCV analysis and draw overlays directly on the RGB frame.</li>
-<li><strong>Alert UI</strong> - <code>PopupController.cs</code> shows timed warnings when detectors report first-time presence events.</li>
-<li><strong>AR utilities</strong> - <code>PlaneDetection.cs</code> and <code>PlaneDetectionLogger.cs</code> track and log AR plane updates.</li>
-<li><strong>Cloud integration</strong> - <code>S3Uploader.cs</code> uploads screenshots using Cognito temporary credentials.</li>
+<li><strong>Camera processing</strong> - <a href="../api/scripts/ArCameraProcessor.html"><code>ArCameraProcessor.cs</code></a> acquires AR camera CPU frames, converts YUV to RGB, and dispatches frames to detectors.</li>
+<li><strong>Detection modules</strong> - classes implementing <a href="../api/scripts/IDetector.html"><code>IDetector.cs</code></a> perform OpenCV analysis and draw overlays directly on the RGB frame.</li>
+<li><strong>Alert UI</strong> - <a href="../api/scripts/PopupController.html"><code>PopupController.cs</code></a> shows timed warnings when detectors report first-time presence events.</li>
+<li><strong>AR utilities</strong> - <a href="../api/scripts/PlaneDetection.html"><code>PlaneDetection.cs</code></a> and <a href="../api/scripts/PlaneDetectionLogger.html"><code>PlaneDetectionLogger.cs</code></a> track and log AR plane updates.</li>
+<li><strong>Cloud integration</strong> - <a href="../api/scripts/S3Uploader.html"><code>S3Uploader.cs</code></a> uploads screenshots using Cognito temporary credentials.</li>
 </ol>
 <h2 id="script-groups-in-assetsscripts">Script Groups in <code>Assets/Scripts</code></h2>
 <h3 id="camera-and-detection-framework">Camera and Detection Framework</h3>
 <ul>
-<li><code>ArCameraProcessor.cs</code></li>
-<li><code>IDetector.cs</code></li>
-<li><code>HaarCascadeDetectorBase.cs</code></li>
+<li><a href="../api/scripts/ArCameraProcessor.html"><code>ArCameraProcessor.cs</code></a></li>
+<li><a href="../api/scripts/IDetector.html"><code>IDetector.cs</code></a></li>
+<li><a href="../api/scripts/HaarCascadeDetectorBase.html"><code>HaarCascadeDetectorBase.cs</code></a></li>
 </ul>
 <h3 id="haar-cascade-detectors">Haar Cascade Detectors</h3>
 <ul>
-<li><code>CarDetector.cs</code></li>
-<li><code>CarSpeedDetector.cs</code></li>
-<li><code>FaceDetector.cs</code></li>
-<li><code>LicensePlateDetector.cs</code></li>
-<li><code>PedestrianDetector.cs</code></li>
-<li><code>TrafficLightDetector.cs</code></li>
+<li><a href="../api/scripts/CarDetector.html"><code>CarDetector.cs</code></a></li>
+<li><a href="../api/scripts/CarSpeedDetector.html"><code>CarSpeedDetector.cs</code></a></li>
+<li><a href="../api/scripts/FaceDetector.html"><code>FaceDetector.cs</code></a></li>
+<li><a href="../api/scripts/LicensePlateDetector.html"><code>LicensePlateDetector.cs</code></a></li>
+<li><a href="../api/scripts/PedestrianDetector.html"><code>PedestrianDetector.cs</code></a></li>
+<li><a href="../api/scripts/TrafficLightDetector.html"><code>TrafficLightDetector.cs</code></a></li>
 </ul>
 <h3 id="other-detection-experiments">Other Detection Experiments</h3>
 <ul>
-<li><code>FaceDetectorDNN.cs</code> (SSD face detection)</li>
-<li><code>StopSignDetector.cs</code> (template matching utility)</li>
-<li><code>Yolov8licenseplatedetector.cs</code> (commented prototype)</li>
-<li><code>SpeedDetection.cs</code> (placeholder)</li>
+<li><a href="../api/scripts/FaceDetectorDNN.html"><code>FaceDetectorDNN.cs</code></a> (SSD face detection)</li>
+<li><a href="../api/scripts/StopSignDetector.html"><code>StopSignDetector.cs</code></a> (template matching utility)</li>
+<li><a href="../api/scripts/Yolov8licenseplatedetector.html"><code>Yolov8licenseplatedetector.cs</code></a> (commented prototype)</li>
+<li><a href="../api/scripts/SpeedDetection.html"><code>SpeedDetection.cs</code></a> (placeholder)</li>
 </ul>
 <h3 id="ux-and-integration">UX and Integration</h3>
 <ul>
-<li><code>PopupController.cs</code></li>
-<li><code>S3Uploader.cs</code></li>
-<li><code>S3Integration.cs</code></li>
+<li><a href="../api/scripts/PopupController.html"><code>PopupController.cs</code></a></li>
+<li><a href="../api/scripts/S3Uploader.html"><code>S3Uploader.cs</code></a></li>
+<li><a href="../api/scripts/S3Integration.html"><code>S3Integration.cs</code></a></li>
 </ul>
 <h3 id="ar-plane-utilities">AR Plane Utilities</h3>
 <ul>
-<li><code>PlaneDetection.cs</code></li>
-<li><code>PlaneDetectionLogger.cs</code></li>
+<li><a href="../api/scripts/PlaneDetection.html"><code>PlaneDetection.cs</code></a></li>
+<li><a href="../api/scripts/PlaneDetectionLogger.html"><code>PlaneDetectionLogger.cs</code></a></li>
 </ul>
 <h2 id="docfx-notes">DocFX Notes</h2>
 <p>The documentation source is under <code>DocFX/docs</code>, and the navigation is defined in <code>DocFX/docs/toc.yml</code>.</p>

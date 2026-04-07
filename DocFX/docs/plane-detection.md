@@ -4,8 +4,8 @@ Plane-related scripts are separate from the camera detection pipeline and rely o
 
 ## Scripts
 
-- `Assets/Scripts/PlaneDetection.cs`
-- `Assets/Scripts/PlaneDetectionLogger.cs`
+- [`Assets/Scripts/PlaneDetection.cs`](../api/scripts/PlaneDetection.md)
+- [`Assets/Scripts/PlaneDetectionLogger.cs`](../api/scripts/PlaneDetectionLogger.md)
 
 ## PlaneDetection Script
 

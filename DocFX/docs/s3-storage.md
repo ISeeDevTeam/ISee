@@ -1,6 +1,6 @@
 ﻿# S3 Upload and Storage
 
-Cloud upload scripts are located in `Assets/Scripts/S3Uploader.cs` and `Assets/Scripts/S3Integration.cs`.
+Cloud upload scripts are located in [`Assets/Scripts/S3Uploader.cs`](../api/scripts/S3Uploader.md) and [`Assets/Scripts/S3Integration.cs`](../api/scripts/S3Integration.md).
 
 ## S3Uploader
 
@@ -24,7 +24,7 @@ Public entry point:
 
 ## S3Integration
 
-`S3Integration.cs` currently contains scaffolded/commented setup code and no active runtime behavior.
+[`S3Integration.cs`](../api/scripts/S3Integration.md) currently contains scaffolded/commented setup code and no active runtime behavior.
 
 ## Security and Operations Notes
 

@@ -1,6 +1,6 @@
 ﻿# AR Camera Pipeline
 
-This pipeline is implemented by `Assets/Scripts/ArCameraProcessor.cs`.
+This pipeline is implemented by [`Assets/Scripts/ArCameraProcessor.cs`](../api/scripts/ArCameraProcessor.md).
 
 ## Responsibilities
 
@@ -28,7 +28,7 @@ The processor calls detectors in this order:
 2. `ProcessFrame(Mat rgbMat)` on each detection tick.
 3. `Dispose()` when the processor is disabled.
 
-That contract is defined in `Assets/Scripts/IDetector.cs`.
+That contract is defined in [`Assets/Scripts/IDetector.cs`](../api/scripts/IDetector.md).
 
 ## Performance Control
 
@@ -42,4 +42,3 @@ That contract is defined in `Assets/Scripts/IDetector.cs`.
 - No preview image: verify `m_OutputImage` assignment.
 - No detections: verify detector component is enabled and attached under the same hierarchy.
 - Camera callback not firing: verify `m_CameraManager` assignment and AR session state.
-

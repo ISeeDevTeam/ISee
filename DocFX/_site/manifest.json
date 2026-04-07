@@ -21,6 +21,219 @@
       "version": ""
     },
     {
+      "type": "Conceptual",
+      "source_relative_path": "api/member-details.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/member-details.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/scripts/ArCameraProcessor.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/scripts/ArCameraProcessor.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/scripts/CarDetector.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/scripts/CarDetector.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/scripts/CarSpeedDetector.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/scripts/CarSpeedDetector.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/scripts/FaceDetector.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/scripts/FaceDetector.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/scripts/FaceDetectorDNN.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/scripts/FaceDetectorDNN.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/scripts/HaarCascadeDetectorBase.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/scripts/HaarCascadeDetectorBase.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/scripts/IDetector.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/scripts/IDetector.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/scripts/LicensePlateDetector.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/scripts/LicensePlateDetector.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/scripts/PedestrianDetector.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/scripts/PedestrianDetector.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/scripts/PlaneDetection.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/scripts/PlaneDetection.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/scripts/PlaneDetectionLogger.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/scripts/PlaneDetectionLogger.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/scripts/PopupController.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/scripts/PopupController.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/scripts/S3Integration.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/scripts/S3Integration.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/scripts/S3Uploader.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/scripts/S3Uploader.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/scripts/SpeedDetection.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/scripts/SpeedDetection.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/scripts/StopSignDetector.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/scripts/StopSignDetector.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/scripts/TrafficLightDetector.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/scripts/TrafficLightDetector.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/scripts/Yolov8licenseplatedetector.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/scripts/Yolov8licenseplatedetector.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/scripts/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/scripts/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "api/scripts/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/scripts/toc.html"
+        },
+        ".json": {
+          "relative_path": "api/scripts/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
       "type": "Toc",
       "source_relative_path": "api/toc.yml",
       "output": {

@@ -1,3 +1,6 @@
 ﻿- name: API Reference
   href: index.md
-
+- name: Script Details
+  href: scripts/
+- name: Member Details (Legacy)
+  href: member-details.md

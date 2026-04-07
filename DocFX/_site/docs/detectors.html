@@ -87,21 +87,21 @@
         <article data-uid="">
 <h1 id="detection-modules">Detection Modules</h1>
 
-<p>Detection scripts are primarily located in <code>Assets/Scripts</code> and use the <code>IDetector</code> interface.</p>
+<p>Detection scripts are primarily located in <code>Assets/Scripts</code> and use the <a href="../api/scripts/IDetector.html"><code>IDetector</code></a> interface.</p>
 <h2 id="core-interfaces-and-base-types">Core Interfaces and Base Types</h2>
 <ul>
-<li><code>IDetector.cs</code> - initialize, process frame, and dispose contract.</li>
-<li><code>HaarCascadeDetectorBase.cs</code> - shared Haar cascade pipeline, box drawing, label drawing, and popup trigger logic.</li>
+<li><a href="../api/scripts/IDetector.html"><code>IDetector.cs</code></a> - initialize, process frame, and dispose contract.</li>
+<li><a href="../api/scripts/HaarCascadeDetectorBase.html"><code>HaarCascadeDetectorBase.cs</code></a> - shared Haar cascade pipeline, box drawing, label drawing, and popup trigger logic.</li>
 </ul>
 <h2 id="haar-cascade-detector-implementations">Haar Cascade Detector Implementations</h2>
 <p>The following classes derive from <code>HaarCascadeDetectorBase</code>:</p>
 <ul>
-<li><code>CarDetector.cs</code></li>
-<li><code>CarSpeedDetector.cs</code></li>
-<li><code>FaceDetector.cs</code></li>
-<li><code>LicensePlateDetector.cs</code></li>
-<li><code>PedestrianDetector.cs</code></li>
-<li><code>TrafficLightDetector.cs</code></li>
+<li><a href="../api/scripts/CarDetector.html"><code>CarDetector.cs</code></a></li>
+<li><a href="../api/scripts/CarSpeedDetector.html"><code>CarSpeedDetector.cs</code></a></li>
+<li><a href="../api/scripts/FaceDetector.html"><code>FaceDetector.cs</code></a></li>
+<li><a href="../api/scripts/LicensePlateDetector.html"><code>LicensePlateDetector.cs</code></a></li>
+<li><a href="../api/scripts/PedestrianDetector.html"><code>PedestrianDetector.cs</code></a></li>
+<li><a href="../api/scripts/TrafficLightDetector.html"><code>TrafficLightDetector.cs</code></a></li>
 </ul>
 <p>Each implementation overrides:</p>
 <ul>
@@ -111,7 +111,7 @@
 <li>label style properties</li>
 </ul>
 <h2 id="dnn-based-detector">DNN-Based Detector</h2>
-<p><code>FaceDetectorDNN.cs</code> implements <code>IDetector</code> directly and uses OpenCV DNN with:</p>
+<p><a href="../api/scripts/FaceDetectorDNN.html"><code>FaceDetectorDNN.cs</code></a> implements <code>IDetector</code> directly and uses OpenCV DNN with:</p>
 <ul>
 <li><code>deploy.prototxt</code></li>
 <li><code>res10_300x300_ssd_iter_140000_fp16.caffemodel</code></li>
@@ -119,9 +119,9 @@
 <p>It performs confidence threshold filtering, draws labeled boxes, and can trigger popup alerts.</p>
 <h2 id="experimental-or-utility-detection-scripts">Experimental or Utility Detection Scripts</h2>
 <ul>
-<li><code>StopSignDetector.cs</code> - template matching approach using pyramid + sliding window.</li>
-<li><code>Yolov8licenseplatedetector.cs</code> - commented prototype using Unity AI Inference/Sentis APIs.</li>
-<li><code>SpeedDetection.cs</code> - placeholder class with no detection logic yet.</li>
+<li><a href="../api/scripts/StopSignDetector.html"><code>StopSignDetector.cs</code></a> - template matching approach using pyramid + sliding window.</li>
+<li><a href="../api/scripts/Yolov8licenseplatedetector.html"><code>Yolov8licenseplatedetector.cs</code></a> - commented prototype using Unity AI Inference/Sentis APIs.</li>
+<li><a href="../api/scripts/SpeedDetection.html"><code>SpeedDetection.cs</code></a> - placeholder class with no detection logic yet.</li>
 </ul>
 <h2 id="adding-a-new-detector">Adding a New Detector</h2>
 <ol>

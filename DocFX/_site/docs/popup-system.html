@@ -87,7 +87,7 @@
         <article data-uid="">
 <h1 id="popup-system">Popup System</h1>
 
-<p>UI notifications are managed by <code>Assets/Scripts/PopupController.cs</code>.</p>
+<p>UI notifications are managed by <a href="../api/scripts/PopupController.html"><code>Assets/Scripts/PopupController.cs</code></a>.</p>
 <h2 id="purpose">Purpose</h2>
 <p><code>PopupController</code> provides:</p>
 <ul>
@@ -103,7 +103,7 @@
 <li><code>Show(message)</code> when a detection first appears</li>
 <li><code>ShowIfNotVisible(message)</code> for non-overlapping notifications</li>
 </ul>
-<p>This pattern is used in <code>HaarCascadeDetectorBase.cs</code> and <code>FaceDetectorDNN.cs</code>.</p>
+<p>This pattern is used in <a href="../api/scripts/HaarCascadeDetectorBase.html"><code>HaarCascadeDetectorBase.cs</code></a> and <a href="../api/scripts/FaceDetectorDNN.html"><code>FaceDetectorDNN.cs</code></a>.</p>
 <h2 id="key-configuration-areas">Key Configuration Areas</h2>
 <ul>
 <li><strong>Timings</strong>: <code>visibleTime</code>, <code>fadeDuration</code>, <code>showDuration</code></li>
@@ -112,7 +112,7 @@
 <li><strong>Auto-show</strong>: <code>autoShowAfterRunning</code>, <code>autoShowDelay</code>, <code>autoShowMessage</code></li>
 </ul>
 <h2 id="notes">Notes</h2>
-<p><code>PopupController.cs</code> is large and combines animation, placement, and dynamic layout logic. If maintenance becomes difficult, consider splitting this into smaller UI components (animation, layout, trigger policy).</p>
+<p><a href="../api/scripts/PopupController.html"><code>PopupController.cs</code></a> is large and combines animation, placement, and dynamic layout logic. If maintenance becomes difficult, consider splitting this into smaller UI components (animation, layout, trigger policy).</p>
 
 </article>
 
