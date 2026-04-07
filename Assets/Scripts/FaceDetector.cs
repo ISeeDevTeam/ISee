@@ -14,7 +14,7 @@ namespace Unity.XR.XREAL.Samples
 
         // Tweak detectMultiScale parameters via the base-class overrides if needed:
         protected override double ScaleFactor  => 1.05;
-        protected override int    MinNeighbors => 10;
+        protected override int    MinNeighbors => 15;
         protected override Size   MinSize      => new Size(25, 25);
         
         protected override string Label      =>  "Face";

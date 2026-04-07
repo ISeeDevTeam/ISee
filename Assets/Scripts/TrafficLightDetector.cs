@@ -17,7 +17,7 @@ namespace Unity.XR.XREAL.Samples
 
         // Traffic lights are smaller & farther than cars → tighter tuning
         protected override double ScaleFactor  => 1.05;
-        protected override int    MinNeighbors => 5;
+        protected override int    MinNeighbors => 10;
 
         // Smaller detection window than cars
         protected override Size   MinSize => new Size(24, 48);

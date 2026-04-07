@@ -61,8 +61,12 @@ namespace Unity.XR.XREAL.Samples
         // -------------------------------------------------------------------------
         // Unity lifecycle
         // -------------------------------------------------------------------------
+        /// <summary>
+        /// Collects enabled detector components and subscribes to AR camera frame callbacks.
+        /// </summary>
         void OnEnable()
         {
+            /* <summary>Snippet: reset detector cache so stale references from previous enable cycles are dropped.</summary> */
             // Collect every IDetector on this GO and its children (includes self)
             m_Detectors.Clear();
             // m_Detectors.AddRange(
@@ -70,6 +74,7 @@ namespace Unity.XR.XREAL.Samples
             //         .Where(d  => (d as Behaviour)?.enabled ?? false)    
             // );
 
+            /* <summary>Snippet: register only enabled Behaviour-backed detectors discovered in the hierarchy.</summary> */
             foreach (var detector in GetComponentsInChildren<IDetector>(includeInactive: true))
             {
                 if (detector is Behaviour b && b.enabled)
@@ -78,21 +83,28 @@ namespace Unity.XR.XREAL.Samples
                 }
             }
 
+            /* <summary>Snippet: subscribe to AR camera frame events only when the camera manager is assigned.</summary> */
             if (m_CameraManager != null)
                 m_CameraManager.frameReceived += OnCameraFrameReceived;
         }
 
+        /// <summary>
+        /// Unsubscribes frame callbacks and releases detector and OpenCV resources.
+        /// </summary>
         void OnDisable()
         {
+            /* <summary>Snippet: detach frame callback to stop camera processing while disabled.</summary> */
             if (m_CameraManager != null)
                 m_CameraManager.frameReceived -= OnCameraFrameReceived;
 
+            /* <summary>Snippet: release detector-owned resources through the IDetector lifecycle contract.</summary> */
             foreach (var d in m_Detectors)
                 d.Dispose();
 
             m_YUV420Mat?.Dispose();
             m_RGBMat?.Dispose();
 
+            /* <summary>Snippet: free preview texture and reset initialization state for next enable.</summary> */
             if (m_OutputTexture != null)
             {
                 Destroy(m_OutputTexture);
@@ -111,11 +123,13 @@ namespace Unity.XR.XREAL.Samples
         /// <param name="args">Frame event metadata from AR Foundation.</param>
         void OnCameraFrameReceived(ARCameraFrameEventArgs args)
         {
+            /* <summary>Snippet: acquire the latest CPU image and skip processing when acquisition fails.</summary> */
             if (!m_CameraManager.TryAcquireLatestCpuImage(out XRCpuImage image))
                 return;
 
             try
             {
+                /* <summary>Snippet: process the acquired image while guaranteeing disposal in finally.</summary> */
                 ProcessCameraImage(image);
             }
             finally
@@ -134,6 +148,7 @@ namespace Unity.XR.XREAL.Samples
         /// <param name="image">Latest CPU camera image from AR Foundation.</param>
         void ProcessCameraImage(XRCpuImage image)
         {
+            /* <summary>Snippet: guard against unsupported camera formats that do not expose YUV planes.</summary> */
             if (image.planeCount < 3)
                 return;
 
@@ -145,6 +160,7 @@ namespace Unity.XR.XREAL.Samples
             // ------------------------------------------------------------------
             if (!m_Initialized)
             {
+                /* <summary>Snippet: allocate Mats and texture once using the camera's native resolution.</summary> */
                 m_YUV420Mat = new Mat(height + height / 2, width, CvType.CV_8UC1);
                 m_RGBMat    = new Mat(height, width, CvType.CV_8UC3);
 
@@ -174,6 +190,7 @@ namespace Unity.XR.XREAL.Samples
                 m_VBuffer = new byte[image.GetPlane(2).data.Length];
 
                 // Let each detector allocate its own resources
+                /* <summary>Snippet: initialize detector modules only after frame dimensions are known.</summary> */
                 foreach (var d in m_Detectors)
                     d.Initialize(width, height);
 
@@ -183,6 +200,7 @@ namespace Unity.XR.XREAL.Samples
             // ------------------------------------------------------------------
             // YUV → RGB
             // ------------------------------------------------------------------
+            /* <summary>Snippet: copy Y/U/V planes into a contiguous I420 Mat before color conversion.</summary> */
             image.GetPlane(0).data.CopyTo(m_YBuffer);
             image.GetPlane(1).data.CopyTo(m_UBuffer);
             image.GetPlane(2).data.CopyTo(m_VBuffer);
@@ -191,12 +209,14 @@ namespace Unity.XR.XREAL.Samples
             m_YUV420Mat.put(height,              0, m_UBuffer);
             m_YUV420Mat.put(height + height / 4, 0, m_VBuffer);
 
+            /* <summary>Snippet: convert CPU image from YUV I420 to upright RGB for detector consumption.</summary> */
             Imgproc.cvtColor(m_YUV420Mat, m_RGBMat, Imgproc.COLOR_YUV2RGB_I420);
             Core.flip(m_RGBMat, m_RGBMat, 0); // correct upside-down feed
 
             // ------------------------------------------------------------------
             // Run detectors on the configured interval
             // ------------------------------------------------------------------
+            /* <summary>Snippet: throttle detector execution to the configured detection FPS interval.</summary> */
             float interval = 1f / Mathf.Max(m_DetectionFPS, 0.1f);
             if (Time.time - m_LastDetectionTime >= interval)
             {
@@ -209,6 +229,7 @@ namespace Unity.XR.XREAL.Samples
             // ------------------------------------------------------------------
             // Upload to GPU
             // ------------------------------------------------------------------
+            /* <summary>Snippet: upload the annotated RGB Mat to the preview texture each frame.</summary> */
             OpenCVMatUtils.MatToTexture2D(m_RGBMat, m_OutputTexture);
         }
     }

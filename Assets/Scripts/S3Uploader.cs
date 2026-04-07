@@ -23,6 +23,7 @@ public class S3Uploader : MonoBehaviour
     /// <param name="msg">Status message to display.</param>
     private void UpdateStatus(string msg)
     {
+        /* <summary>Snippet: mirror status updates to both UI text and Unity console logs.</summary> */
         if (statusText != null) statusText.text = $"[S3]: {msg}";
         Debug.Log(msg);
     }
@@ -33,6 +34,7 @@ public class S3Uploader : MonoBehaviour
     /// <param name="filePath">Absolute path to the screenshot file.</param>
     public void UploadScreenshot(string filePath)
     {
+        /* <summary>Snippet: validate screenshot path before launching upload coroutine chain.</summary> */
         if (!File.Exists(filePath)) return;
         StartCoroutine(FetchCredentialsAndUpload(filePath));
     }
@@ -46,6 +48,7 @@ public class S3Uploader : MonoBehaviour
     {
         string idUrl = $"https://cognito-identity.{region}.amazonaws.com/";
         
+        /* <summary>Snippet: request Cognito identity ID for the configured identity pool.</summary> */
         // 1. Get Identity ID
         string idPayload = "{\"IdentityPoolId\":\"" + identityPoolId + "\"}";
         using (UnityWebRequest idReq = CreateCognitoRequest(idUrl, "AWSCognitoIdentityService.GetId", idPayload))
@@ -54,6 +57,7 @@ public class S3Uploader : MonoBehaviour
             if (idReq.result != UnityWebRequest.Result.Success) yield break;
             var idData = JsonUtility.FromJson<CognitoIdResponse>(idReq.downloadHandler.text);
 
+            /* <summary>Snippet: exchange identity ID for temporary AWS credentials.</summary> */
             // 2. Get Temporary Credentials
             string credsPayload = "{\"IdentityId\":\"" + idData.IdentityId + "\"}";
             using (UnityWebRequest credReq = CreateCognitoRequest(idUrl, "AWSCognitoIdentityService.GetCredentialsForIdentity", credsPayload))
@@ -62,6 +66,7 @@ public class S3Uploader : MonoBehaviour
                 if (credReq.result != UnityWebRequest.Result.Success) yield break;
                 var creds = JsonUtility.FromJson<CredsResponse>(credReq.downloadHandler.text);
                 
+                /* <summary>Snippet: hand temporary credentials to SigV4 upload coroutine.</summary> */
                 // 3. Upload to S3 using temporary keys
                 yield return StartCoroutine(UploadToS3Routine(
                     filePath, 
@@ -83,6 +88,7 @@ public class S3Uploader : MonoBehaviour
     /// <returns>Coroutine enumerator used by Unity.</returns>
     IEnumerator UploadToS3Routine(string filePath, string accKey, string secKey, string sessToken)
     {
+        /* <summary>Snippet: assemble upload payload, endpoint metadata, and AWS timestamp strings.</summary> */
         byte[] data = File.ReadAllBytes(filePath);
         string fileName = Path.GetFileName(filePath);
         string host = $"{bucketName}.s3.{region}.amazonaws.com";
@@ -92,6 +98,7 @@ public class S3Uploader : MonoBehaviour
         string amzDate = now.ToString("yyyyMMddTHHmmssZ");
         string dateStamp = now.ToString("yyyyMMdd");
 
+        /* <summary>Snippet: build canonical request and derive SigV4 signing material.</summary> */
         // SigV4 Specifics
         string payloadHash = HashSHA256(data);
         string canonicalHeaders = $"host:{host}\nx-amz-content-sha256:{payloadHash}\nx-amz-date:{amzDate}\nx-amz-security-token:{sessToken}\n";
@@ -105,6 +112,7 @@ public class S3Uploader : MonoBehaviour
         byte[] signingKey = GetSignatureKey(secKey, dateStamp, region, "s3");
         string signature = ToHexString(HmacSHA256(signingKey, stringToSign));
 
+        /* <summary>Snippet: issue signed PUT request and report final upload result.</summary> */
         using (UnityWebRequest request = new UnityWebRequest(endpoint, "PUT"))
         {
             request.uploadHandler = new UploadHandlerRaw(data);
@@ -138,6 +146,7 @@ public class S3Uploader : MonoBehaviour
     /// <returns>Configured UnityWebRequest ready to send.</returns>
     private UnityWebRequest CreateCognitoRequest(string url, string target, string json)
     {
+        /* <summary>Snippet: create POST request with AWS JSON protocol headers and payload.</summary> */
         UnityWebRequest request = new UnityWebRequest(url, "POST");
         request.uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes(json));
         request.downloadHandler = new DownloadHandlerBuffer();
@@ -156,6 +165,7 @@ public class S3Uploader : MonoBehaviour
     /// <returns>Derived signing key bytes for AWS4 request signing.</returns>
     byte[] GetSignatureKey(string key, string dateStamp, string regionName, string serviceName)
     {
+        /* <summary>Snippet: derive chained HMAC signing key for date, region, service, and aws4_request scope.</summary> */
         byte[] kSecret = Encoding.UTF8.GetBytes("AWS4" + key);
         byte[] kDate = HmacSHA256(kSecret, dateStamp);
         byte[] kRegion = HmacSHA256(kDate, regionName);
@@ -168,7 +178,11 @@ public class S3Uploader : MonoBehaviour
     /// </summary>
     /// <param name="data">Binary content to hash.</param>
     /// <returns>SHA-256 digest as lowercase hexadecimal.</returns>
-    string HashSHA256(byte[] data) { using (SHA256 h = SHA256.Create()) return ToHexString(h.ComputeHash(data)); }
+    string HashSHA256(byte[] data)
+    {
+        /* <summary>Snippet: compute SHA-256 digest bytes and encode them as lowercase hexadecimal.</summary> */
+        using (SHA256 h = SHA256.Create()) return ToHexString(h.ComputeHash(data));
+    }
 
     /// <summary>
     /// Computes HMAC-SHA256 bytes for the provided text using a binary key.
@@ -176,14 +190,22 @@ public class S3Uploader : MonoBehaviour
     /// <param name="key">HMAC key bytes.</param>
     /// <param name="data">UTF-8 text payload to sign.</param>
     /// <returns>Computed HMAC digest bytes.</returns>
-    byte[] HmacSHA256(byte[] key, string data) { using (HMACSHA256 h = new HMACSHA256(key)) return h.ComputeHash(Encoding.UTF8.GetBytes(data)); }
+    byte[] HmacSHA256(byte[] key, string data)
+    {
+        /* <summary>Snippet: sign UTF-8 data with HMAC-SHA256 using the provided binary key.</summary> */
+        using (HMACSHA256 h = new HMACSHA256(key)) return h.ComputeHash(Encoding.UTF8.GetBytes(data));
+    }
 
     /// <summary>
     /// Converts binary data to lowercase hexadecimal text.
     /// </summary>
     /// <param name="data">Input bytes to convert.</param>
     /// <returns>Lowercase hexadecimal string representation.</returns>
-    string ToHexString(byte[] data) => BitConverter.ToString(data).Replace("-", "").ToLower();
+    string ToHexString(byte[] data)
+    {
+        /* <summary>Snippet: flatten byte array to lowercase hex without separators.</summary> */
+        return BitConverter.ToString(data).Replace("-", "").ToLower();
+    }
     #endregion
 }
 

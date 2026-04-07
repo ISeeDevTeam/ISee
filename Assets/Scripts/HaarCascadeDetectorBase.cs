@@ -77,9 +77,11 @@ namespace Unity.XR.XREAL.Samples
         /// <param name="height">Incoming frame height in pixels.</param>
         public void Initialize(int width, int height)
         {
+            /* <summary>Snippet: allocate grayscale and detection buffers sized to the current camera frame.</summary> */
             m_GrayMat    = new Mat(height, width, CvType.CV_8UC1);
             m_Detections = new MatOfRect();
 
+            /* <summary>Snippet: load cascade classifier from StreamingAssets after buffer allocation.</summary> */
             LoadCascade();
         }
 
@@ -89,14 +91,17 @@ namespace Unity.XR.XREAL.Samples
         /// <param name="rgbMat">Current camera frame in upright RGB format.</param>
         public void ProcessFrame(Mat rgbMat)
         {
+            /* <summary>Snippet: skip processing if cascade has not loaded or is invalid.</summary> */
             if (m_Cascade == null || m_Cascade.empty())
                 return;
 
             // Grayscale + histogram equalisation
+            /* <summary>Snippet: normalize luminance before Haar evaluation for more stable detections.</summary> */
             Imgproc.cvtColor(rgbMat, m_GrayMat, Imgproc.COLOR_RGB2GRAY);
             Imgproc.equalizeHist(m_GrayMat, m_GrayMat);
             
             // Refer to https://chatgpt.com/s/t_69c407333a7881919fe4a4b240df538b for more details on what each parameter in detectMultiScale does
+            /* <summary>Snippet: run detectMultiScale with detector-specific tuning overrides.</summary> */
             m_Cascade.detectMultiScale(
                 m_GrayMat, m_Detections,
                 ScaleFactor, MinNeighbors,
@@ -106,6 +111,7 @@ namespace Unity.XR.XREAL.Samples
             OpenCVForUnity.CoreModule.Rect[] rects = m_Detections.toArray();
             bool hasDetections = rects != null && rects.Length > 0;
 
+            /* <summary>Snippet: draw each detection and delegate extra overlays to subclass hook logic.</summary> */
             foreach (var r in rects)
             {
                 Imgproc.rectangle(rgbMat,
@@ -117,6 +123,7 @@ namespace Unity.XR.XREAL.Samples
                 OnDrawDetection(rgbMat, r);
             }
 
+            /* <summary>Snippet: trigger popup only on the first frame where detections appear.</summary> */
             if (popupController != null)
             {
                 if (hasDetections && !m_WasPresent)
@@ -126,8 +133,12 @@ namespace Unity.XR.XREAL.Samples
             m_WasPresent = hasDetections;
         }
 
+        /// <summary>
+        /// Releases detector resources created during initialization.
+        /// </summary>
         public void Dispose()
         {
+            /* <summary>Snippet: release all OpenCV objects owned by this detector instance.</summary> */
             m_GrayMat?.Dispose();
             m_Detections?.Dispose();
             m_Cascade?.Dispose();
@@ -143,6 +154,7 @@ namespace Unity.XR.XREAL.Samples
         /// <param name="rect">Detected object bounds in pixel coordinates.</param>
         private void OnDrawDetection(Mat rgbMat, OpenCVForUnity.CoreModule.Rect rect)
         {
+            /* <summary>Snippet: compute label text bounds to size a filled background rectangle.</summary> */
             // Measure the text so we can draw a filled background rectangle behind it
             int baseline = 0;
             Size textSize = Imgproc.getTextSize(Label, FontFace, FontScale, Thickness, new int[]{ baseline });
@@ -153,6 +165,7 @@ namespace Unity.XR.XREAL.Samples
             int bgX2 = rect.x + (int)textSize.width  + Padding * 2;
             int bgY2 = rect.y;
         
+            /* <summary>Snippet: clamp label background to image bounds to avoid clipping above the frame.</summary> */
             // Clamp so the label never goes off the top of the frame
             if (bgY1 < 0)
             {
@@ -160,6 +173,7 @@ namespace Unity.XR.XREAL.Samples
                 bgY1  = 0;
             }
         
+            /* <summary>Snippet: draw filled label background then render foreground text for readability.</summary> */
             // Filled background rectangle (same purple as the box)
             Imgproc.rectangle(
                 rgbMat,
@@ -182,8 +196,12 @@ namespace Unity.XR.XREAL.Samples
         // -------------------------------------------------------------------------
         // Cascade loading (handles Android StreamingAssets)
         // -------------------------------------------------------------------------
+        /// <summary>
+        /// Loads the configured Haar cascade classifier from StreamingAssets.
+        /// </summary>
         private void LoadCascade()
         {
+            /* <summary>Snippet: resolve cascade path from StreamingAssets and Android persistent cache.</summary> */
             string cascadePath = Path.Combine(Application.streamingAssetsPath, CascadeFileName);
 
 #if UNITY_ANDROID && !UNITY_EDITOR
@@ -193,12 +211,14 @@ namespace Unity.XR.XREAL.Samples
             cascadePath = dest;
 #endif
 
+            /* <summary>Snippet: fail fast with diagnostics if the cascade file is missing or unreadable.</summary> */
             if (!File.Exists(cascadePath))
             {
                 Debug.LogError($"[{GetType().Name}] Cascade not found: {cascadePath}");
                 return;
             }
 
+            /* <summary>Snippet: construct and validate the classifier before entering the detection loop.</summary> */
             m_Cascade = new CascadeClassifier(cascadePath);
             if (m_Cascade == null || m_Cascade.empty())
             {
@@ -216,6 +236,7 @@ namespace Unity.XR.XREAL.Samples
         /// <returns>Raw file bytes returned by UnityWebRequest.</returns>
         private static byte[] ReadStreamingAsset(string path)
         {
+            /* <summary>Snippet: synchronously download StreamingAssets bytes through UnityWebRequest.</summary> */
             using var www = new UnityEngine.Networking.UnityWebRequest(path);
             www.downloadHandler = new UnityEngine.Networking.DownloadHandlerBuffer();
             var op = www.SendWebRequest();

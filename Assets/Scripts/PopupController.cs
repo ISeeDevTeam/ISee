@@ -68,8 +68,12 @@ public class PopupController : MonoBehaviour
     Coroutine fadeRoutine;
     Coroutine watchdogRoutine;
 
+    /// <summary>
+    /// Initializes hidden popup state and starts optional auto-show scheduling.
+    /// </summary>
     void Start()
     {
+        /* <summary>Snippet: initialize hidden CanvasGroup state and restart optional auto-show coroutine.</summary> */
         // Ensure hidden at startup and cancel any accidental coroutines
         if (canvasGroup == null)
             TryGetComponent(out canvasGroup);
@@ -107,8 +111,13 @@ public class PopupController : MonoBehaviour
     }
 
     // Coroutine that waits for the configured delay then triggers Show()
+    /// <summary>
+    /// Waits for the configured delay and triggers a one-time automatic popup show.
+    /// </summary>
+    /// <returns>Coroutine enumerator used by Unity.</returns>
     IEnumerator AutoShowCoroutine()
     {
+        /* <summary>Snippet: wait configured delay, then trigger popup exactly once.</summary> */
         // Delay from Start()
         yield return new WaitForSeconds(Mathf.Max(0f, autoShowDelay));
 
@@ -122,8 +131,12 @@ public class PopupController : MonoBehaviour
         autoShowRoutine = null;
     }
 
+    /// <summary>
+    /// Ensures component references and initial layout state are configured before first use.
+    /// </summary>
     void Awake()
     {
+        /* <summary>Snippet: resolve component references and normalize anchor/placement settings.</summary> */
         // Ensure we have a CanvasGroup. If missing, add one so visibility and input blocking works predictably.
         if (!TryGetComponent(out canvasGroup))
         {
@@ -236,8 +249,12 @@ public class PopupController : MonoBehaviour
         TryClampToCanvas();
     }
 
+    /// <summary>
+    /// Handles keyboard test input to manually trigger popup display.
+    /// </summary>
     void Update()
     {
+        /* <summary>Snippet: provide keyboard shortcut for manual popup trigger during testing.</summary> */
         if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             Show();
@@ -245,8 +262,12 @@ public class PopupController : MonoBehaviour
     }
 
     // Backwards-compatible Show()
+    /// <summary>
+    /// Shows the popup using existing text content when no explicit message is provided.
+    /// </summary>
     public void Show()
     {
+        /* <summary>Snippet: route no-argument call through message-aware Show overload.</summary> */
         Show(null);
     }
 
@@ -257,6 +278,7 @@ public class PopupController : MonoBehaviour
     /// <param name="message">Message text to display. If null or empty, existing UI text is used.</param>
     public void Show(string message)
     {
+        /* <summary>Snippet: resolve message text, reset visibility state, and launch show/hide animation coroutine.</summary> */
         // If caller didn't pass a message, try to pull the text from the assigned UI Text or a TMP child
         if (string.IsNullOrEmpty(message))
         {
@@ -364,6 +386,7 @@ public class PopupController : MonoBehaviour
     /// <param name="message">Message text to display when a show is triggered.</param>
     public void ShowIfNotVisible(string message)
     {
+        /* <summary>Snippet: suppress duplicate show requests while popup is visible or animating.</summary> */
         // Ensure canvasGroup is present
         if (canvasGroup == null)
             TryGetComponent(out canvasGroup);
@@ -375,8 +398,13 @@ public class PopupController : MonoBehaviour
         Show(message);
     }
     
+    /// <summary>
+    /// Animates popup show, waits for visible duration, and then fades out.
+    /// </summary>
+    /// <returns>Coroutine enumerator used by Unity.</returns>
     IEnumerator ShowAndAutoHideRoutine()
     {
+        /* <summary>Snippet: animate fade-in/slide-in, hold visibility, then fade out with watchdog fallback.</summary> */
         if (debugPlacement) Debug.Log("[PopupController] ShowAndAutoHideRoutine: started");
 
         // Prepare starting values
@@ -485,6 +513,7 @@ public class PopupController : MonoBehaviour
     /// <returns>Coroutine enumerator used by Unity.</returns>
     IEnumerator WatchdogHideRoutine(float timeout)
     {
+        /* <summary>Snippet: force-hide popup after timeout to recover from interrupted animation paths.</summary> */
         yield return new WaitForSeconds(timeout);
         if (debugPlacement) Debug.Log($"[PopupController] WatchdogHideRoutine: timeout reached ({timeout}s), forcing Hide()");
         Hide();
@@ -497,6 +526,7 @@ public class PopupController : MonoBehaviour
     /// <param name="message">Message content to apply to the active text component.</param>
     void SetMessageText(string message)
     {
+        /* <summary>Snippet: update legacy UI.Text first, then fall back to reflected TextMeshPro text property.</summary> */
         if (messageText != null)
         {
             messageText.text = message;
@@ -528,6 +558,7 @@ public class PopupController : MonoBehaviour
     /// <returns>Matching component instance, or null when none is found.</returns>
     Component GetComponentInChildrenByType(Type t, bool includeInactive)
     {
+        /* <summary>Snippet: scan child components and return first exact runtime type match.</summary> */
         var comps = GetComponentsInChildren<Component>(includeInactive);
         foreach (var c in comps)
         {
@@ -538,8 +569,12 @@ public class PopupController : MonoBehaviour
     }
 
     // New: public API to hide immediately and cancel existing show coroutine
+    /// <summary>
+    /// Immediately hides the popup and cancels active animation/watchdog routines.
+    /// </summary>
     public void Hide()
     {
+        /* <summary>Snippet: cancel active routines and immediately reset CanvasGroup to hidden state.</summary> */
         if (fadeRoutine != null)
         {
             try { StopCoroutine(fadeRoutine); } catch { }
@@ -561,8 +596,12 @@ public class PopupController : MonoBehaviour
     }
 
     // Keep the popup inside the canvas rect when possible. Requires content to be a direct child of the canvas for correct mapping.
+    /// <summary>
+    /// Clamps popup position so the content remains inside the parent canvas rect.
+    /// </summary>
     void TryClampToCanvas()
     {
+        /* <summary>Snippet: compute content bounds in canvas space and shift anchored position inside limits.</summary> */
         if (!clampToCanvas || content == null) return;
 
         Canvas parentCanvas = content.GetComponentInParent<Canvas>();
@@ -605,8 +644,12 @@ public class PopupController : MonoBehaviour
     }
 
     // Measure the message text (UI.Text or TMP) and resize the background (and content) RectTransforms to fit, applying padding.
+    /// <summary>
+    /// Re-measures text and resizes popup background/content to fit message and canvas bounds.
+    /// </summary>
     void AdjustBackgroundToText()
     {
+        /* <summary>Snippet: measure text, resize background/content, and clamp panel layout to canvas bounds.</summary> */
         if (!autoSizeBackground || content == null) return;
 
         RectTransform textRect = null;

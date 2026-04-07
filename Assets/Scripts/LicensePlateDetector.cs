@@ -13,8 +13,8 @@ namespace Unity.XR.XREAL.Samples
         protected override Scalar BoxColor        => new Scalar(0, 0, 255, 255); // blue
 
         protected override double ScaleFactor  => 1.07;
-        protected override int    MinNeighbors => 5;
-        protected override Size   MinSize      => new Size(280, 140);
+        protected override int    MinNeighbors => 10;
+        protected override Size   MinSize      => new Size(140, 80);
         
         protected override string Label      =>  "LicensePlate";
         protected override int    FontFace   => Imgproc.FONT_HERSHEY_SIMPLEX;

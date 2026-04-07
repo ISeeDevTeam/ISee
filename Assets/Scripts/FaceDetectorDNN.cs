@@ -61,6 +61,7 @@ namespace Unity.XR.XREAL.Samples
             /// <param name="rect">Detected face bounds in original frame coordinates.</param>
             public DetectedFace(float confidence, Rect rect)
             {
+                /* <summary>Snippet: persist confidence and bounding rectangle into immutable detection payload.</summary> */
                 this.confidence = confidence;
                 this.rect       = rect;
             }
@@ -76,10 +77,12 @@ namespace Unity.XR.XREAL.Samples
         /// <param name="height">Original frame height in pixels.</param>
         public void Initialize(int width, int height)
         {
+            /* <summary>Snippet: cache source frame dimensions and allocate fixed-size model input buffer.</summary> */
             m_OriginalWidth  = width;
             m_OriginalHeight = height;
             m_ResizedMat     = new Mat(300, 300, CvType.CV_8UC3);
 
+            /* <summary>Snippet: load Caffe network once during detector initialization.</summary> */
             LoadModel();
         }
 
@@ -89,15 +92,19 @@ namespace Unity.XR.XREAL.Samples
         /// <param name="rgbMat">Current RGB camera frame.</param>
         public void ProcessFrame(Mat rgbMat)
         {
+            /* <summary>Snippet: abort frame processing until the network has been loaded successfully.</summary> */
             if (m_Net == null || m_Net.empty())
                 return;
 
+            /* <summary>Snippet: resize frame to 300x300 detector input space before inference.</summary> */
             Imgproc.resize(rgbMat, m_ResizedMat, new Size(300, 300));
 
+            /* <summary>Snippet: run inference, then draw decoded detections back onto full-resolution frame.</summary> */
             m_LastFaces = RunDetection(m_ResizedMat);
 
             DrawFaces(rgbMat, m_LastFaces);
 
+            /* <summary>Snippet: emit one-shot popup when detections transition from absent to present.</summary> */
             if (popupController != null)
             {
                 if (m_LastFaces.Count > 0 && !m_WasPresent)
@@ -108,8 +115,12 @@ namespace Unity.XR.XREAL.Samples
             m_WasPresent = m_LastFaces.Count > 0;
         }
 
+        /// <summary>
+        /// Releases DNN network and temporary Mats allocated by this detector.
+        /// </summary>
         public void Dispose()
         {
+            /* <summary>Snippet: release all OpenCV DNN and temporary Mat resources.</summary> */
             m_ResizedMat?.Dispose();
             m_Net?.Dispose();
         }
@@ -126,6 +137,7 @@ namespace Unity.XR.XREAL.Samples
         {
             var faces = new List<DetectedFace>();
 
+            /* <summary>Snippet: build OpenCV DNN blob and execute a forward pass.</summary> */
             Mat blob = Dnn.blobFromImage(resized300, 1.0,
                 new Size(300, 300), new Scalar(104, 177, 123), false, false);
 
@@ -135,6 +147,7 @@ namespace Unity.XR.XREAL.Samples
             int count = detections.size(2);
             float[] row = new float[7];
 
+            /* <summary>Snippet: decode SSD rows into clamped image-space rectangles above confidence threshold.</summary> */
             for (int i = 0; i < count; i++)
             {
                 detections.get(new int[] { 0, 0, i, 0 }, row);
@@ -153,6 +166,7 @@ namespace Unity.XR.XREAL.Samples
                 faces.Add(new DetectedFace(conf, new Rect(x1, y1, w, h)));
             }
 
+            /* <summary>Snippet: dispose transient inference tensors before returning decoded results.</summary> */
             blob.Dispose();
             detections.Dispose();
 
@@ -169,6 +183,7 @@ namespace Unity.XR.XREAL.Samples
         /// <param name="faces">Detected faces in original-frame coordinates.</param>
         private void DrawFaces(Mat rgb, List<DetectedFace> faces)
         {
+            /* <summary>Snippet: configure shared font and padding constants for all face label overlays.</summary> */
             const int    fontFace  = Imgproc.FONT_HERSHEY_SIMPLEX;
             const double fontScale = 0.6;
             const int    thickness = 2;
@@ -183,6 +198,7 @@ namespace Unity.XR.XREAL.Samples
                     new Scalar(0, 255, 0), 3); // green
 
                 // Label
+                /* <summary>Snippet: compute label background rectangle and clamp it to frame bounds.</summary> */
                 string label        = $"Person {face.confidence * 100f:F1}%";
                 int[]  baseLineArr  = new int[1];
                 Size   textSize     = Imgproc.getTextSize(label, fontFace, fontScale, thickness, baseLineArr);
@@ -199,6 +215,7 @@ namespace Unity.XR.XREAL.Samples
                     Mathf.Clamp((float)(bgX + textSize.width + padding * 2), 0, rgb.cols() - 1),
                     Mathf.Clamp((float)(bgY + textSize.height + baseLine + padding), 0, rgb.rows() - 1));
 
+                /* <summary>Snippet: render solid label background then draw confidence text on top.</summary> */
                 Imgproc.rectangle(rgb, bgTl, bgBr, new Scalar(0, 0, 0), -1);
                 Imgproc.putText(rgb, label,
                     new Point(bgTl.x + padding, bgBr.y - baseLine - padding / 2d),
@@ -209,8 +226,12 @@ namespace Unity.XR.XREAL.Samples
         // -------------------------------------------------------------------------
         // Model loading (handles Android StreamingAssets)
         // -------------------------------------------------------------------------
+        /// <summary>
+        /// Loads the face detector model files and configures OpenCV DNN backend/target.
+        /// </summary>
         private void LoadModel()
         {
+            /* <summary>Snippet: resolve model/prototxt paths from StreamingAssets with Android copy fallback.</summary> */
             string protoPath = Path.Combine(Application.streamingAssetsPath, protoFile);
             string modelPath = Path.Combine(Application.streamingAssetsPath, modelFile);
 
@@ -227,6 +248,7 @@ namespace Unity.XR.XREAL.Samples
             modelPath = modelDest;
 #endif
 
+            /* <summary>Snippet: load Caffe net and configure OpenCV backend/target for CPU inference.</summary> */
             m_Net = Dnn.readNetFromCaffe(protoPath, modelPath);
             if (m_Net == null || m_Net.empty())
             {
@@ -246,6 +268,7 @@ namespace Unity.XR.XREAL.Samples
         /// <returns>Raw file bytes loaded by UnityWebRequest.</returns>
         private static byte[] ReadStreamingAsset(string path)
         {
+            /* <summary>Snippet: pull file bytes from StreamingAssets using UnityWebRequest.</summary> */
             using var www = new UnityEngine.Networking.UnityWebRequest(path);
             www.downloadHandler = new UnityEngine.Networking.DownloadHandlerBuffer();
             var op = www.SendWebRequest();

@@ -325,7 +325,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 485666362}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9e244025fb7d41deab5766456b5ce80e, type: 3}
   m_Name: 
@@ -413,11 +413,16 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 485666362}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bff2d5d4f09e41058b21ee19eeacf474, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StopSignDetector
+  stopPrototypeTexture: {fileID: 2800000, guid: 516a26bc68782324fab0672e41694ac5, type: 3}
+  stepSize: 4
+  similarityThreshold: 0.05
+  popupController: {fileID: 1341658126}
+  detectedMessage: Stop sign detected
 --- !u!114 &485666375
 MonoBehaviour:
   m_ObjectHideFlags: 0
