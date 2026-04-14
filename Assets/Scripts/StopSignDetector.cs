@@ -19,8 +19,8 @@ namespace Unity.XR.XREAL.Samples
         [Header("Detection")]
         [Tooltip("Lower value = more precise but slower.")]
         [SerializeField] private int stepSize = 4;
-        [Tooltip("Minimum accepted inverse-MSE similarity. Increase to reduce false positives.")]
-        [SerializeField] private double similarityThreshold = 0.05;
+        [Tooltip("Minimum accepted normalized cross-correlation confidence (0.0 to 1.0). Default ~0.55")]
+        [SerializeField] private double similarityThreshold = 0.36;
 
         [Header("Notifications")]
         [Tooltip("Optional PopupController to show a message on first detection.")]
@@ -42,7 +42,27 @@ namespace Unity.XR.XREAL.Samples
             /* <summary>Snippet: rebuild prototype Mat from the configured Texture2D asset.</summary> */
             m_PrototypeMat?.Dispose();
             m_PrototypeMat = new Mat(stopPrototypeTexture.height, stopPrototypeTexture.width, CvType.CV_8UC3);
-            Utils.texture2DToMat(stopPrototypeTexture, m_PrototypeMat);
+            
+            try 
+            {
+                Utils.texture2DToMat(stopPrototypeTexture, m_PrototypeMat);
+            }
+            catch (System.Exception)
+            {
+                // Fallback for asset inspector setting "Read/Write" disabled
+                RenderTexture tmp = RenderTexture.GetTemporary(stopPrototypeTexture.width, stopPrototypeTexture.height, 0, RenderTextureFormat.ARGB32);
+                Graphics.Blit(stopPrototypeTexture, tmp);
+                RenderTexture prev = RenderTexture.active;
+                RenderTexture.active = tmp;
+                Texture2D readableText = new Texture2D(stopPrototypeTexture.width, stopPrototypeTexture.height, TextureFormat.RGBA32, false);
+                readableText.ReadPixels(new UnityEngine.Rect(0, 0, tmp.width, tmp.height), 0, 0);
+                readableText.Apply();
+                RenderTexture.active = prev;
+                RenderTexture.ReleaseTemporary(tmp);
+                
+                Utils.texture2DToMat(readableText, m_PrototypeMat);
+                Destroy(readableText);
+            }
         }
 
         public void ProcessFrame(Mat rgbMat)
@@ -55,13 +75,45 @@ namespace Unity.XR.XREAL.Samples
             Rect bestMatch = FindBestMatch(rgbMat, m_PrototypeMat, out double bestSimilarity);
             bool hasDetection = bestMatch.width > 0 && bestMatch.height > 0 && bestSimilarity >= similarityThreshold;
 
+            if (Time.frameCount % 30 == 0)
+            {
+                Debug.LogWarning($"[StopSignDetector] Peak Confidence: {bestSimilarity:F3} | Required Threshold: {similarityThreshold}");
+            }
+
             /* <summary>Snippet: draw the winning template match rectangle on the camera frame.</summary> */
             if (hasDetection)
             {
+                Scalar boxColor = new Scalar(255, 0, 255); // magenta
+                int thickness = 3;
+                
                 Imgproc.rectangle(rgbMat,
                     new Point(bestMatch.x, bestMatch.y),
                     new Point(bestMatch.x + bestMatch.width, bestMatch.y + bestMatch.height),
-                    new Scalar(255, 0, 255), 3);
+                    boxColor, thickness);
+
+                // Draw label pill above the bounding box
+                string labelText = "Stop Sign";
+                int fontFace = Imgproc.FONT_HERSHEY_SIMPLEX;
+                double fontScale = 0.4;
+                int textThickness = 1;
+                int padding = 2;
+
+                int[] baseline = new int[1] { 0 };
+                Size textSize = Imgproc.getTextSize(labelText, fontFace, fontScale, textThickness, baseline);
+
+                int bgX1 = bestMatch.x;
+                int bgY1 = bestMatch.y - (int)textSize.height - padding * 2;
+                int bgX2 = bestMatch.x + (int)textSize.width + padding * 2;
+                int bgY2 = bestMatch.y;
+
+                if (bgY1 < 0)
+                {
+                    bgY2 -= bgY1;
+                    bgY1 = 0;
+                }
+
+                Imgproc.rectangle(rgbMat, new Point(bgX1, bgY1), new Point(bgX2, bgY2), boxColor, -1);
+                Imgproc.putText(rgbMat, labelText, new Point(bgX1 + padding, bgY2 - padding), fontFace, fontScale, new Scalar(255, 255, 255, 255), textThickness);
             }
 
             /* <summary>Snippet: fire popup only on first-detection transitions to avoid repeated notifications.</summary> */
@@ -122,7 +174,19 @@ namespace Unity.XR.XREAL.Samples
             const int minSize = 50;
             int maxSize = Mathf.Min(resizedTarget.rows(), resizedTarget.cols());
 
-            Mat currentProto = stopPrototype.clone();
+            Mat currentProto = new Mat();
+            if (stopPrototype.channels() == 4)
+                Imgproc.cvtColor(stopPrototype, currentProto, Imgproc.COLOR_RGBA2RGB);
+            else if (stopPrototype.channels() == 1)
+                Imgproc.cvtColor(stopPrototype, currentProto, Imgproc.COLOR_GRAY2RGB);
+            else stopPrototype.copyTo(currentProto);
+
+            Mat target3C = new Mat();
+            if (resizedTarget.channels() == 4)
+                Imgproc.cvtColor(resizedTarget, target3C, Imgproc.COLOR_RGBA2RGB);
+            else if (resizedTarget.channels() == 1)
+                Imgproc.cvtColor(resizedTarget, target3C, Imgproc.COLOR_GRAY2RGB);
+            else resizedTarget.copyTo(target3C);
 
             /* <summary>Snippet: slide a pyramid-scaled prototype over the frame and keep highest similarity ROI.</summary> */
             while (true)
@@ -132,20 +196,18 @@ namespace Unity.XR.XREAL.Samples
 
                 if (protoH >= minSize && protoW >= minSize && protoH <= maxSize && protoW <= maxSize)
                 {
-                    for (int y = 0; y <= resizedTarget.rows() - protoH; y += Mathf.Max(1, stepSize))
-                    {
-                        for (int x = 0; x <= resizedTarget.cols() - protoW; x += Mathf.Max(1, stepSize))
-                        {
-                            Rect roi = new Rect(x, y, protoW, protoH);
-                            using Mat window = new Mat(resizedTarget, roi);
+                    using Mat resultInfo = new Mat();
+                    // Use Normalized Cross-Correlation (TM_CCOEFF_NORMED) to ignore lighting variations
+                    Imgproc.matchTemplate(target3C, currentProto, resultInfo, Imgproc.TM_CCOEFF_NORMED);
 
-                            double sim = CompareImages(currentProto, window);
-                            if (sim > maxSim)
-                            {
-                                maxSim = sim;
-                                maxBox = new Rect(x, y, protoW, protoH);
-                            }
-                        }
+                    Core.MinMaxLocResult mmr = Core.minMaxLoc(resultInfo);
+                    // CCOEFF_NORMED returns confidence as maxVal (0.0 to 1.0)
+                    double sim = mmr.maxVal;
+
+                    if (sim > maxSim)
+                    {
+                        maxSim = sim;
+                        maxBox = new Rect((int)mmr.maxLoc.x, (int)mmr.maxLoc.y, protoW, protoH);
                     }
                 }
 
@@ -161,6 +223,7 @@ namespace Unity.XR.XREAL.Samples
             }
 
             currentProto.Dispose();
+            target3C.Dispose();
             resizedTarget.Dispose();
 
             /* <summary>Snippet: map best ROI coordinates from resized search space back to original frame.</summary> */
@@ -176,42 +239,5 @@ namespace Unity.XR.XREAL.Samples
             return new Rect(mappedX, mappedY, mappedW, mappedH);
         }
 
-        /// <summary>Mean-square error between two same-sized Mats. Lower = more similar.</summary>
-        /// <param name="img1">First image matrix.</param>
-        /// <param name="img2">Second image matrix, same dimensions as <paramref name="img1"/>.</param>
-        /// <returns>Average squared per-channel difference across all pixels.</returns>
-        private double MeanSquareError(Mat img1, Mat img2)
-        {
-            /* <summary>Snippet: compute per-pixel squared difference and average across all channels.</summary> */
-            Mat diff = new Mat();
-            Core.subtract(img1, img2, diff);
-            diff.convertTo(diff, CvType.CV_32F);
-
-            Mat squared = new Mat();
-            Core.multiply(diff, diff, squared);
-
-            Scalar sumScalar = Core.sumElems(squared);
-            double totalSum = sumScalar.val[0] + sumScalar.val[1] + sumScalar.val[2];
-
-            double pixels = img1.rows() * img1.cols() * img1.channels();
-            double mse = totalSum / pixels;
-
-            diff.Dispose();
-            squared.Dispose();
-
-            return mse;
-        }
-
-        /// <summary>Returns inverse of MSE - higher means more similar.</summary>
-        /// <param name="img1">First image matrix.</param>
-        /// <param name="img2">Second image matrix.</param>
-        /// <returns>Inverse-MSE similarity score. Returns <see cref="double.MaxValue"/> for identical inputs.</returns>
-        private double CompareImages(Mat img1, Mat img2)
-        {
-            /* <summary>Snippet: invert MSE so higher scores indicate stronger template similarity.</summary> */
-            double mse = MeanSquareError(img1, img2);
-            if (mse == 0) return double.MaxValue;
-            return 1.0 / mse;
-        }
     }
 }

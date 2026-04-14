@@ -4,6 +4,7 @@ using OpenCVForUnity.ImgprocModule;
 using OpenCVForUnity.DnnModule;
 using System.Collections.Generic;
 using System.IO;
+using UnityEngine.UI;
 using Rect = UnityEngine.Rect;
 
 namespace Unity.XR.XREAL.Samples
@@ -34,6 +35,10 @@ namespace Unity.XR.XREAL.Samples
         public PopupController popupController;
         public string detectedMessage = "Face detected";
 
+        [Header("UI Feedback")]
+        [Tooltip("Person icon UI Image piece to blink when a face is detected.")]
+        public Image personIcon;
+
         // -------------------------------------------------------------------------
         // Private state
         // -------------------------------------------------------------------------
@@ -45,6 +50,10 @@ namespace Unity.XR.XREAL.Samples
 
         private List<DetectedFace> m_LastFaces = new List<DetectedFace>();
         private bool               m_WasPresent;
+
+        private float blinkTimer = 0f;
+        private bool isIconVisible = false;
+        private float absenceTimer = 0f;
 
         // -------------------------------------------------------------------------
         // Public face struct (useful if other systems want to query results)
@@ -113,6 +122,36 @@ namespace Unity.XR.XREAL.Samples
             }
 
             m_WasPresent = m_LastFaces.Count > 0;
+        }
+
+        private void Update()
+        {
+            if (personIcon == null) return;
+
+            if (m_WasPresent)
+            {
+                absenceTimer = 0f;
+                blinkTimer += Time.deltaTime;
+                if (blinkTimer >= 1f)
+                {
+                    blinkTimer = 0f;
+                    isIconVisible = !isIconVisible;
+                    personIcon.enabled = isIconVisible;
+                }
+            }
+            else
+            {
+                absenceTimer += Time.deltaTime;
+                if (absenceTimer >= 2f)
+                {
+                    if (personIcon.enabled)
+                    {
+                        personIcon.enabled = false;
+                        isIconVisible = false;
+                        blinkTimer = 0f;
+                    }
+                }
+            }
         }
 
         /// <summary>
@@ -185,9 +224,9 @@ namespace Unity.XR.XREAL.Samples
         {
             /* <summary>Snippet: configure shared font and padding constants for all face label overlays.</summary> */
             const int    fontFace  = Imgproc.FONT_HERSHEY_SIMPLEX;
-            const double fontScale = 0.6;
-            const int    thickness = 2;
-            const int    padding   = 6;
+            const double fontScale = 0.3;
+            const int    thickness = 1;
+            const int    padding   = 3;
 
             foreach (var face in faces)
             {
@@ -195,7 +234,7 @@ namespace Unity.XR.XREAL.Samples
                 Imgproc.rectangle(rgb,
                     new Point(face.rect.x, face.rect.y),
                     new Point(face.rect.x + face.rect.width, face.rect.y + face.rect.height),
-                    new Scalar(0, 255, 0), 3); // green
+                    new Scalar(0, 255, 0), thickness); // green
 
                 // Label
                 /* <summary>Snippet: compute label background rectangle and clamp it to frame bounds.</summary> */

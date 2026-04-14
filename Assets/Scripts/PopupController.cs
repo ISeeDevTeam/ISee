@@ -25,7 +25,7 @@ public class PopupController : MonoBehaviour
     public AnimationCurve showEasing = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
 
     // Placement controls
-    public enum AnchorMode { UseExisting = 0, TopLeft = 1, TopRight = 2, BottomLeft = 3, BottomRight = 4, Center = 5 }
+    public enum AnchorMode { UseExisting = 0, TopLeft = 1, TopRight = 2, BottomLeft = 3, BottomRight = 4, Center = 5, TopCenter = 6 }
     [Header("Placement")]
     [Tooltip("If not UseExisting, the popup will force its content RectTransform anchors to the chosen corner and apply the anchorOffset as anchoredPosition.")]
     public AnchorMode anchorMode = AnchorMode.UseExisting;
@@ -136,6 +136,10 @@ public class PopupController : MonoBehaviour
     /// </summary>
     void Awake()
     {
+        // Force top-center alignment on the display
+        anchorMode = AnchorMode.TopCenter;
+        anchorOffset = new Vector2(0f, -60f);
+
         /* <summary>Snippet: resolve component references and normalize anchor/placement settings.</summary> */
         // Ensure we have a CanvasGroup. If missing, add one so visibility and input blocking works predictably.
         if (!TryGetComponent(out canvasGroup))
@@ -172,6 +176,7 @@ public class PopupController : MonoBehaviour
                 case AnchorMode.BottomLeft: anchorPoint = new Vector2(0f, 0f); break;
                 case AnchorMode.BottomRight: anchorPoint = new Vector2(1f, 0f); break;
                 case AnchorMode.Center: anchorPoint = new Vector2(0.5f, 0.5f); break;
+                case AnchorMode.TopCenter: anchorPoint = new Vector2(0.5f, 1f); break;
             }
 
             // Force anchors/pivot to that corner/point
@@ -201,6 +206,7 @@ public class PopupController : MonoBehaviour
                     case AnchorMode.TopRight: screenPoint = new Vector2(Screen.width, Screen.height); break;
                     case AnchorMode.BottomLeft: screenPoint = new Vector2(0f, 0f); break;
                     case AnchorMode.BottomRight: screenPoint = new Vector2(Screen.width, 0f); break;
+                    case AnchorMode.TopCenter: screenPoint = new Vector2(Screen.width * 0.5f, Screen.height); break;
                     case AnchorMode.Center: default: screenPoint = new Vector2(Screen.width * 0.5f, Screen.height * 0.5f); break;
                 }
 
@@ -530,6 +536,7 @@ public class PopupController : MonoBehaviour
         if (messageText != null)
         {
             messageText.text = message;
+            messageText.alignment = TextAnchor.UpperCenter;
             return;
         }
 
@@ -832,15 +839,12 @@ public class PopupController : MonoBehaviour
                 bgRect.SetParent(content, false);
             }
 
-            bool isStretched = (bgRect.anchorMin.x != bgRect.anchorMax.x) || (bgRect.anchorMin.y != bgRect.anchorMax.y);
-            if (isStretched)
-            {
-                Vector2 targetAnchor = (content != null) ? content.anchorMin : new Vector2(0f, 1f);
-                bgRect.anchorMin = targetAnchor;
-                bgRect.anchorMax = targetAnchor;
-                bgRect.pivot = (content != null) ? content.pivot : targetAnchor;
-                bgRect.anchoredPosition = Vector2.zero;
-            }
+            // Always sync background anchors and pivot to match content so it scales symmetrically from center
+            Vector2 targetAnchor = (content != null) ? content.anchorMin : new Vector2(0.5f, 0.5f);
+            bgRect.anchorMin = targetAnchor;
+            bgRect.anchorMax = targetAnchor;
+            bgRect.pivot = (content != null) ? content.pivot : targetAnchor;
+            bgRect.anchoredPosition = Vector2.zero;
 
             bgRect.localScale = Vector3.one;
             bgRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, newW);
@@ -880,13 +884,13 @@ public class PopupController : MonoBehaviour
                     textRect.SetParent(bgRect, false);
                 }
 
-                // Lock anchors/pivot for the text to top-left so we can apply padding easily
-                textRect.anchorMin = new Vector2(0f, 1f);
-                textRect.anchorMax = new Vector2(0f, 1f);
-                textRect.pivot = new Vector2(0f, 1f);
+                // Lock anchors/pivot for the text to top-center so we can apply padding easily
+                textRect.anchorMin = new Vector2(0.5f, 1f);
+                textRect.anchorMax = new Vector2(0.5f, 1f);
+                textRect.pivot = new Vector2(0.5f, 1f);
 
                 // Place text inside the bg at padding offset
-                textRect.anchoredPosition = new Vector2(paddingX, -paddingY);
+                textRect.anchoredPosition = new Vector2(0f, -paddingY);
 
                 // Ensure local scale is sane
                 textRect.localScale = Vector3.one;

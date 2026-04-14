@@ -39,16 +39,16 @@ namespace Unity.XR.XREAL.Samples
         protected virtual double ScaleFactor  => 1.1;
         /// <summary>Min neighbours (default 3).</summary>
         protected virtual int    MinNeighbors => 3;
-        /// <summary>Minimum detection size (default 48×48).</summary>
-        protected virtual Size   MinSize      => new Size(48, 48);
+        /// <summary>Minimum detection size (default 24×24).</summary>
+        protected virtual Size   MinSize      => new Size(24, 24);
         /// <summary>Maximum detection size (0 = unconstrained).</summary>
         protected virtual Size   MaxSize      => new Size();
         
         protected virtual string Label      =>  null;
         protected virtual int    FontFace   => Imgproc.FONT_HERSHEY_SIMPLEX;
-        protected virtual double FontScale  => 0.6;
-        protected virtual int    Thickness  => 2;
-        protected virtual int    Padding    => 4;
+        protected virtual double FontScale  => 0.4;
+        protected virtual int    Thickness  => 1;
+        protected virtual int    Padding    => 2;
 
         // -------------------------------------------------------------------------
         // Inspector – shared notification wiring
@@ -65,7 +65,9 @@ namespace Unity.XR.XREAL.Samples
         private CascadeClassifier m_Cascade;
         private Mat               m_GrayMat;
         private MatOfRect         m_Detections;
-        private bool              m_WasPresent;
+        protected bool            m_WasPresent;
+
+        public bool IsPresent => m_WasPresent;
 
         // -------------------------------------------------------------------------
         // IDetector
@@ -117,7 +119,7 @@ namespace Unity.XR.XREAL.Samples
                 Imgproc.rectangle(rgbMat,
                     new Point(r.x, r.y),
                     new Point(r.x + r.width, r.y + r.height),
-                    BoxColor, 3);
+                    BoxColor, Thickness);
 
                 // Subclasses can override to add labels, landmarks, etc.
                 OnDrawDetection(rgbMat, r);
@@ -247,3 +249,4 @@ namespace Unity.XR.XREAL.Samples
         }
     }
 }
+
