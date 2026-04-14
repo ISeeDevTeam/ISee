@@ -40,6 +40,13 @@ namespace Unity.XR.XREAL.Samples
         [Tooltip("How many times per second to run the detectors (e.g. 10 = every 100 ms).")]
         [SerializeField] private float m_DetectionFPS = 10f;
 
+        [Header("Saving")]
+        [Tooltip("Interval in seconds to save the frame to local storage.")]
+        [SerializeField] private float m_SaveInterval = 5f;
+
+        [Tooltip("Optional Google Drive uploader to forward saved screenshots to.")]
+        [SerializeField] private GoogleDriveUploader m_GoogleDriveUploader;
+
         // -------------------------------------------------------------------------
         // Private state
         // -------------------------------------------------------------------------
@@ -47,6 +54,7 @@ namespace Unity.XR.XREAL.Samples
 
         private Mat m_YUV420Mat;
         private Mat m_RGBMat;
+        private Mat m_ResizedRGBMat;
 
         private byte[] m_YBuffer;
         private byte[] m_UBuffer;
@@ -54,6 +62,7 @@ namespace Unity.XR.XREAL.Samples
 
         private bool m_Initialized;
         private float m_LastDetectionTime;
+        private float m_LastSaveTime;
 
         /// <summary>All IDetector implementations found on this GameObject and its children.</summary>
         private List<IDetector> m_Detectors = new List<IDetector>();
@@ -103,6 +112,7 @@ namespace Unity.XR.XREAL.Samples
 
             m_YUV420Mat?.Dispose();
             m_RGBMat?.Dispose();
+            m_ResizedRGBMat?.Dispose();
 
             /* <summary>Snippet: free preview texture and reset initialization state for next enable.</summary> */
             if (m_OutputTexture != null)
@@ -163,24 +173,21 @@ namespace Unity.XR.XREAL.Samples
                 /* <summary>Snippet: allocate Mats and texture once using the camera's native resolution.</summary> */
                 m_YUV420Mat = new Mat(height + height / 2, width, CvType.CV_8UC1);
                 m_RGBMat    = new Mat(height, width, CvType.CV_8UC3);
+                m_ResizedRGBMat = new Mat(360, 640, CvType.CV_8UC3);
 
-                m_OutputTexture = new Texture2D(width, height, TextureFormat.RGB24, false);
+                m_OutputTexture = new Texture2D(640, 360, TextureFormat.RGB24, false);
 
                 if (m_OutputImage != null)
                 {
                     m_OutputImage.texture = m_OutputTexture;
                     m_OutputImage.uvRect  = new Rect(0f, 0f, 1f, 1f);
 
-                    // Resize the RawImage to match the camera's native aspect ratio
+                    // Resize the RawImage to 640x360 to prevent breaking UI elements
                     var rt = m_OutputImage.GetComponent<RectTransform>();
                     if (rt != null)
                     {
-                        float h = rt.sizeDelta.y;
-                        if (Mathf.Approximately(h, 0f)) h = rt.rect.height;
-                        if (Mathf.Approximately(h, 0f)) h = 720f;
-
-                        rt.sizeDelta = new Vector2(h * ((float)width / height), h);
-                        Debug.Log($"[ARCameraProcessor] RawImage → {rt.sizeDelta} for {width}×{height}");
+                        rt.sizeDelta = new Vector2(640, 360);
+                        Debug.LogWarning($"[ARCameraProcessor] RawImage → 640x360 for {width}×{height}");
                     }
                 }
 
@@ -192,7 +199,7 @@ namespace Unity.XR.XREAL.Samples
                 // Let each detector allocate its own resources
                 /* <summary>Snippet: initialize detector modules only after frame dimensions are known.</summary> */
                 foreach (var d in m_Detectors)
-                    d.Initialize(width, height);
+                    d.Initialize(640, 360);
 
                 m_Initialized = true;
             }
@@ -212,6 +219,9 @@ namespace Unity.XR.XREAL.Samples
             /* <summary>Snippet: convert CPU image from YUV I420 to upright RGB for detector consumption.</summary> */
             Imgproc.cvtColor(m_YUV420Mat, m_RGBMat, Imgproc.COLOR_YUV2RGB_I420);
             Core.flip(m_RGBMat, m_RGBMat, 0); // correct upside-down feed
+            
+            // Resize actual processing matrix to match 640x360 output mapping limits!
+            Imgproc.resize(m_RGBMat, m_ResizedRGBMat, new Size(640, 360));
 
             // ------------------------------------------------------------------
             // Run detectors on the configured interval
@@ -221,7 +231,7 @@ namespace Unity.XR.XREAL.Samples
             if (Time.time - m_LastDetectionTime >= interval)
             {
                 foreach (var d in m_Detectors)
-                    d.ProcessFrame(m_RGBMat);
+                    d.ProcessFrame(m_ResizedRGBMat);
 
                 m_LastDetectionTime = Time.time;
             }
@@ -230,7 +240,28 @@ namespace Unity.XR.XREAL.Samples
             // Upload to GPU
             // ------------------------------------------------------------------
             /* <summary>Snippet: upload the annotated RGB Mat to the preview texture each frame.</summary> */
-            OpenCVMatUtils.MatToTexture2D(m_RGBMat, m_OutputTexture);
+            OpenCVMatUtils.MatToTexture2D(m_ResizedRGBMat, m_OutputTexture);
+
+            if (Time.time - m_LastSaveTime >= m_SaveInterval)
+            {
+                m_LastSaveTime = Time.time;
+                
+                string directoryPath = System.IO.Path.Combine(Application.persistentDataPath, "saved_images");
+                if (!System.IO.Directory.Exists(directoryPath))
+                {
+                    System.IO.Directory.CreateDirectory(directoryPath);
+                }
+
+                string filename = "frame_" + System.DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".jpg";
+                string filepath = System.IO.Path.Combine(directoryPath, filename);
+                System.IO.File.WriteAllBytes(filepath, m_OutputTexture.EncodeToJPG());
+                Debug.LogWarning($"[ARCameraProcessor] Saved frame to {filepath}");
+
+                if (m_GoogleDriveUploader != null)
+                {
+                    m_GoogleDriveUploader.UploadImage(filepath);
+                }
+            }
         }
     }
 }
