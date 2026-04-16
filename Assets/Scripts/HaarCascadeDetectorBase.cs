@@ -49,6 +49,7 @@ namespace Unity.XR.XREAL.Samples
         protected virtual double FontScale  => 0.4;
         protected virtual int    Thickness  => 1;
         protected virtual int    Padding    => 2;
+        protected virtual Scalar TextColor  => new Scalar(255, 255, 255, 255);
 
         // -------------------------------------------------------------------------
         // Inspector – shared notification wiring
@@ -91,11 +92,11 @@ namespace Unity.XR.XREAL.Samples
         /// Runs cascade detection on the given RGB frame and draws annotations in-place.
         /// </summary>
         /// <param name="rgbMat">Current camera frame in upright RGB format.</param>
-        public void ProcessFrame(Mat rgbMat)
+        public bool ProcessFrame(Mat rgbMat)
         {
             /* <summary>Snippet: skip processing if cascade has not loaded or is invalid.</summary> */
             if (m_Cascade == null || m_Cascade.empty())
-                return;
+                return false;
 
             // Grayscale + histogram equalisation
             /* <summary>Snippet: normalize luminance before Haar evaluation for more stable detections.</summary> */
@@ -133,6 +134,7 @@ namespace Unity.XR.XREAL.Samples
             }
 
             m_WasPresent = hasDetections;
+            return hasDetections;
         }
 
         /// <summary>
@@ -184,14 +186,14 @@ namespace Unity.XR.XREAL.Samples
                 BoxColor,
                 -1);  // -1 = filled
         
-            // White text drawn on top of the background rectangle
+            // Text drawn on top of the background rectangle
             Imgproc.putText(
                 rgbMat,
                 Label,
                 new Point(bgX1 + Padding, bgY2 - Padding),
                 FontFace,
                 FontScale,
-                new Scalar(255, 255, 255, 255),  // white
+                TextColor,
                 Thickness);
         }
 

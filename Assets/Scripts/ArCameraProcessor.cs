@@ -227,11 +227,17 @@ namespace Unity.XR.XREAL.Samples
             // Run detectors on the configured interval
             // ------------------------------------------------------------------
             /* <summary>Snippet: throttle detector execution to the configured detection FPS interval.</summary> */
+            bool anyDetection = false;
             float interval = 1f / Mathf.Max(m_DetectionFPS, 0.1f);
             if (Time.time - m_LastDetectionTime >= interval)
             {
                 foreach (var d in m_Detectors)
-                    d.ProcessFrame(m_ResizedRGBMat);
+                {
+                    if (d.ProcessFrame(m_ResizedRGBMat))
+                    {
+                        anyDetection = true;
+                    }
+                }
 
                 m_LastDetectionTime = Time.time;
             }
@@ -242,7 +248,7 @@ namespace Unity.XR.XREAL.Samples
             /* <summary>Snippet: upload the annotated RGB Mat to the preview texture each frame.</summary> */
             OpenCVMatUtils.MatToTexture2D(m_ResizedRGBMat, m_OutputTexture);
 
-            if (Time.time - m_LastSaveTime >= m_SaveInterval)
+            if (anyDetection && Time.time - m_LastSaveTime >= m_SaveInterval)
             {
                 m_LastSaveTime = Time.time;
                 

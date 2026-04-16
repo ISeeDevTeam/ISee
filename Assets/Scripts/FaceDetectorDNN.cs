@@ -99,11 +99,11 @@ namespace Unity.XR.XREAL.Samples
         /// Runs face detection for the current frame and draws overlays in-place.
         /// </summary>
         /// <param name="rgbMat">Current RGB camera frame.</param>
-        public void ProcessFrame(Mat rgbMat)
+        public bool ProcessFrame(Mat rgbMat)
         {
             /* <summary>Snippet: abort frame processing until the network has been loaded successfully.</summary> */
             if (m_Net == null || m_Net.empty())
-                return;
+                return false;
 
             /* <summary>Snippet: resize frame to 300x300 detector input space before inference.</summary> */
             Imgproc.resize(rgbMat, m_ResizedMat, new Size(300, 300));
@@ -121,7 +121,9 @@ namespace Unity.XR.XREAL.Samples
                         string.IsNullOrEmpty(detectedMessage) ? null : detectedMessage);
             }
 
-            m_WasPresent = m_LastFaces.Count > 0;
+            bool hasFace = m_LastFaces.Count > 0;
+            m_WasPresent = hasFace;
+            return hasFace;
         }
 
         private void Update()

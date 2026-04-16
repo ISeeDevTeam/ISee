@@ -302,8 +302,8 @@ GameObject:
   - component: {fileID: 485666373}
   - component: {fileID: 485666375}
   - component: {fileID: 485666374}
-  - component: {fileID: 485666376}
   - component: {fileID: 485666377}
+  - component: {fileID: 485666378}
   m_Layer: 5
   m_Name: RGBCamera
   m_TagString: Untagged
@@ -501,7 +501,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StopSignDetector
   stopPrototypeTexture: {fileID: 2800000, guid: db81b46b812fa8d4395ebcce2f27f68c, type: 3}
   stepSize: 4
-  similarityThreshold: 0.36
+  similarityThreshold: 0.4
   popupController: {fileID: 1341658126}
   detectedMessage: Stop sign detected
 --- !u!114 &485666375
@@ -518,20 +518,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Unity.XR.XREAL.Samples.TrafficLightDetector
   popupController: {fileID: 1341658126}
   detectedMessage: Traffic Lights detected
---- !u!114 &485666376
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 485666362}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 31d473b225fe34a7893bc724ec77b917, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Unity.XR.XREAL.Samples.CarSpeedDetector
-  popupController: {fileID: 1341658126}
-  detectedMessage: Speed Limit detected
 --- !u!114 &485666377
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -545,6 +531,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GoogleDriveUploader
   webAppUrl: https://script.google.com/macros/s/AKfycbxTCTC5GKQKWM6jpDzUYZx7VKtzBAshbq4k0DzFLBFY42qPKp2armijGtTphY8z2lILDw/exec
+--- !u!114 &485666378
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 485666362}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b7bdefeaaa874df683e589627738e72, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Unity.XR.XREAL.Samples.SpeedDetection
+  speedPrototypeTexture: {fileID: 2800000, guid: 1bd2fcf73780fff4086b6b820cd4177d, type: 3}
+  stepSize: 4
+  similarityThreshold: 0.55
+  popupController: {fileID: 1341658126}
+  detectedMessage: Speed sign detected
 --- !u!1 &1015722065
 GameObject:
   m_ObjectHideFlags: 0

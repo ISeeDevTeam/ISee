@@ -23,7 +23,7 @@ namespace Unity.XR.XREAL.Samples
         protected override Scalar BoxColor        => new Scalar(255, 0, 0, 255); // red
 
         // Tweak detectMultiScale parameters via the base-class overrides if needed:
-        protected override double ScaleFactor  => 1.05;
+        protected override double ScaleFactor  => 1.055;
         protected override int    MinNeighbors => 15;
         protected override Size   MinSize      => new Size(12, 12);
         

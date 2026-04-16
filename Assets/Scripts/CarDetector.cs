@@ -13,10 +13,12 @@ namespace Unity.XR.XREAL.Samples
         protected override Scalar BoxColor        => new Scalar(255, 255, 0, 255); // yellow
 
         // Tweak detectMultiScale parameters via the base-class overrides if needed:
-        protected override double ScaleFactor  => 1.1; // Stricter scale factor
-        protected override int    MinNeighbors => 15;  // More required neighbors to reduce false positives
+        protected override double ScaleFactor  => 1.075; // Slightly stricter than default, but not too high
+        protected override int    MinNeighbors => 15;    // Balanced neighbors
         protected override Size   MinSize      => new Size(40, 40); // Larger minimum size
         
         protected override string Label      =>  "Car";
+
+        protected override Scalar TextColor => new Scalar(0, 0, 0, 255); // BLACK
     }
 }

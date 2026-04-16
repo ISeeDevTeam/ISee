@@ -12,9 +12,11 @@ namespace Unity.XR.XREAL.Samples
         protected override string CascadeFileName => "haarcascade_russian_plate_number.xml";
         protected override Scalar BoxColor        => new Scalar(0, 0, 255, 255); // blue
 
-        protected override double ScaleFactor  => 1.10;
-        protected override int    MinNeighbors => 10;
-        protected override Size   MinSize      => new Size(70, 40);
+        protected override double ScaleFactor  => 1.08;
+        protected override int    MinNeighbors => 5;
+        protected override Size   MinSize      => new Size(120, 60);
+        
+        protected override Size   MaxSize      => new Size(740, 370);
         
         protected override string Label      =>  "LicensePlate";
     }

@@ -20,7 +20,7 @@ namespace Unity.XR.XREAL.Samples
         [Tooltip("Lower value = more precise but slower.")]
         [SerializeField] private int stepSize = 4;
         [Tooltip("Minimum accepted normalized cross-correlation confidence (0.0 to 1.0). Default ~0.55")]
-        [SerializeField] private double similarityThreshold = 0.36;
+        [SerializeField] private double similarityThreshold = 0.4;
 
         [Header("Notifications")]
         [Tooltip("Optional PopupController to show a message on first detection.")]
@@ -65,24 +65,20 @@ namespace Unity.XR.XREAL.Samples
             }
         }
 
-        public void ProcessFrame(Mat rgbMat)
+        public bool ProcessFrame(Mat rgbMat)
         {
             /* <summary>Snippet: skip frame processing until a valid prototype matrix exists.</summary> */
             if (m_PrototypeMat == null || m_PrototypeMat.empty())
-                return;
+                return false;
 
             /* <summary>Snippet: perform multi-scale template search and threshold the best candidate.</summary> */
             Rect bestMatch = FindBestMatch(rgbMat, m_PrototypeMat, out double bestSimilarity);
             bool hasDetection = bestMatch.width > 0 && bestMatch.height > 0 && bestSimilarity >= similarityThreshold;
 
-            if (Time.frameCount % 30 == 0)
-            {
-                Debug.LogWarning($"[StopSignDetector] Peak Confidence: {bestSimilarity:F3} | Required Threshold: {similarityThreshold}");
-            }
-
             /* <summary>Snippet: draw the winning template match rectangle on the camera frame.</summary> */
             if (hasDetection)
             {
+                Debug.LogWarning($"[StopSignDetector] Peak Confidence: {bestSimilarity:F3} | Required Threshold: {similarityThreshold}");
                 Scalar boxColor = new Scalar(255, 0, 255); // magenta
                 int thickness = 3;
                 
@@ -121,6 +117,7 @@ namespace Unity.XR.XREAL.Samples
                 popupController.ShowIfNotVisible(string.IsNullOrEmpty(detectedMessage) ? null : detectedMessage);
 
             m_WasPresent = hasDetection;
+            return hasDetection;
         }
 
         public void Dispose()
