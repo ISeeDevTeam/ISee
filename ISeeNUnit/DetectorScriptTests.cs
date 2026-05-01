@@ -11,7 +11,7 @@ public class DetectorScriptTests
         ScriptTestHelpers.AssertContains(src,
             "CascadeFileName => \"cars.xml\"",
             "Label      =>  \"Car\"",
-            "MinNeighbors => 16");
+            "MinNeighbors => 15");
     }
 
     [Test]
@@ -21,7 +21,7 @@ public class DetectorScriptTests
         ScriptTestHelpers.AssertContains(src,
             "CascadeFileName => \"myhaar.xml\"",
             "Label      =>  \"CarSpeed\"",
-            "MinSize      => new Size(25, 25)");
+            "MinSize      => new Size(12, 12)");
     }
 
     [Test]
@@ -31,7 +31,7 @@ public class DetectorScriptTests
         ScriptTestHelpers.AssertContains(src,
             "haarcascade_frontalface_default.xml",
             "Label      =>  \"Face\"",
-            "ScaleFactor  => 1.05");
+            "ScaleFactor  => 1.055");
     }
 
     [Test]
@@ -42,7 +42,8 @@ public class DetectorScriptTests
             "if (conf < confidenceThreshold) continue;",
             "if (w <= 0 || h <= 0) continue;",
             "ShowIfNotVisible",
-            "m_WasPresent = m_LastFaces.Count > 0");
+            "bool hasFace = m_LastFaces.Count > 0;",
+            "m_WasPresent = hasFace;");
     }
 
     [Test]
@@ -73,7 +74,7 @@ public class DetectorScriptTests
         var src = ScriptTestHelpers.ReadScript("LicensePlateDetector.cs");
         ScriptTestHelpers.AssertContains(src,
             "haarcascade_russian_plate_number.xml",
-            "MinSize      => new Size(280, 140)",
+            "MinSize      => new Size(120, 60)",
             "Label      =>  \"LicensePlate\"");
     }
 
@@ -84,18 +85,18 @@ public class DetectorScriptTests
         ScriptTestHelpers.AssertContains(src,
             "haarcascade_fullbody.xml",
             "Label      =>  \"Pedestrian\"",
-            "MinNeighbors => 9");
+            "MinNeighbors => 10");
     }
 
     [Test]
-    public void StopSignDetector_UsesSlidingWindowAndInverseMseSimilarity()
+    public void StopSignDetector_UsesPyramidTemplateMatchingAndNormalizedSimilarity()
     {
         var src = ScriptTestHelpers.ReadScript("StopSignDetector.cs");
         ScriptTestHelpers.AssertContains(src,
-            "for (int y = 0; y < target.rows(); y += stepSize)",
-            "double sim = CompareImages(currentProto, window);",
-            "if (mse == 0) return double.MaxValue;",
-            "return 1.0 / mse;");
+            "Imgproc.matchTemplate(target3C, currentProto, resultInfo, Imgproc.TM_CCOEFF_NORMED);",
+            "Core.MinMaxLocResult mmr = Core.minMaxLoc(resultInfo);",
+            "double maxSim = -1d;",
+            "bestSimilarity = maxSim;");
     }
 
     [Test]
@@ -104,7 +105,7 @@ public class DetectorScriptTests
         var src = ScriptTestHelpers.ReadScript("TrafficLightDetector.cs");
         ScriptTestHelpers.AssertContains(src,
             "trafficLightCascade.xml",
-            "MinSize => new Size(24, 48)",
+            "MinSize => new Size(12, 24)",
             "Label      =>  \"TrafficLight\"");
     }
 

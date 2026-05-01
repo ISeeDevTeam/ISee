@@ -5,24 +5,24 @@ namespace ISeeNUnit;
 public class ARScriptTests
 {
     [Test]
-    public void ArCameraProcessor_UsesDetectorLifecycleAndIntervalThrottling()
+    public void ArCameraProcessor_UsesDetectorLifecycleResizedFrameAndIntervalThrottling()
     {
         var src = ScriptTestHelpers.ReadScript("ArCameraProcessor.cs");
         ScriptTestHelpers.AssertContains(src,
-            "GetComponentsInChildren<IDetector>",
-            "d.Initialize(width, height)",
-            "d.ProcessFrame(m_RGBMat)",
+            "GetComponentsInChildren<IDetector>(includeInactive: true)",
+            "d.Initialize(640, 360)",
+            "d.ProcessFrame(m_ResizedRGBMat)",
             "d.Dispose()",
             "float interval = 1f / Mathf.Max(m_DetectionFPS, 0.1f)");
     }
 
     [Test]
-    public void IDetector_DefinesInitializeProcessAndDisposeContract()
+    public void IDetector_DefinesInitializeBoolProcessAndDisposeContract()
     {
         var src = ScriptTestHelpers.ReadScript("IDetector.cs");
         ScriptTestHelpers.AssertContains(src,
             "void Initialize(int width, int height);",
-            "void ProcessFrame(Mat rgbMat);",
+            "bool ProcessFrame(Mat rgbMat);",
             "void Dispose();");
     }
 
