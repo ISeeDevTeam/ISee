@@ -78,15 +78,11 @@ namespace Unity.XR.XREAL.Samples
             /* <summary>Snippet: reset detector cache so stale references from previous enable cycles are dropped.</summary> */
             // Collect every IDetector on this GO and its children (includes self)
             m_Detectors.Clear();
-            // m_Detectors.AddRange(
-            //     GetComponentsInChildren<IDetector>(includeInactive: true)
-            //         .Where(d  => (d as Behaviour)?.enabled ?? false)    
-            // );
-
-            /* <summary>Snippet: register only enabled Behaviour-backed detectors discovered in the hierarchy.</summary> */
+            
+            /* <summary>Snippet: register all Behaviour-backed detectors discovered in the hierarchy so they can be toggled.</summary> */
             foreach (var detector in GetComponentsInChildren<IDetector>(includeInactive: true))
             {
-                if (detector is Behaviour b && b.enabled)
+                if (detector is Behaviour)
                 {
                     m_Detectors.Add(detector);
                 }
@@ -233,6 +229,8 @@ namespace Unity.XR.XREAL.Samples
             {
                 foreach (var d in m_Detectors)
                 {
+                    if (d is Behaviour b && !b.enabled) continue;
+
                     if (d.ProcessFrame(m_ResizedRGBMat))
                     {
                         anyDetection = true;
